@@ -1,0 +1,10588 @@
+{
+ "source": [
+  "https://www.permolitboya.com.tr/kartela/permolit-renk-dunyasi/",
+  "https://www.permolitboya.com.tr/permolit-renk-dunyasi-dis-cephe/",
+  "https://www.permolitboya.com.tr/kartela/su-bazli-ic-cephe-renk-kartelasi/",
+  "https://www.permolitboya.com.tr/kartela/su-bazli-dis-cephe-renk-kartelasi/"
+ ],
+ "fetchedAt": "2026-12-03",
+ "notes": "Permolit Renk Dünyası cards (interior/exterior) list codes only, no colour names; 'name' falls back to the code. Su Bazlı cards carry names for some entries. 'family' is Permolit's own data-f group (Turkish label from the page's own map). Hex = on-screen swatch values (approximate).",
+ "interior": [
+  {
+   "name": "HC1-A",
+   "code": "HC1-A",
+   "hex": "#F0E3D5",
+   "family": "Beyaz",
+   "slug": "hc-1-a"
+  },
+  {
+   "name": "HC2-E",
+   "code": "HC2-E",
+   "hex": "#ECDEC8",
+   "family": "Beyaz",
+   "slug": "hc-2-e"
+  },
+  {
+   "name": "HC4-C",
+   "code": "HC4-C",
+   "hex": "#F3E8D4",
+   "family": "Beyaz",
+   "slug": "hc-4-c"
+  },
+  {
+   "name": "HC7-B",
+   "code": "HC7-B",
+   "hex": "#F5D9C4",
+   "family": "Beyaz",
+   "slug": "hc-7-b"
+  },
+  {
+   "name": "HC11-B",
+   "code": "HC11-B",
+   "hex": "#D2E5E2",
+   "family": "Beyaz",
+   "slug": "hc-11-b"
+  },
+  {
+   "name": "HC11-C",
+   "code": "HC11-C",
+   "hex": "#E3ECE7",
+   "family": "Beyaz",
+   "slug": "hc-11-c"
+  },
+  {
+   "name": "HC12-B",
+   "code": "HC12-B",
+   "hex": "#EBE4D3",
+   "family": "Beyaz",
+   "slug": "hc-12-b"
+  },
+  {
+   "name": "OW1-A",
+   "code": "OW1-A",
+   "hex": "#EDEDE7",
+   "family": "Beyaz",
+   "slug": "ow-1-a"
+  },
+  {
+   "name": "OW1-B",
+   "code": "OW1-B",
+   "hex": "#EDECE5",
+   "family": "Beyaz",
+   "slug": "ow-1-b"
+  },
+  {
+   "name": "OW1-C",
+   "code": "OW1-C",
+   "hex": "#F0EEE6",
+   "family": "Beyaz",
+   "slug": "ow-1-c"
+  },
+  {
+   "name": "OW2-A",
+   "code": "OW2-A",
+   "hex": "#EBECE9",
+   "family": "Beyaz",
+   "slug": "ow-2-a"
+  },
+  {
+   "name": "OW3-A",
+   "code": "OW3-A",
+   "hex": "#E8ECE6",
+   "family": "Beyaz",
+   "slug": "ow-3-a"
+  },
+  {
+   "name": "OW3-B",
+   "code": "OW3-B",
+   "hex": "#E6ECE8",
+   "family": "Beyaz",
+   "slug": "ow-3-b"
+  },
+  {
+   "name": "OW4-A",
+   "code": "OW4-A",
+   "hex": "#EBEFE7",
+   "family": "Beyaz",
+   "slug": "ow-4-a"
+  },
+  {
+   "name": "OW4-B",
+   "code": "OW4-B",
+   "hex": "#E7EDE4",
+   "family": "Beyaz",
+   "slug": "ow-4-b"
+  },
+  {
+   "name": "OW4-C",
+   "code": "OW4-C",
+   "hex": "#DDECE2",
+   "family": "Beyaz",
+   "slug": "ow-4-c"
+  },
+  {
+   "name": "OW5-A",
+   "code": "OW5-A",
+   "hex": "#EBECE0",
+   "family": "Beyaz",
+   "slug": "ow-5-a"
+  },
+  {
+   "name": "OW5-B",
+   "code": "OW5-B",
+   "hex": "#E8EBDF",
+   "family": "Beyaz",
+   "slug": "ow-5-b"
+  },
+  {
+   "name": "OW6-A",
+   "code": "OW6-A",
+   "hex": "#EEEBE3",
+   "family": "Beyaz",
+   "slug": "ow-6-a"
+  },
+  {
+   "name": "OW6-B",
+   "code": "OW6-B",
+   "hex": "#EEECDE",
+   "family": "Beyaz",
+   "slug": "ow-6-b"
+  },
+  {
+   "name": "OW6-C",
+   "code": "OW6-C",
+   "hex": "#F1EDDA",
+   "family": "Beyaz",
+   "slug": "ow-6-c"
+  },
+  {
+   "name": "OW7-A",
+   "code": "OW7-A",
+   "hex": "#EFECE3",
+   "family": "Beyaz",
+   "slug": "ow-7-a"
+  },
+  {
+   "name": "OW7-B",
+   "code": "OW7-B",
+   "hex": "#F1EADE",
+   "family": "Beyaz",
+   "slug": "ow-7-b"
+  },
+  {
+   "name": "OW7-C",
+   "code": "OW7-C",
+   "hex": "#F1EADC",
+   "family": "Beyaz",
+   "slug": "ow-7-c"
+  },
+  {
+   "name": "OW8-A",
+   "code": "OW8-A",
+   "hex": "#F0E7DF",
+   "family": "Beyaz",
+   "slug": "ow-8-a"
+  },
+  {
+   "name": "OW8-B",
+   "code": "OW8-B",
+   "hex": "#F3E7DC",
+   "family": "Beyaz",
+   "slug": "ow-8-b"
+  },
+  {
+   "name": "OW8-C",
+   "code": "OW8-C",
+   "hex": "#F4E7DB",
+   "family": "Beyaz",
+   "slug": "ow-8-c"
+  },
+  {
+   "name": "OW9-A",
+   "code": "OW9-A",
+   "hex": "#EFE7E2",
+   "family": "Beyaz",
+   "slug": "ow-9-a"
+  },
+  {
+   "name": "OW14-A",
+   "code": "OW14-A",
+   "hex": "#EEE7DE",
+   "family": "Beyaz",
+   "slug": "ow-14-a"
+  },
+  {
+   "name": "OW15-C",
+   "code": "OW15-C",
+   "hex": "#EDE9E0",
+   "family": "Beyaz",
+   "slug": "ow-15-c"
+  },
+  {
+   "name": "OW16-A",
+   "code": "OW16-A",
+   "hex": "#EEEBE2",
+   "family": "Beyaz",
+   "slug": "ow-16-a"
+  },
+  {
+   "name": "A8-A",
+   "code": "A8-A",
+   "hex": "#F0DAD8",
+   "family": "Beyaz",
+   "slug": "a-8-a"
+  },
+  {
+   "name": "A9-A",
+   "code": "A9-A",
+   "hex": "#F3DFD8",
+   "family": "Beyaz",
+   "slug": "a-9-a"
+  },
+  {
+   "name": "A10-A",
+   "code": "A10-A",
+   "hex": "#F2E2D8",
+   "family": "Beyaz",
+   "slug": "a-10-a"
+  },
+  {
+   "name": "A10-B",
+   "code": "A10-B",
+   "hex": "#F3DAC9",
+   "family": "Beyaz",
+   "slug": "a-10-b"
+  },
+  {
+   "name": "A11-B",
+   "code": "A11-B",
+   "hex": "#F2E1CF",
+   "family": "Beyaz",
+   "slug": "a-11-b"
+  },
+  {
+   "name": "A12-A",
+   "code": "A12-A",
+   "hex": "#F0E7D9",
+   "family": "Beyaz",
+   "slug": "a-12-a"
+  },
+  {
+   "name": "A12-B",
+   "code": "A12-B",
+   "hex": "#F4DEC9",
+   "family": "Beyaz",
+   "slug": "a-12-b"
+  },
+  {
+   "name": "A13-A",
+   "code": "A13-A",
+   "hex": "#F1EADE",
+   "family": "Beyaz",
+   "slug": "a-13-a"
+  },
+  {
+   "name": "A14-A",
+   "code": "A14-A",
+   "hex": "#F4E7D6",
+   "family": "Beyaz",
+   "slug": "a-14-a"
+  },
+  {
+   "name": "A15-A",
+   "code": "A15-A",
+   "hex": "#F5E6D2",
+   "family": "Beyaz",
+   "slug": "a-15-a"
+  },
+  {
+   "name": "A16-A",
+   "code": "A16-A",
+   "hex": "#F3E5D0",
+   "family": "Beyaz",
+   "slug": "a-16-a"
+  },
+  {
+   "name": "A17-A",
+   "code": "A17-A",
+   "hex": "#F1E9CF",
+   "family": "Beyaz",
+   "slug": "a-17-a"
+  },
+  {
+   "name": "A18-A",
+   "code": "A18-A",
+   "hex": "#F0EAD5",
+   "family": "Beyaz",
+   "slug": "a-18-a"
+  },
+  {
+   "name": "A19-A",
+   "code": "A19-A",
+   "hex": "#EEE9D1",
+   "family": "Beyaz",
+   "slug": "a-19-a"
+  },
+  {
+   "name": "A19-B",
+   "code": "A19-B",
+   "hex": "#F1E8C8",
+   "family": "Beyaz",
+   "slug": "a-19-b"
+  },
+  {
+   "name": "A20-A",
+   "code": "A20-A",
+   "hex": "#F0E6C5",
+   "family": "Beyaz",
+   "slug": "a-20-a"
+  },
+  {
+   "name": "A21-A",
+   "code": "A21-A",
+   "hex": "#F0E9C9",
+   "family": "Beyaz",
+   "slug": "a-21-a"
+  },
+  {
+   "name": "A22-A",
+   "code": "A22-A",
+   "hex": "#F0EBD5",
+   "family": "Beyaz",
+   "slug": "a-22-a"
+  },
+  {
+   "name": "A23-A",
+   "code": "A23-A",
+   "hex": "#EBE8CF",
+   "family": "Beyaz",
+   "slug": "a-23-a"
+  },
+  {
+   "name": "A24-A",
+   "code": "A24-A",
+   "hex": "#ECEDD1",
+   "family": "Beyaz",
+   "slug": "a-24-a"
+  },
+  {
+   "name": "A25-A",
+   "code": "A25-A",
+   "hex": "#E4E7CE",
+   "family": "Beyaz",
+   "slug": "a-25-a"
+  },
+  {
+   "name": "A26-A",
+   "code": "A26-A",
+   "hex": "#E0E9D1",
+   "family": "Beyaz",
+   "slug": "a-26-a"
+  },
+  {
+   "name": "A27-A",
+   "code": "A27-A",
+   "hex": "#E0EBDB",
+   "family": "Beyaz",
+   "slug": "a-27-a"
+  },
+  {
+   "name": "A27-B",
+   "code": "A27-B",
+   "hex": "#CFE8D0",
+   "family": "Beyaz",
+   "slug": "a-27-b"
+  },
+  {
+   "name": "A28-A",
+   "code": "A28-A",
+   "hex": "#DEE9DC",
+   "family": "Beyaz",
+   "slug": "a-28-a"
+  },
+  {
+   "name": "A29-A",
+   "code": "A29-A",
+   "hex": "#D6EADF",
+   "family": "Beyaz",
+   "slug": "a-29-a"
+  },
+  {
+   "name": "A30-A",
+   "code": "A30-A",
+   "hex": "#D3E8E2",
+   "family": "Beyaz",
+   "slug": "a-30-a"
+  },
+  {
+   "name": "A33-A",
+   "code": "A33-A",
+   "hex": "#CFE7E9",
+   "family": "Beyaz",
+   "slug": "a-33-a"
+  },
+  {
+   "name": "A3-A",
+   "code": "A3-A",
+   "hex": "#EBD9E1",
+   "family": "Beyaz",
+   "slug": "a-3-a"
+  },
+  {
+   "name": "B7-A",
+   "code": "B7-A",
+   "hex": "#EEDBDA",
+   "family": "Beyaz",
+   "slug": "b-7-a"
+  },
+  {
+   "name": "B8-A",
+   "code": "B8-A",
+   "hex": "#F2DDD8",
+   "family": "Beyaz",
+   "slug": "b-8-a"
+  },
+  {
+   "name": "B9-A",
+   "code": "B9-A",
+   "hex": "#F5DFD4",
+   "family": "Beyaz",
+   "slug": "b-9-a"
+  },
+  {
+   "name": "B10-A",
+   "code": "B10-A",
+   "hex": "#F3DDCF",
+   "family": "Beyaz",
+   "slug": "b-10-a"
+  },
+  {
+   "name": "B11-B",
+   "code": "B11-B",
+   "hex": "#F5DBC5",
+   "family": "Beyaz",
+   "slug": "b-11-b"
+  },
+  {
+   "name": "B12-A",
+   "code": "B12-A",
+   "hex": "#F3E3D3",
+   "family": "Beyaz",
+   "slug": "b-12-a"
+  },
+  {
+   "name": "B12-B",
+   "code": "B12-B",
+   "hex": "#F7DCC3",
+   "family": "Beyaz",
+   "slug": "b-12-b"
+  },
+  {
+   "name": "B13-A",
+   "code": "B13-A",
+   "hex": "#F4DEC8",
+   "family": "Beyaz",
+   "slug": "b-13-a"
+  },
+  {
+   "name": "B14-A",
+   "code": "B14-A",
+   "hex": "#F4DDC3",
+   "family": "Beyaz",
+   "slug": "b-14-a"
+  },
+  {
+   "name": "B15-A",
+   "code": "B15-A",
+   "hex": "#F2E2CB",
+   "family": "Beyaz",
+   "slug": "b-15-a"
+  },
+  {
+   "name": "B16-A",
+   "code": "B16-A",
+   "hex": "#F3E7D5",
+   "family": "Beyaz",
+   "slug": "b-16-a"
+  },
+  {
+   "name": "B16-B",
+   "code": "B16-B",
+   "hex": "#F5E1C5",
+   "family": "Beyaz",
+   "slug": "b-16-b"
+  },
+  {
+   "name": "B17-A",
+   "code": "B17-A",
+   "hex": "#EEE8DA",
+   "family": "Beyaz",
+   "slug": "b-17-a"
+  },
+  {
+   "name": "B17-B",
+   "code": "B17-B",
+   "hex": "#F0E0C3",
+   "family": "Beyaz",
+   "slug": "b-17-b"
+  },
+  {
+   "name": "B18-A",
+   "code": "B18-A",
+   "hex": "#EFE8D3",
+   "family": "Beyaz",
+   "slug": "b-18-a"
+  },
+  {
+   "name": "B19-A",
+   "code": "B19-A",
+   "hex": "#F1E6D1",
+   "family": "Beyaz",
+   "slug": "b-19-a"
+  },
+  {
+   "name": "B20-A",
+   "code": "B20-A",
+   "hex": "#F1EAD8",
+   "family": "Beyaz",
+   "slug": "b-20-a"
+  },
+  {
+   "name": "B20-B",
+   "code": "B20-B",
+   "hex": "#F2E3C4",
+   "family": "Beyaz",
+   "slug": "b-20-b"
+  },
+  {
+   "name": "B22-A",
+   "code": "B22-A",
+   "hex": "#F0E7C9",
+   "family": "Beyaz",
+   "slug": "b-22-a"
+  },
+  {
+   "name": "B23-A",
+   "code": "B23-A",
+   "hex": "#EDE8CE",
+   "family": "Beyaz",
+   "slug": "b-23-a"
+  },
+  {
+   "name": "B24-A",
+   "code": "B24-A",
+   "hex": "#EDE8CF",
+   "family": "Beyaz",
+   "slug": "b-24-a"
+  },
+  {
+   "name": "B25-A",
+   "code": "B25-A",
+   "hex": "#E9E9DC",
+   "family": "Beyaz",
+   "slug": "b-25-a"
+  },
+  {
+   "name": "B25-B",
+   "code": "B25-B",
+   "hex": "#E1E4CC",
+   "family": "Beyaz",
+   "slug": "b-25-b"
+  },
+  {
+   "name": "B26-A",
+   "code": "B26-A",
+   "hex": "#E8EADC",
+   "family": "Beyaz",
+   "slug": "b-26-a"
+  },
+  {
+   "name": "B26-B",
+   "code": "B26-B",
+   "hex": "#DFE8D3",
+   "family": "Beyaz",
+   "slug": "b-26-b"
+  },
+  {
+   "name": "B27-B",
+   "code": "B27-B",
+   "hex": "#D4E6D3",
+   "family": "Beyaz",
+   "slug": "b-27-b"
+  },
+  {
+   "name": "B28-B",
+   "code": "B28-B",
+   "hex": "#D1E7D8",
+   "family": "Beyaz",
+   "slug": "b-28-b"
+  },
+  {
+   "name": "B29-A",
+   "code": "B29-A",
+   "hex": "#D1E7DF",
+   "family": "Beyaz",
+   "slug": "b-29-a"
+  },
+  {
+   "name": "B31-A",
+   "code": "B31-A",
+   "hex": "#D1E6E3",
+   "family": "Beyaz",
+   "slug": "b-31-a"
+  },
+  {
+   "name": "B33-A",
+   "code": "B33-A",
+   "hex": "#CEE4E4",
+   "family": "Beyaz",
+   "slug": "b-33-a"
+  },
+  {
+   "name": "B3-A",
+   "code": "B3-A",
+   "hex": "#EADAE2",
+   "family": "Beyaz",
+   "slug": "b-3-a"
+  },
+  {
+   "name": "B4-A",
+   "code": "B4-A",
+   "hex": "#ECDAE0",
+   "family": "Beyaz",
+   "slug": "b-4-a"
+  },
+  {
+   "name": "B5-A",
+   "code": "B5-A",
+   "hex": "#ECD9DE",
+   "family": "Beyaz",
+   "slug": "b-5-a"
+  },
+  {
+   "name": "B6-A",
+   "code": "B6-A",
+   "hex": "#EDD9DC",
+   "family": "Beyaz",
+   "slug": "b-6-a"
+  },
+  {
+   "name": "C11-A",
+   "code": "C11-A",
+   "hex": "#F1E2D7",
+   "family": "Beyaz",
+   "slug": "c-11-a"
+  },
+  {
+   "name": "C12-A",
+   "code": "C12-A",
+   "hex": "#F1DAC7",
+   "family": "Beyaz",
+   "slug": "c-12-a"
+  },
+  {
+   "name": "C13-A",
+   "code": "C13-A",
+   "hex": "#EEDCC9",
+   "family": "Beyaz",
+   "slug": "c-13-a"
+  },
+  {
+   "name": "C14-A",
+   "code": "C14-A",
+   "hex": "#EFDFC8",
+   "family": "Beyaz",
+   "slug": "c-14-a"
+  },
+  {
+   "name": "C16-A",
+   "code": "C16-A",
+   "hex": "#EFE2D1",
+   "family": "Beyaz",
+   "slug": "c-16-a"
+  },
+  {
+   "name": "C17-A",
+   "code": "C17-A",
+   "hex": "#F0E4D4",
+   "family": "Beyaz",
+   "slug": "c-17-a"
+  },
+  {
+   "name": "C17-B",
+   "code": "C17-B",
+   "hex": "#EDDDC7",
+   "family": "Beyaz",
+   "slug": "c-17-b"
+  },
+  {
+   "name": "C18-A",
+   "code": "C18-A",
+   "hex": "#F0E5D3",
+   "family": "Beyaz",
+   "slug": "c-18-a"
+  },
+  {
+   "name": "C18-B",
+   "code": "C18-B",
+   "hex": "#EEDDC6",
+   "family": "Beyaz",
+   "slug": "c-18-b"
+  },
+  {
+   "name": "C19-A",
+   "code": "C19-A",
+   "hex": "#F0E5D0",
+   "family": "Beyaz",
+   "slug": "c-19-a"
+  },
+  {
+   "name": "C21-A",
+   "code": "C21-A",
+   "hex": "#EBE4D6",
+   "family": "Beyaz",
+   "slug": "c-21-a"
+  },
+  {
+   "name": "C21-B",
+   "code": "C21-B",
+   "hex": "#E9DDC8",
+   "family": "Beyaz",
+   "slug": "c-21-b"
+  },
+  {
+   "name": "C22-A",
+   "code": "C22-A",
+   "hex": "#EDE1CF",
+   "family": "Beyaz",
+   "slug": "c-22-a"
+  },
+  {
+   "name": "C33-A",
+   "code": "C33-A",
+   "hex": "#D0E6E5",
+   "family": "Beyaz",
+   "slug": "c-33-a"
+  },
+  {
+   "name": "HC1-D",
+   "code": "HC1-D",
+   "hex": "#817867",
+   "family": "Gri",
+   "slug": "hc-1-d"
+  },
+  {
+   "name": "HC1-E",
+   "code": "HC1-E",
+   "hex": "#E0D6C6",
+   "family": "Gri",
+   "slug": "hc-1-e"
+  },
+  {
+   "name": "HC4-A",
+   "code": "HC4-A",
+   "hex": "#D4E0E2",
+   "family": "Gri",
+   "slug": "hc-4-a"
+  },
+  {
+   "name": "HC4-D",
+   "code": "HC4-D",
+   "hex": "#CED0C5",
+   "family": "Gri",
+   "slug": "hc-4-d"
+  },
+  {
+   "name": "HC5-A",
+   "code": "HC5-A",
+   "hex": "#EDDFDE",
+   "family": "Gri",
+   "slug": "hc-5-a"
+  },
+  {
+   "name": "HC5-B",
+   "code": "HC5-B",
+   "hex": "#BABCB9",
+   "family": "Gri",
+   "slug": "hc-5-b"
+  },
+  {
+   "name": "HC6-A",
+   "code": "HC6-A",
+   "hex": "#E8D8DF",
+   "family": "Gri",
+   "slug": "hc-6-a"
+  },
+  {
+   "name": "HC6-C",
+   "code": "HC6-C",
+   "hex": "#ECE6DE",
+   "family": "Gri",
+   "slug": "hc-6-c"
+  },
+  {
+   "name": "HC6-D",
+   "code": "HC6-D",
+   "hex": "#BBD8D8",
+   "family": "Gri",
+   "slug": "hc-6-d"
+  },
+  {
+   "name": "HC7-A",
+   "code": "HC7-A",
+   "hex": "#DEDDD7",
+   "family": "Gri",
+   "slug": "hc-7-a"
+  },
+  {
+   "name": "HC7-D",
+   "code": "HC7-D",
+   "hex": "#837F7C",
+   "family": "Gri",
+   "slug": "hc-7-d"
+  },
+  {
+   "name": "HC8-A",
+   "code": "HC8-A",
+   "hex": "#634E56",
+   "family": "Gri",
+   "slug": "hc-8-a"
+  },
+  {
+   "name": "HC8-C",
+   "code": "HC8-C",
+   "hex": "#E2DDDD",
+   "family": "Gri",
+   "slug": "hc-8-c"
+  },
+  {
+   "name": "HC8-D",
+   "code": "HC8-D",
+   "hex": "#B8C9CE",
+   "family": "Gri",
+   "slug": "hc-8-d"
+  },
+  {
+   "name": "HC9-A",
+   "code": "HC9-A",
+   "hex": "#BEBFBB",
+   "family": "Gri",
+   "slug": "hc-9-a"
+  },
+  {
+   "name": "HC9-C",
+   "code": "HC9-C",
+   "hex": "#ECD7C7",
+   "family": "Gri",
+   "slug": "hc-9-c"
+  },
+  {
+   "name": "HC9-D",
+   "code": "HC9-D",
+   "hex": "#757C80",
+   "family": "Gri",
+   "slug": "hc-9-d"
+  },
+  {
+   "name": "HC10-B",
+   "code": "HC10-B",
+   "hex": "#EBE6DA",
+   "family": "Gri",
+   "slug": "hc-10-b"
+  },
+  {
+   "name": "HC10-C",
+   "code": "HC10-C",
+   "hex": "#DFDED7",
+   "family": "Gri",
+   "slug": "hc-10-c"
+  },
+  {
+   "name": "HC10-D",
+   "code": "HC10-D",
+   "hex": "#D0D1CA",
+   "family": "Gri",
+   "slug": "hc-10-d"
+  },
+  {
+   "name": "HC12-D",
+   "code": "HC12-D",
+   "hex": "#6B848A",
+   "family": "Gri",
+   "slug": "hc-12-d"
+  },
+  {
+   "name": "HC12-E",
+   "code": "HC12-E",
+   "hex": "#4A5E63",
+   "family": "Gri",
+   "slug": "hc-12-e"
+  },
+  {
+   "name": "OW2-B",
+   "code": "OW2-B",
+   "hex": "#E3E9E8",
+   "family": "Gri",
+   "slug": "ow-2-b"
+  },
+  {
+   "name": "OW2-C",
+   "code": "OW2-C",
+   "hex": "#DAE5E7",
+   "family": "Gri",
+   "slug": "ow-2-c"
+  },
+  {
+   "name": "OW3-C",
+   "code": "OW3-C",
+   "hex": "#DEEAE8",
+   "family": "Gri",
+   "slug": "ow-3-c"
+  },
+  {
+   "name": "OW5-C",
+   "code": "OW5-C",
+   "hex": "#E5EADD",
+   "family": "Gri",
+   "slug": "ow-5-c"
+  },
+  {
+   "name": "OW9-B",
+   "code": "OW9-B",
+   "hex": "#F0E3DF",
+   "family": "Gri",
+   "slug": "ow-9-b"
+  },
+  {
+   "name": "OW9-C",
+   "code": "OW9-C",
+   "hex": "#F0E2DF",
+   "family": "Gri",
+   "slug": "ow-9-c"
+  },
+  {
+   "name": "OW10-A",
+   "code": "OW10-A",
+   "hex": "#ECE4E2",
+   "family": "Gri",
+   "slug": "ow-10-a"
+  },
+  {
+   "name": "OW10-B",
+   "code": "OW10-B",
+   "hex": "#EBE2E1",
+   "family": "Gri",
+   "slug": "ow-10-b"
+  },
+  {
+   "name": "OW10-C",
+   "code": "OW10-C",
+   "hex": "#E7DADE",
+   "family": "Gri",
+   "slug": "ow-10-c"
+  },
+  {
+   "name": "OW11-A",
+   "code": "OW11-A",
+   "hex": "#E7E6E8",
+   "family": "Gri",
+   "slug": "ow-11-a"
+  },
+  {
+   "name": "OW11-B",
+   "code": "OW11-B",
+   "hex": "#E6E4E7",
+   "family": "Gri",
+   "slug": "ow-11-b"
+  },
+  {
+   "name": "OW11-C",
+   "code": "OW11-C",
+   "hex": "#E1E0E7",
+   "family": "Gri",
+   "slug": "ow-11-c"
+  },
+  {
+   "name": "OW12-A",
+   "code": "OW12-A",
+   "hex": "#EAE7E2",
+   "family": "Gri",
+   "slug": "ow-12-a"
+  },
+  {
+   "name": "OW12-B",
+   "code": "OW12-B",
+   "hex": "#E7E4DD",
+   "family": "Gri",
+   "slug": "ow-12-b"
+  },
+  {
+   "name": "OW12-C",
+   "code": "OW12-C",
+   "hex": "#E2DFDA",
+   "family": "Gri",
+   "slug": "ow-12-c"
+  },
+  {
+   "name": "OW13-A",
+   "code": "OW13-A",
+   "hex": "#ECE5DE",
+   "family": "Gri",
+   "slug": "ow-13-a"
+  },
+  {
+   "name": "OW13-B",
+   "code": "OW13-B",
+   "hex": "#EBE2DA",
+   "family": "Gri",
+   "slug": "ow-13-b"
+  },
+  {
+   "name": "OW13-C",
+   "code": "OW13-C",
+   "hex": "#E5DDD5",
+   "family": "Gri",
+   "slug": "ow-13-c"
+  },
+  {
+   "name": "OW14-B",
+   "code": "OW14-B",
+   "hex": "#EBE4DB",
+   "family": "Gri",
+   "slug": "ow-14-b"
+  },
+  {
+   "name": "OW14-C",
+   "code": "OW14-C",
+   "hex": "#EAE3D9",
+   "family": "Gri",
+   "slug": "ow-14-c"
+  },
+  {
+   "name": "OW15-A",
+   "code": "OW15-A",
+   "hex": "#E6E1D8",
+   "family": "Gri",
+   "slug": "ow-15-a"
+  },
+  {
+   "name": "OW15-B",
+   "code": "OW15-B",
+   "hex": "#ECE7DD",
+   "family": "Gri",
+   "slug": "ow-15-b"
+  },
+  {
+   "name": "OW16-B",
+   "code": "OW16-B",
+   "hex": "#ECE7DB",
+   "family": "Gri",
+   "slug": "ow-16-b"
+  },
+  {
+   "name": "OW16-C",
+   "code": "OW16-C",
+   "hex": "#E8E3D6",
+   "family": "Gri",
+   "slug": "ow-16-c"
+  },
+  {
+   "name": "OW17-A",
+   "code": "OW17-A",
+   "hex": "#E9E7E2",
+   "family": "Gri",
+   "slug": "ow-17-a"
+  },
+  {
+   "name": "OW17-B",
+   "code": "OW17-B",
+   "hex": "#E3E2DC",
+   "family": "Gri",
+   "slug": "ow-17-b"
+  },
+  {
+   "name": "OW17-C",
+   "code": "OW17-C",
+   "hex": "#DEDEDA",
+   "family": "Gri",
+   "slug": "ow-17-c"
+  },
+  {
+   "name": "OW18-A",
+   "code": "OW18-A",
+   "hex": "#E3E2DD",
+   "family": "Gri",
+   "slug": "ow-18-a"
+  },
+  {
+   "name": "OW18-B",
+   "code": "OW18-B",
+   "hex": "#E1DFDC",
+   "family": "Gri",
+   "slug": "ow-18-b"
+  },
+  {
+   "name": "OW18-C",
+   "code": "OW18-C",
+   "hex": "#D9D9D7",
+   "family": "Gri",
+   "slug": "ow-18-c"
+  },
+  {
+   "name": "OW19-A",
+   "code": "OW19-A",
+   "hex": "#E8E7E0",
+   "family": "Gri",
+   "slug": "ow-19-a"
+  },
+  {
+   "name": "OW19-B",
+   "code": "OW19-B",
+   "hex": "#E0E1DB",
+   "family": "Gri",
+   "slug": "ow-19-b"
+  },
+  {
+   "name": "OW19-C",
+   "code": "OW19-C",
+   "hex": "#DCDDD8",
+   "family": "Gri",
+   "slug": "ow-19-c"
+  },
+  {
+   "name": "OW20-A",
+   "code": "OW20-A",
+   "hex": "#E2E4E4",
+   "family": "Gri",
+   "slug": "ow-20-a"
+  },
+  {
+   "name": "OW20-B",
+   "code": "OW20-B",
+   "hex": "#E1E4E4",
+   "family": "Gri",
+   "slug": "ow-20-b"
+  },
+  {
+   "name": "OW20-C",
+   "code": "OW20-C",
+   "hex": "#DDE1E3",
+   "family": "Gri",
+   "slug": "ow-20-c"
+  },
+  {
+   "name": "OW21-A",
+   "code": "OW21-A",
+   "hex": "#E2E3E4",
+   "family": "Gri",
+   "slug": "ow-21-a"
+  },
+  {
+   "name": "OW21-B",
+   "code": "OW21-B",
+   "hex": "#DEE0E2",
+   "family": "Gri",
+   "slug": "ow-21-b"
+  },
+  {
+   "name": "OW21-C",
+   "code": "OW21-C",
+   "hex": "#DADDE0",
+   "family": "Gri",
+   "slug": "ow-21-c"
+  },
+  {
+   "name": "OW22-A",
+   "code": "OW22-A",
+   "hex": "#E9E7E5",
+   "family": "Gri",
+   "slug": "ow-22-a"
+  },
+  {
+   "name": "OW22-B",
+   "code": "OW22-B",
+   "hex": "#E6E4E4",
+   "family": "Gri",
+   "slug": "ow-22-b"
+  },
+  {
+   "name": "OW22-C",
+   "code": "OW22-C",
+   "hex": "#E0E0E3",
+   "family": "Gri",
+   "slug": "ow-22-c"
+  },
+  {
+   "name": "OW23-A",
+   "code": "OW23-A",
+   "hex": "#E9E5E5",
+   "family": "Gri",
+   "slug": "ow-23-a"
+  },
+  {
+   "name": "OW23-B",
+   "code": "OW23-B",
+   "hex": "#E7E2E5",
+   "family": "Gri",
+   "slug": "ow-23-b"
+  },
+  {
+   "name": "OW23-C",
+   "code": "OW23-C",
+   "hex": "#E2DDDE",
+   "family": "Gri",
+   "slug": "ow-23-c"
+  },
+  {
+   "name": "A7-A",
+   "code": "A7-A",
+   "hex": "#EEDEDD",
+   "family": "Gri",
+   "slug": "a-7-a"
+  },
+  {
+   "name": "A11-A",
+   "code": "A11-A",
+   "hex": "#EFE5DC",
+   "family": "Gri",
+   "slug": "a-11-a"
+  },
+  {
+   "name": "A31-A",
+   "code": "A31-A",
+   "hex": "#C8E3E2",
+   "family": "Gri",
+   "slug": "a-31-a"
+  },
+  {
+   "name": "A32-A",
+   "code": "A32-A",
+   "hex": "#D6E8E6",
+   "family": "Gri",
+   "slug": "a-32-a"
+  },
+  {
+   "name": "A34-A",
+   "code": "A34-A",
+   "hex": "#CBE1E5",
+   "family": "Gri",
+   "slug": "a-34-a"
+  },
+  {
+   "name": "A35-A",
+   "code": "A35-A",
+   "hex": "#D5E1E6",
+   "family": "Gri",
+   "slug": "a-35-a"
+  },
+  {
+   "name": "A35-B",
+   "code": "A35-B",
+   "hex": "#BCD4E4",
+   "family": "Gri",
+   "slug": "a-35-b"
+  },
+  {
+   "name": "A36-A",
+   "code": "A36-A",
+   "hex": "#D4DFE6",
+   "family": "Gri",
+   "slug": "a-36-a"
+  },
+  {
+   "name": "A36-B",
+   "code": "A36-B",
+   "hex": "#C2D2E1",
+   "family": "Gri",
+   "slug": "a-36-b"
+  },
+  {
+   "name": "A37-A",
+   "code": "A37-A",
+   "hex": "#DFE1E6",
+   "family": "Gri",
+   "slug": "a-37-a"
+  },
+  {
+   "name": "A37-B",
+   "code": "A37-B",
+   "hex": "#CAD1E3",
+   "family": "Gri",
+   "slug": "a-37-b"
+  },
+  {
+   "name": "A38-A",
+   "code": "A38-A",
+   "hex": "#E3E3E7",
+   "family": "Gri",
+   "slug": "a-38-a"
+  },
+  {
+   "name": "A38-B",
+   "code": "A38-B",
+   "hex": "#D1D3E2",
+   "family": "Gri",
+   "slug": "a-38-b"
+  },
+  {
+   "name": "A1-A",
+   "code": "A1-A",
+   "hex": "#E4DBE2",
+   "family": "Gri",
+   "slug": "a-1-a"
+  },
+  {
+   "name": "A1-B",
+   "code": "A1-B",
+   "hex": "#E1D3E0",
+   "family": "Gri",
+   "slug": "a-1-b"
+  },
+  {
+   "name": "A2-A",
+   "code": "A2-A",
+   "hex": "#E7D9E2",
+   "family": "Gri",
+   "slug": "a-2-a"
+  },
+  {
+   "name": "A2-B",
+   "code": "A2-B",
+   "hex": "#E3CEDE",
+   "family": "Gri",
+   "slug": "a-2-b"
+  },
+  {
+   "name": "A3-B",
+   "code": "A3-B",
+   "hex": "#E9D0DF",
+   "family": "Gri",
+   "slug": "a-3-b"
+  },
+  {
+   "name": "A4-A",
+   "code": "A4-A",
+   "hex": "#ECDFE6",
+   "family": "Gri",
+   "slug": "a-4-a"
+  },
+  {
+   "name": "A5-A",
+   "code": "A5-A",
+   "hex": "#EBDEE2",
+   "family": "Gri",
+   "slug": "a-5-a"
+  },
+  {
+   "name": "A6-A",
+   "code": "A6-A",
+   "hex": "#EADFE3",
+   "family": "Gri",
+   "slug": "a-6-a"
+  },
+  {
+   "name": "B11-A",
+   "code": "B11-A",
+   "hex": "#EFE5DA",
+   "family": "Gri",
+   "slug": "b-11-a"
+  },
+  {
+   "name": "B27-A",
+   "code": "B27-A",
+   "hex": "#E2EADD",
+   "family": "Gri",
+   "slug": "b-27-a"
+  },
+  {
+   "name": "B28-A",
+   "code": "B28-A",
+   "hex": "#DFEBE0",
+   "family": "Gri",
+   "slug": "b-28-a"
+  },
+  {
+   "name": "B30-A",
+   "code": "B30-A",
+   "hex": "#D8E8E2",
+   "family": "Gri",
+   "slug": "b-30-a"
+  },
+  {
+   "name": "B32-A",
+   "code": "B32-A",
+   "hex": "#D5E6E5",
+   "family": "Gri",
+   "slug": "b-32-a"
+  },
+  {
+   "name": "B34-A",
+   "code": "B34-A",
+   "hex": "#C8E0E5",
+   "family": "Gri",
+   "slug": "b-34-a"
+  },
+  {
+   "name": "B35-A",
+   "code": "B35-A",
+   "hex": "#CEDFE6",
+   "family": "Gri",
+   "slug": "b-35-a"
+  },
+  {
+   "name": "B36-A",
+   "code": "B36-A",
+   "hex": "#D9E1E6",
+   "family": "Gri",
+   "slug": "b-36-a"
+  },
+  {
+   "name": "B36-B",
+   "code": "B36-B",
+   "hex": "#BDD1E1",
+   "family": "Gri",
+   "slug": "b-36-b"
+  },
+  {
+   "name": "B37-A",
+   "code": "B37-A",
+   "hex": "#D9DEE4",
+   "family": "Gri",
+   "slug": "b-37-a"
+  },
+  {
+   "name": "B37-B",
+   "code": "B37-B",
+   "hex": "#C4CEDF",
+   "family": "Gri",
+   "slug": "b-37-b"
+  },
+  {
+   "name": "B38-A",
+   "code": "B38-A",
+   "hex": "#DADAE5",
+   "family": "Gri",
+   "slug": "b-38-a"
+  },
+  {
+   "name": "B38-B",
+   "code": "B38-B",
+   "hex": "#CACBDE",
+   "family": "Gri",
+   "slug": "b-38-b"
+  },
+  {
+   "name": "B1-A",
+   "code": "B1-A",
+   "hex": "#E4DDE0",
+   "family": "Gri",
+   "slug": "b-1-a"
+  },
+  {
+   "name": "B1-B",
+   "code": "B1-B",
+   "hex": "#D7CDDB",
+   "family": "Gri",
+   "slug": "b-1-b"
+  },
+  {
+   "name": "B1-C",
+   "code": "B1-C",
+   "hex": "#C0B7CE",
+   "family": "Gri",
+   "slug": "b-1-c"
+  },
+  {
+   "name": "B2-A",
+   "code": "B2-A",
+   "hex": "#E6D8DD",
+   "family": "Gri",
+   "slug": "b-2-a"
+  },
+  {
+   "name": "B2-B",
+   "code": "B2-B",
+   "hex": "#D8C5D4",
+   "family": "Gri",
+   "slug": "b-2-b"
+  },
+  {
+   "name": "C8-A",
+   "code": "C8-A",
+   "hex": "#EBE0D7",
+   "family": "Gri",
+   "slug": "c-8-a"
+  },
+  {
+   "name": "C8-B",
+   "code": "C8-B",
+   "hex": "#DFCDC2",
+   "family": "Gri",
+   "slug": "c-8-b"
+  },
+  {
+   "name": "C8-C",
+   "code": "C8-C",
+   "hex": "#C9B5AB",
+   "family": "Gri",
+   "slug": "c-8-c"
+  },
+  {
+   "name": "C8-D",
+   "code": "C8-D",
+   "hex": "#AF988D",
+   "family": "Gri",
+   "slug": "c-8-d"
+  },
+  {
+   "name": "C9-A",
+   "code": "C9-A",
+   "hex": "#E9DCD3",
+   "family": "Gri",
+   "slug": "c-9-a"
+  },
+  {
+   "name": "C9-B",
+   "code": "C9-B",
+   "hex": "#E5CDC3",
+   "family": "Gri",
+   "slug": "c-9-b"
+  },
+  {
+   "name": "C11-B",
+   "code": "C11-B",
+   "hex": "#E9D0C2",
+   "family": "Gri",
+   "slug": "c-11-b"
+  },
+  {
+   "name": "C15-A",
+   "code": "C15-A",
+   "hex": "#E9D9C9",
+   "family": "Gri",
+   "slug": "c-15-a"
+  },
+  {
+   "name": "C15-B",
+   "code": "C15-B",
+   "hex": "#DEC8B6",
+   "family": "Gri",
+   "slug": "c-15-b"
+  },
+  {
+   "name": "C25-A",
+   "code": "C25-A",
+   "hex": "#EAE5D7",
+   "family": "Gri",
+   "slug": "c-25-a"
+  },
+  {
+   "name": "C25-B",
+   "code": "C25-B",
+   "hex": "#DED6C0",
+   "family": "Gri",
+   "slug": "c-25-b"
+  },
+  {
+   "name": "C25-C",
+   "code": "C25-C",
+   "hex": "#C5BFA8",
+   "family": "Gri",
+   "slug": "c-25-c"
+  },
+  {
+   "name": "C26-A",
+   "code": "C26-A",
+   "hex": "#E8E5D8",
+   "family": "Gri",
+   "slug": "c-26-a"
+  },
+  {
+   "name": "C26-B",
+   "code": "C26-B",
+   "hex": "#E2DFC8",
+   "family": "Gri",
+   "slug": "c-26-b"
+  },
+  {
+   "name": "C28-A",
+   "code": "C28-A",
+   "hex": "#E5E6D9",
+   "family": "Gri",
+   "slug": "c-28-a"
+  },
+  {
+   "name": "C28-B",
+   "code": "C28-B",
+   "hex": "#DADECC",
+   "family": "Gri",
+   "slug": "c-28-b"
+  },
+  {
+   "name": "C28-C",
+   "code": "C28-C",
+   "hex": "#C4CCB5",
+   "family": "Gri",
+   "slug": "c-28-c"
+  },
+  {
+   "name": "C30-A",
+   "code": "C30-A",
+   "hex": "#DDE6DC",
+   "family": "Gri",
+   "slug": "c-30-a"
+  },
+  {
+   "name": "C30-B",
+   "code": "C30-B",
+   "hex": "#CBDED1",
+   "family": "Gri",
+   "slug": "c-30-b"
+  },
+  {
+   "name": "C31-A",
+   "code": "C31-A",
+   "hex": "#DCE5DD",
+   "family": "Gri",
+   "slug": "c-31-a"
+  },
+  {
+   "name": "C31-B",
+   "code": "C31-B",
+   "hex": "#D0DED6",
+   "family": "Gri",
+   "slug": "c-31-b"
+  },
+  {
+   "name": "C31-C",
+   "code": "C31-C",
+   "hex": "#B2CBC4",
+   "family": "Gri",
+   "slug": "c-31-c"
+  },
+  {
+   "name": "C31-F",
+   "code": "C31-F",
+   "hex": "#577167",
+   "family": "Gri",
+   "slug": "c-31-f"
+  },
+  {
+   "name": "C32-A",
+   "code": "C32-A",
+   "hex": "#D8E6E3",
+   "family": "Gri",
+   "slug": "c-32-a"
+  },
+  {
+   "name": "C32-B",
+   "code": "C32-B",
+   "hex": "#BBDADA",
+   "family": "Gri",
+   "slug": "c-32-b"
+  },
+  {
+   "name": "C34-A",
+   "code": "C34-A",
+   "hex": "#D1E3E4",
+   "family": "Gri",
+   "slug": "c-34-a"
+  },
+  {
+   "name": "C35-A",
+   "code": "C35-A",
+   "hex": "#D5E1E5",
+   "family": "Gri",
+   "slug": "c-35-a"
+  },
+  {
+   "name": "C35-B",
+   "code": "C35-B",
+   "hex": "#BED4E0",
+   "family": "Gri",
+   "slug": "c-35-b"
+  },
+  {
+   "name": "C36-A",
+   "code": "C36-A",
+   "hex": "#D4DFE6",
+   "family": "Gri",
+   "slug": "c-36-a"
+  },
+  {
+   "name": "C36-B",
+   "code": "C36-B",
+   "hex": "#C2D3E0",
+   "family": "Gri",
+   "slug": "c-36-b"
+  },
+  {
+   "name": "C37-A",
+   "code": "C37-A",
+   "hex": "#D5DCE1",
+   "family": "Gri",
+   "slug": "c-37-a"
+  },
+  {
+   "name": "C37-B",
+   "code": "C37-B",
+   "hex": "#C9D2DD",
+   "family": "Gri",
+   "slug": "c-37-b"
+  },
+  {
+   "name": "C38-A",
+   "code": "C38-A",
+   "hex": "#DDDDE1",
+   "family": "Gri",
+   "slug": "c-38-a"
+  },
+  {
+   "name": "C38-B",
+   "code": "C38-B",
+   "hex": "#D4D3DB",
+   "family": "Gri",
+   "slug": "c-38-b"
+  },
+  {
+   "name": "C38-C",
+   "code": "C38-C",
+   "hex": "#BDBDCE",
+   "family": "Gri",
+   "slug": "c-38-c"
+  },
+  {
+   "name": "C1-A",
+   "code": "C1-A",
+   "hex": "#DDD8DD",
+   "family": "Gri",
+   "slug": "c-1-a"
+  },
+  {
+   "name": "C1-B",
+   "code": "C1-B",
+   "hex": "#D2CED7",
+   "family": "Gri",
+   "slug": "c-1-b"
+  },
+  {
+   "name": "C1-C",
+   "code": "C1-C",
+   "hex": "#BDB8C8",
+   "family": "Gri",
+   "slug": "c-1-c"
+  },
+  {
+   "name": "C1-D",
+   "code": "C1-D",
+   "hex": "#9995AC",
+   "family": "Gri",
+   "slug": "c-1-d"
+  },
+  {
+   "name": "C1-E",
+   "code": "C1-E",
+   "hex": "#6C677B",
+   "family": "Gri",
+   "slug": "c-1-e"
+  },
+  {
+   "name": "C1-F",
+   "code": "C1-F",
+   "hex": "#595363",
+   "family": "Gri",
+   "slug": "c-1-f"
+  },
+  {
+   "name": "C2-A",
+   "code": "C2-A",
+   "hex": "#DFD4DD",
+   "family": "Gri",
+   "slug": "c-2-a"
+  },
+  {
+   "name": "C2-B",
+   "code": "C2-B",
+   "hex": "#D7C5CE",
+   "family": "Gri",
+   "slug": "c-2-b"
+  },
+  {
+   "name": "C2-C",
+   "code": "C2-C",
+   "hex": "#BDACBD",
+   "family": "Gri",
+   "slug": "c-2-c"
+  },
+  {
+   "name": "C2-F",
+   "code": "C2-F",
+   "hex": "#664F57",
+   "family": "Gri",
+   "slug": "c-2-f"
+  },
+  {
+   "name": "C3-A",
+   "code": "C3-A",
+   "hex": "#EAD7DB",
+   "family": "Gri",
+   "slug": "c-3-a"
+  },
+  {
+   "name": "C3-B",
+   "code": "C3-B",
+   "hex": "#E5CDD4",
+   "family": "Gri",
+   "slug": "c-3-b"
+  },
+  {
+   "name": "C4-A",
+   "code": "C4-A",
+   "hex": "#EBDEDD",
+   "family": "Gri",
+   "slug": "c-4-a"
+  },
+  {
+   "name": "C4-B",
+   "code": "C4-B",
+   "hex": "#E6CBCF",
+   "family": "Gri",
+   "slug": "c-4-b"
+  },
+  {
+   "name": "C5-A",
+   "code": "C5-A",
+   "hex": "#EBDCDB",
+   "family": "Gri",
+   "slug": "c-5-a"
+  },
+  {
+   "name": "C5-B",
+   "code": "C5-B",
+   "hex": "#E3CAC8",
+   "family": "Gri",
+   "slug": "c-5-b"
+  },
+  {
+   "name": "C5-C",
+   "code": "C5-C",
+   "hex": "#CDAFAF",
+   "family": "Gri",
+   "slug": "c-5-c"
+  },
+  {
+   "name": "D7-A",
+   "code": "D7-A",
+   "hex": "#E4DCD6",
+   "family": "Gri",
+   "slug": "d-7-a"
+  },
+  {
+   "name": "D7-B",
+   "code": "D7-B",
+   "hex": "#D4CCC8",
+   "family": "Gri",
+   "slug": "d-7-b"
+  },
+  {
+   "name": "D7-C",
+   "code": "D7-C",
+   "hex": "#BCB4B2",
+   "family": "Gri",
+   "slug": "d-7-c"
+  },
+  {
+   "name": "D7-D",
+   "code": "D7-D",
+   "hex": "#9F9592",
+   "family": "Gri",
+   "slug": "d-7-d"
+  },
+  {
+   "name": "D7-E",
+   "code": "D7-E",
+   "hex": "#877873",
+   "family": "Gri",
+   "slug": "d-7-e"
+  },
+  {
+   "name": "D7-F",
+   "code": "D7-F",
+   "hex": "#695850",
+   "family": "Gri",
+   "slug": "d-7-f"
+  },
+  {
+   "name": "D8-A",
+   "code": "D8-A",
+   "hex": "#E4E0DB",
+   "family": "Gri",
+   "slug": "d-8-a"
+  },
+  {
+   "name": "D8-B",
+   "code": "D8-B",
+   "hex": "#D4CFCD",
+   "family": "Gri",
+   "slug": "d-8-b"
+  },
+  {
+   "name": "D8-C",
+   "code": "D8-C",
+   "hex": "#BBB8B5",
+   "family": "Gri",
+   "slug": "d-8-c"
+  },
+  {
+   "name": "D8-D",
+   "code": "D8-D",
+   "hex": "#9D9A98",
+   "family": "Gri",
+   "slug": "d-8-d"
+  },
+  {
+   "name": "D8-E",
+   "code": "D8-E",
+   "hex": "#7F7977",
+   "family": "Gri",
+   "slug": "d-8-e"
+  },
+  {
+   "name": "D8-F",
+   "code": "D8-F",
+   "hex": "#5F5852",
+   "family": "Gri",
+   "slug": "d-8-f"
+  },
+  {
+   "name": "D9-A",
+   "code": "D9-A",
+   "hex": "#E2E0DA",
+   "family": "Gri",
+   "slug": "d-9-a"
+  },
+  {
+   "name": "D9-B",
+   "code": "D9-B",
+   "hex": "#D2D1CF",
+   "family": "Gri",
+   "slug": "d-9-b"
+  },
+  {
+   "name": "D9-C",
+   "code": "D9-C",
+   "hex": "#B9BBB8",
+   "family": "Gri",
+   "slug": "d-9-c"
+  },
+  {
+   "name": "D9-D",
+   "code": "D9-D",
+   "hex": "#9A9B9A",
+   "family": "Gri",
+   "slug": "d-9-d"
+  },
+  {
+   "name": "D9-E",
+   "code": "D9-E",
+   "hex": "#6E6D6A",
+   "family": "Gri",
+   "slug": "d-9-e"
+  },
+  {
+   "name": "D9-F",
+   "code": "D9-F",
+   "hex": "#4E4C49",
+   "family": "Gri",
+   "slug": "d-9-f"
+  },
+  {
+   "name": "D11-A",
+   "code": "D11-A",
+   "hex": "#E2DAD5",
+   "family": "Gri",
+   "slug": "d-11-a"
+  },
+  {
+   "name": "D11-B",
+   "code": "D11-B",
+   "hex": "#D6CAC3",
+   "family": "Gri",
+   "slug": "d-11-b"
+  },
+  {
+   "name": "D11-C",
+   "code": "D11-C",
+   "hex": "#BCAEA7",
+   "family": "Gri",
+   "slug": "d-11-c"
+  },
+  {
+   "name": "D11-D",
+   "code": "D11-D",
+   "hex": "#B09F97",
+   "family": "Gri",
+   "slug": "d-11-d"
+  },
+  {
+   "name": "D11-E",
+   "code": "D11-E",
+   "hex": "#907E75",
+   "family": "Gri",
+   "slug": "d-11-e"
+  },
+  {
+   "name": "D11-F",
+   "code": "D11-F",
+   "hex": "#6B584D",
+   "family": "Gri",
+   "slug": "d-11-f"
+  },
+  {
+   "name": "D12-A",
+   "code": "D12-A",
+   "hex": "#E9DFD7",
+   "family": "Gri",
+   "slug": "d-12-a"
+  },
+  {
+   "name": "D12-B",
+   "code": "D12-B",
+   "hex": "#DBCBC3",
+   "family": "Gri",
+   "slug": "d-12-b"
+  },
+  {
+   "name": "D12-C",
+   "code": "D12-C",
+   "hex": "#C8B6AC",
+   "family": "Gri",
+   "slug": "d-12-c"
+  },
+  {
+   "name": "D12-D",
+   "code": "D12-D",
+   "hex": "#B29D93",
+   "family": "Gri",
+   "slug": "d-12-d"
+  },
+  {
+   "name": "D13-A",
+   "code": "D13-A",
+   "hex": "#E9DDD3",
+   "family": "Gri",
+   "slug": "d-13-a"
+  },
+  {
+   "name": "D13-B",
+   "code": "D13-B",
+   "hex": "#E0D2C6",
+   "family": "Gri",
+   "slug": "d-13-b"
+  },
+  {
+   "name": "D13-C",
+   "code": "D13-C",
+   "hex": "#D1C0B3",
+   "family": "Gri",
+   "slug": "d-13-c"
+  },
+  {
+   "name": "D13-D",
+   "code": "D13-D",
+   "hex": "#B7A495",
+   "family": "Gri",
+   "slug": "d-13-d"
+  },
+  {
+   "name": "D14-A",
+   "code": "D14-A",
+   "hex": "#E5DCD4",
+   "family": "Gri",
+   "slug": "d-14-a"
+  },
+  {
+   "name": "D14-B",
+   "code": "D14-B",
+   "hex": "#DAD2CC",
+   "family": "Gri",
+   "slug": "d-14-b"
+  },
+  {
+   "name": "D14-C",
+   "code": "D14-C",
+   "hex": "#C8BFB9",
+   "family": "Gri",
+   "slug": "d-14-c"
+  },
+  {
+   "name": "D14-D",
+   "code": "D14-D",
+   "hex": "#ABA19A",
+   "family": "Gri",
+   "slug": "d-14-d"
+  },
+  {
+   "name": "D14-E",
+   "code": "D14-E",
+   "hex": "#8D8178",
+   "family": "Gri",
+   "slug": "d-14-e"
+  },
+  {
+   "name": "D14-F",
+   "code": "D14-F",
+   "hex": "#6B5E55",
+   "family": "Gri",
+   "slug": "d-14-f"
+  },
+  {
+   "name": "D15-A",
+   "code": "D15-A",
+   "hex": "#E6DDD1",
+   "family": "Gri",
+   "slug": "d-15-a"
+  },
+  {
+   "name": "D15-B",
+   "code": "D15-B",
+   "hex": "#D9CEC3",
+   "family": "Gri",
+   "slug": "d-15-b"
+  },
+  {
+   "name": "D15-C",
+   "code": "D15-C",
+   "hex": "#C4B9AF",
+   "family": "Gri",
+   "slug": "d-15-c"
+  },
+  {
+   "name": "D15-D",
+   "code": "D15-D",
+   "hex": "#A79B8F",
+   "family": "Gri",
+   "slug": "d-15-d"
+  },
+  {
+   "name": "D15-E",
+   "code": "D15-E",
+   "hex": "#8B7D70",
+   "family": "Gri",
+   "slug": "d-15-e"
+  },
+  {
+   "name": "D15-F",
+   "code": "D15-F",
+   "hex": "#6C5B4E",
+   "family": "Gri",
+   "slug": "d-15-f"
+  },
+  {
+   "name": "D17-A",
+   "code": "D17-A",
+   "hex": "#DBD4C7",
+   "family": "Gri",
+   "slug": "d-17-a"
+  },
+  {
+   "name": "D17-B",
+   "code": "D17-B",
+   "hex": "#C7C0B4",
+   "family": "Gri",
+   "slug": "d-17-b"
+  },
+  {
+   "name": "D17-C",
+   "code": "D17-C",
+   "hex": "#B3AC9D",
+   "family": "Gri",
+   "slug": "d-17-c"
+  },
+  {
+   "name": "D17-D",
+   "code": "D17-D",
+   "hex": "#9F9786",
+   "family": "Gri",
+   "slug": "d-17-d"
+  },
+  {
+   "name": "D17-E",
+   "code": "D17-E",
+   "hex": "#827967",
+   "family": "Gri",
+   "slug": "d-17-e"
+  },
+  {
+   "name": "D17-F",
+   "code": "D17-F",
+   "hex": "#6E6453",
+   "family": "Gri",
+   "slug": "d-17-f"
+  },
+  {
+   "name": "D18-A",
+   "code": "D18-A",
+   "hex": "#E7E1D6",
+   "family": "Gri",
+   "slug": "d-18-a"
+  },
+  {
+   "name": "D18-B",
+   "code": "D18-B",
+   "hex": "#DCD4C7",
+   "family": "Gri",
+   "slug": "d-18-b"
+  },
+  {
+   "name": "D18-C",
+   "code": "D18-C",
+   "hex": "#C6BFAF",
+   "family": "Gri",
+   "slug": "d-18-c"
+  },
+  {
+   "name": "D18-D",
+   "code": "D18-D",
+   "hex": "#ABA28E",
+   "family": "Gri",
+   "slug": "d-18-d"
+  },
+  {
+   "name": "D18-F",
+   "code": "D18-F",
+   "hex": "#5E5846",
+   "family": "Gri",
+   "slug": "d-18-f"
+  },
+  {
+   "name": "D19-A",
+   "code": "D19-A",
+   "hex": "#E4E2DC",
+   "family": "Gri",
+   "slug": "d-19-a"
+  },
+  {
+   "name": "D19-B",
+   "code": "D19-B",
+   "hex": "#D6D2C9",
+   "family": "Gri",
+   "slug": "d-19-b"
+  },
+  {
+   "name": "D19-C",
+   "code": "D19-C",
+   "hex": "#C4C2B8",
+   "family": "Gri",
+   "slug": "d-19-c"
+  },
+  {
+   "name": "D19-D",
+   "code": "D19-D",
+   "hex": "#A29F94",
+   "family": "Gri",
+   "slug": "d-19-d"
+  },
+  {
+   "name": "D19-E",
+   "code": "D19-E",
+   "hex": "#858072",
+   "family": "Gri",
+   "slug": "d-19-e"
+  },
+  {
+   "name": "D19-F",
+   "code": "D19-F",
+   "hex": "#605C50",
+   "family": "Gri",
+   "slug": "d-19-f"
+  },
+  {
+   "name": "D20-A",
+   "code": "D20-A",
+   "hex": "#DCDAD4",
+   "family": "Gri",
+   "slug": "d-20-a"
+  },
+  {
+   "name": "D20-B",
+   "code": "D20-B",
+   "hex": "#D7D4CF",
+   "family": "Gri",
+   "slug": "d-20-b"
+  },
+  {
+   "name": "D20-C",
+   "code": "D20-C",
+   "hex": "#BEBEBB",
+   "family": "Gri",
+   "slug": "d-20-c"
+  },
+  {
+   "name": "D20-D",
+   "code": "D20-D",
+   "hex": "#A0A29F",
+   "family": "Gri",
+   "slug": "d-20-d"
+  },
+  {
+   "name": "D20-E",
+   "code": "D20-E",
+   "hex": "#81827D",
+   "family": "Gri",
+   "slug": "d-20-e"
+  },
+  {
+   "name": "D20-F",
+   "code": "D20-F",
+   "hex": "#585751",
+   "family": "Gri",
+   "slug": "d-20-f"
+  },
+  {
+   "name": "D21-A",
+   "code": "D21-A",
+   "hex": "#DCDDD6",
+   "family": "Gri",
+   "slug": "d-21-a"
+  },
+  {
+   "name": "D21-B",
+   "code": "D21-B",
+   "hex": "#D3D1C3",
+   "family": "Gri",
+   "slug": "d-21-b"
+  },
+  {
+   "name": "D21-C",
+   "code": "D21-C",
+   "hex": "#BEBDAD",
+   "family": "Gri",
+   "slug": "d-21-c"
+  },
+  {
+   "name": "D21-D",
+   "code": "D21-D",
+   "hex": "#A1A08C",
+   "family": "Gri",
+   "slug": "d-21-d"
+  },
+  {
+   "name": "D21-F",
+   "code": "D21-F",
+   "hex": "#64614D",
+   "family": "Gri",
+   "slug": "d-21-f"
+  },
+  {
+   "name": "D22-A",
+   "code": "D22-A",
+   "hex": "#E2E1DB",
+   "family": "Gri",
+   "slug": "d-22-a"
+  },
+  {
+   "name": "D22-B",
+   "code": "D22-B",
+   "hex": "#D0D1C6",
+   "family": "Gri",
+   "slug": "d-22-b"
+  },
+  {
+   "name": "D22-C",
+   "code": "D22-C",
+   "hex": "#B6B8AA",
+   "family": "Gri",
+   "slug": "d-22-c"
+  },
+  {
+   "name": "D22-D",
+   "code": "D22-D",
+   "hex": "#9C9E8C",
+   "family": "Gri",
+   "slug": "d-22-d"
+  },
+  {
+   "name": "D22-E",
+   "code": "D22-E",
+   "hex": "#7A7B68",
+   "family": "Gri",
+   "slug": "d-22-e"
+  },
+  {
+   "name": "D22-F",
+   "code": "D22-F",
+   "hex": "#626250",
+   "family": "Gri",
+   "slug": "d-22-f"
+  },
+  {
+   "name": "D23-A",
+   "code": "D23-A",
+   "hex": "#E0DFD9",
+   "family": "Gri",
+   "slug": "d-23-a"
+  },
+  {
+   "name": "D23-B",
+   "code": "D23-B",
+   "hex": "#D0D1CC",
+   "family": "Gri",
+   "slug": "d-23-b"
+  },
+  {
+   "name": "D23-C",
+   "code": "D23-C",
+   "hex": "#BCBFB9",
+   "family": "Gri",
+   "slug": "d-23-c"
+  },
+  {
+   "name": "D23-D",
+   "code": "D23-D",
+   "hex": "#A0A49D",
+   "family": "Gri",
+   "slug": "d-23-d"
+  },
+  {
+   "name": "D23-E",
+   "code": "D23-E",
+   "hex": "#767B71",
+   "family": "Gri",
+   "slug": "d-23-e"
+  },
+  {
+   "name": "D23-F",
+   "code": "D23-F",
+   "hex": "#5B5D52",
+   "family": "Gri",
+   "slug": "d-23-f"
+  },
+  {
+   "name": "D24-A",
+   "code": "D24-A",
+   "hex": "#DEE0D9",
+   "family": "Gri",
+   "slug": "d-24-a"
+  },
+  {
+   "name": "D24-B",
+   "code": "D24-B",
+   "hex": "#CED5CC",
+   "family": "Gri",
+   "slug": "d-24-b"
+  },
+  {
+   "name": "D24-C",
+   "code": "D24-C",
+   "hex": "#B4BDB3",
+   "family": "Gri",
+   "slug": "d-24-c"
+  },
+  {
+   "name": "D24-D",
+   "code": "D24-D",
+   "hex": "#95A194",
+   "family": "Gri",
+   "slug": "d-24-d"
+  },
+  {
+   "name": "D24-E",
+   "code": "D24-E",
+   "hex": "#7A8475",
+   "family": "Gri",
+   "slug": "d-24-e"
+  },
+  {
+   "name": "D24-F",
+   "code": "D24-F",
+   "hex": "#586052",
+   "family": "Gri",
+   "slug": "d-24-f"
+  },
+  {
+   "name": "D25-A",
+   "code": "D25-A",
+   "hex": "#DADEDD",
+   "family": "Gri",
+   "slug": "d-25-a"
+  },
+  {
+   "name": "D25-B",
+   "code": "D25-B",
+   "hex": "#C8CDCB",
+   "family": "Gri",
+   "slug": "d-25-b"
+  },
+  {
+   "name": "D25-C",
+   "code": "D25-C",
+   "hex": "#AEB6B4",
+   "family": "Gri",
+   "slug": "d-25-c"
+  },
+  {
+   "name": "D25-D",
+   "code": "D25-D",
+   "hex": "#949E9B",
+   "family": "Gri",
+   "slug": "d-25-d"
+  },
+  {
+   "name": "D25-E",
+   "code": "D25-E",
+   "hex": "#707A77",
+   "family": "Gri",
+   "slug": "d-25-e"
+  },
+  {
+   "name": "D25-F",
+   "code": "D25-F",
+   "hex": "#5E6561",
+   "family": "Gri",
+   "slug": "d-25-f"
+  },
+  {
+   "name": "D26-A",
+   "code": "D26-A",
+   "hex": "#CFD7CF",
+   "family": "Gri",
+   "slug": "d-26-a"
+  },
+  {
+   "name": "D26-B",
+   "code": "D26-B",
+   "hex": "#C1CCC7",
+   "family": "Gri",
+   "slug": "d-26-b"
+  },
+  {
+   "name": "D26-C",
+   "code": "D26-C",
+   "hex": "#A3B1AE",
+   "family": "Gri",
+   "slug": "d-26-c"
+  },
+  {
+   "name": "D26-D",
+   "code": "D26-D",
+   "hex": "#859490",
+   "family": "Gri",
+   "slug": "d-26-d"
+  },
+  {
+   "name": "D26-E",
+   "code": "D26-E",
+   "hex": "#626F6A",
+   "family": "Gri",
+   "slug": "d-26-e"
+  },
+  {
+   "name": "D26-F",
+   "code": "D26-F",
+   "hex": "#505B53",
+   "family": "Gri",
+   "slug": "d-26-f"
+  },
+  {
+   "name": "D27-A",
+   "code": "D27-A",
+   "hex": "#D1DDDC",
+   "family": "Gri",
+   "slug": "d-27-a"
+  },
+  {
+   "name": "D27-B",
+   "code": "D27-B",
+   "hex": "#C7D2D1",
+   "family": "Gri",
+   "slug": "d-27-b"
+  },
+  {
+   "name": "D27-C",
+   "code": "D27-C",
+   "hex": "#ABBDC0",
+   "family": "Gri",
+   "slug": "d-27-c"
+  },
+  {
+   "name": "D27-D",
+   "code": "D27-D",
+   "hex": "#879FA4",
+   "family": "Gri",
+   "slug": "d-27-d"
+  },
+  {
+   "name": "D27-E",
+   "code": "D27-E",
+   "hex": "#6A8389",
+   "family": "Gri",
+   "slug": "d-27-e"
+  },
+  {
+   "name": "D27-F",
+   "code": "D27-F",
+   "hex": "#495A5D",
+   "family": "Gri",
+   "slug": "d-27-f"
+  },
+  {
+   "name": "D28-A",
+   "code": "D28-A",
+   "hex": "#D6DEDE",
+   "family": "Gri",
+   "slug": "d-28-a"
+  },
+  {
+   "name": "D28-B",
+   "code": "D28-B",
+   "hex": "#C2CCCE",
+   "family": "Gri",
+   "slug": "d-28-b"
+  },
+  {
+   "name": "D28-C",
+   "code": "D28-C",
+   "hex": "#A3B1B6",
+   "family": "Gri",
+   "slug": "d-28-c"
+  },
+  {
+   "name": "D28-D",
+   "code": "D28-D",
+   "hex": "#86959A",
+   "family": "Gri",
+   "slug": "d-28-d"
+  },
+  {
+   "name": "D28-E",
+   "code": "D28-E",
+   "hex": "#677278",
+   "family": "Gri",
+   "slug": "d-28-e"
+  },
+  {
+   "name": "D28-F",
+   "code": "D28-F",
+   "hex": "#565F62",
+   "family": "Gri",
+   "slug": "d-28-f"
+  },
+  {
+   "name": "D29-A",
+   "code": "D29-A",
+   "hex": "#DDDBD6",
+   "family": "Gri",
+   "slug": "d-29-a"
+  },
+  {
+   "name": "D29-B",
+   "code": "D29-B",
+   "hex": "#D6D4D0",
+   "family": "Gri",
+   "slug": "d-29-b"
+  },
+  {
+   "name": "D29-C",
+   "code": "D29-C",
+   "hex": "#BDBDBC",
+   "family": "Gri",
+   "slug": "d-29-c"
+  },
+  {
+   "name": "D29-D",
+   "code": "D29-D",
+   "hex": "#9C9D9C",
+   "family": "Gri",
+   "slug": "d-29-d"
+  },
+  {
+   "name": "D29-E",
+   "code": "D29-E",
+   "hex": "#7E807F",
+   "family": "Gri",
+   "slug": "d-29-e"
+  },
+  {
+   "name": "D29-F",
+   "code": "D29-F",
+   "hex": "#60605E",
+   "family": "Gri",
+   "slug": "d-29-f"
+  },
+  {
+   "name": "D30-A",
+   "code": "D30-A",
+   "hex": "#D3D4D3",
+   "family": "Gri",
+   "slug": "d-30-a"
+  },
+  {
+   "name": "D30-B",
+   "code": "D30-B",
+   "hex": "#C4C7C9",
+   "family": "Gri",
+   "slug": "d-30-b"
+  },
+  {
+   "name": "D30-C",
+   "code": "D30-C",
+   "hex": "#B9BBBC",
+   "family": "Gri",
+   "slug": "d-30-c"
+  },
+  {
+   "name": "D30-D",
+   "code": "D30-D",
+   "hex": "#9DA1A3",
+   "family": "Gri",
+   "slug": "d-30-d"
+  },
+  {
+   "name": "D30-E",
+   "code": "D30-E",
+   "hex": "#7D8081",
+   "family": "Gri",
+   "slug": "d-30-e"
+  },
+  {
+   "name": "D30-F",
+   "code": "D30-F",
+   "hex": "#575757",
+   "family": "Gri",
+   "slug": "d-30-f"
+  },
+  {
+   "name": "D31-A",
+   "code": "D31-A",
+   "hex": "#D5D7D6",
+   "family": "Gri",
+   "slug": "d-31-a"
+  },
+  {
+   "name": "D31-B",
+   "code": "D31-B",
+   "hex": "#CCCFD0",
+   "family": "Gri",
+   "slug": "d-31-b"
+  },
+  {
+   "name": "D31-C",
+   "code": "D31-C",
+   "hex": "#B2B9BB",
+   "family": "Gri",
+   "slug": "d-31-c"
+  },
+  {
+   "name": "D31-D",
+   "code": "D31-D",
+   "hex": "#959CA2",
+   "family": "Gri",
+   "slug": "d-31-d"
+  },
+  {
+   "name": "D31-E",
+   "code": "D31-E",
+   "hex": "#767D81",
+   "family": "Gri",
+   "slug": "d-31-e"
+  },
+  {
+   "name": "D31-F",
+   "code": "D31-F",
+   "hex": "#505658",
+   "family": "Gri",
+   "slug": "d-31-f"
+  },
+  {
+   "name": "D34-A",
+   "code": "D34-A",
+   "hex": "#D3DADD",
+   "family": "Gri",
+   "slug": "d-34-a"
+  },
+  {
+   "name": "D34-B",
+   "code": "D34-B",
+   "hex": "#B7C8CE",
+   "family": "Gri",
+   "slug": "d-34-b"
+  },
+  {
+   "name": "D34-C",
+   "code": "D34-C",
+   "hex": "#9AAFB9",
+   "family": "Gri",
+   "slug": "d-34-c"
+  },
+  {
+   "name": "D34-D",
+   "code": "D34-D",
+   "hex": "#78909D",
+   "family": "Gri",
+   "slug": "d-34-d"
+  },
+  {
+   "name": "D34-E",
+   "code": "D34-E",
+   "hex": "#596C78",
+   "family": "Gri",
+   "slug": "d-34-e"
+  },
+  {
+   "name": "D34-F",
+   "code": "D34-F",
+   "hex": "#4B5962",
+   "family": "Gri",
+   "slug": "d-34-f"
+  },
+  {
+   "name": "D35-A",
+   "code": "D35-A",
+   "hex": "#CCD7DC",
+   "family": "Gri",
+   "slug": "d-35-a"
+  },
+  {
+   "name": "D35-B",
+   "code": "D35-B",
+   "hex": "#BCCAD3",
+   "family": "Gri",
+   "slug": "d-35-b"
+  },
+  {
+   "name": "D35-C",
+   "code": "D35-C",
+   "hex": "#9EB1C1",
+   "family": "Gri",
+   "slug": "d-35-c"
+  },
+  {
+   "name": "D35-F",
+   "code": "D35-F",
+   "hex": "#505E6F",
+   "family": "Gri",
+   "slug": "d-35-f"
+  },
+  {
+   "name": "D38-A",
+   "code": "D38-A",
+   "hex": "#D4D6DB",
+   "family": "Gri",
+   "slug": "d-38-a"
+  },
+  {
+   "name": "D38-B",
+   "code": "D38-B",
+   "hex": "#C1C6D1",
+   "family": "Gri",
+   "slug": "d-38-b"
+  },
+  {
+   "name": "D38-C",
+   "code": "D38-C",
+   "hex": "#A3ABBB",
+   "family": "Gri",
+   "slug": "d-38-c"
+  },
+  {
+   "name": "D38-D",
+   "code": "D38-D",
+   "hex": "#A3ABBB",
+   "family": "Gri",
+   "slug": "d-38-d"
+  },
+  {
+   "name": "D38-E",
+   "code": "D38-E",
+   "hex": "#656B7C",
+   "family": "Gri",
+   "slug": "d-38-e"
+  },
+  {
+   "name": "D38-F",
+   "code": "D38-F",
+   "hex": "#525664",
+   "family": "Gri",
+   "slug": "d-38-f"
+  },
+  {
+   "name": "D1-A",
+   "code": "D1-A",
+   "hex": "#DBD7DB",
+   "family": "Gri",
+   "slug": "d-1-a"
+  },
+  {
+   "name": "D1-B",
+   "code": "D1-B",
+   "hex": "#D1CDD5",
+   "family": "Gri",
+   "slug": "d-1-b"
+  },
+  {
+   "name": "D1-C",
+   "code": "D1-C",
+   "hex": "#BCB9C7",
+   "family": "Gri",
+   "slug": "d-1-c"
+  },
+  {
+   "name": "D1-D",
+   "code": "D1-D",
+   "hex": "#9C9AAB",
+   "family": "Gri",
+   "slug": "d-1-d"
+  },
+  {
+   "name": "D1-E",
+   "code": "D1-E",
+   "hex": "#6E6878",
+   "family": "Gri",
+   "slug": "d-1-e"
+  },
+  {
+   "name": "D1-F",
+   "code": "D1-F",
+   "hex": "#595361",
+   "family": "Gri",
+   "slug": "d-1-f"
+  },
+  {
+   "name": "D3-A",
+   "code": "D3-A",
+   "hex": "#E6DCDA",
+   "family": "Gri",
+   "slug": "d-3-a"
+  },
+  {
+   "name": "D3-B",
+   "code": "D3-B",
+   "hex": "#D8CBCD",
+   "family": "Gri",
+   "slug": "d-3-b"
+  },
+  {
+   "name": "D3-C",
+   "code": "D3-C",
+   "hex": "#C4B5B9",
+   "family": "Gri",
+   "slug": "d-3-c"
+  },
+  {
+   "name": "D3-D",
+   "code": "D3-D",
+   "hex": "#A6959B",
+   "family": "Gri",
+   "slug": "d-3-d"
+  },
+  {
+   "name": "D3-E",
+   "code": "D3-E",
+   "hex": "#7E676A",
+   "family": "Gri",
+   "slug": "d-3-e"
+  },
+  {
+   "name": "D3-F",
+   "code": "D3-F",
+   "hex": "#64514F",
+   "family": "Gri",
+   "slug": "d-3-f"
+  },
+  {
+   "name": "D5-A",
+   "code": "D5-A",
+   "hex": "#E3DAD7",
+   "family": "Gri",
+   "slug": "d-5-a"
+  },
+  {
+   "name": "D5-B",
+   "code": "D5-B",
+   "hex": "#DCD0CB",
+   "family": "Gri",
+   "slug": "d-5-b"
+  },
+  {
+   "name": "D5-C",
+   "code": "D5-C",
+   "hex": "#C4B9B7",
+   "family": "Gri",
+   "slug": "d-5-c"
+  },
+  {
+   "name": "D5-D",
+   "code": "D5-D",
+   "hex": "#AB9C99",
+   "family": "Gri",
+   "slug": "d-5-d"
+  },
+  {
+   "name": "D5-E",
+   "code": "D5-E",
+   "hex": "#86736F",
+   "family": "Gri",
+   "slug": "d-5-e"
+  },
+  {
+   "name": "D5-F",
+   "code": "D5-F",
+   "hex": "#67554D",
+   "family": "Gri",
+   "slug": "d-5-f"
+  },
+  {
+   "name": "D6-A",
+   "code": "D6-A",
+   "hex": "#E5DCD7",
+   "family": "Gri",
+   "slug": "d-6-a"
+  },
+  {
+   "name": "D6-B",
+   "code": "D6-B",
+   "hex": "#D8CCC5",
+   "family": "Gri",
+   "slug": "d-6-b"
+  },
+  {
+   "name": "D6-C",
+   "code": "D6-C",
+   "hex": "#C5B6B1",
+   "family": "Gri",
+   "slug": "d-6-c"
+  },
+  {
+   "name": "D6-D",
+   "code": "D6-D",
+   "hex": "#AC9993",
+   "family": "Gri",
+   "slug": "d-6-d"
+  },
+  {
+   "name": "D6-E",
+   "code": "D6-E",
+   "hex": "#897168",
+   "family": "Gri",
+   "slug": "d-6-e"
+  },
+  {
+   "name": "HC1-B",
+   "code": "HC1-B",
+   "hex": "#F3CAAE",
+   "family": "Bej",
+   "slug": "hc-1-b"
+  },
+  {
+   "name": "HC3-B",
+   "code": "HC3-B",
+   "hex": "#F3E9C7",
+   "family": "Bej",
+   "slug": "hc-3-b"
+  },
+  {
+   "name": "HC4-B",
+   "code": "HC4-B",
+   "hex": "#F4D4AD",
+   "family": "Bej",
+   "slug": "hc-4-b"
+  },
+  {
+   "name": "HC7-C",
+   "code": "HC7-C",
+   "hex": "#ECC7B7",
+   "family": "Bej",
+   "slug": "hc-7-c"
+  },
+  {
+   "name": "HC9-B",
+   "code": "HC9-B",
+   "hex": "#DBBAAD",
+   "family": "Bej",
+   "slug": "hc-9-b"
+  },
+  {
+   "name": "HC12-C",
+   "code": "HC12-C",
+   "hex": "#E1C6A2",
+   "family": "Bej",
+   "slug": "hc-12-c"
+  },
+  {
+   "name": "A9-B",
+   "code": "A9-B",
+   "hex": "#F9D2C3",
+   "family": "Bej",
+   "slug": "a-9-b"
+  },
+  {
+   "name": "A10-C",
+   "code": "A10-C",
+   "hex": "#F8CBB6",
+   "family": "Bej",
+   "slug": "a-10-c"
+  },
+  {
+   "name": "A11-C",
+   "code": "A11-C",
+   "hex": "#FBD2B4",
+   "family": "Bej",
+   "slug": "a-11-c"
+  },
+  {
+   "name": "A12-C",
+   "code": "A12-C",
+   "hex": "#F7D5BD",
+   "family": "Bej",
+   "slug": "a-12-c"
+  },
+  {
+   "name": "A13-B",
+   "code": "A13-B",
+   "hex": "#F5DAC0",
+   "family": "Bej",
+   "slug": "a-13-b"
+  },
+  {
+   "name": "A13-C",
+   "code": "A13-C",
+   "hex": "#F8C9A4",
+   "family": "Bej",
+   "slug": "a-13-c"
+  },
+  {
+   "name": "A14-B",
+   "code": "A14-B",
+   "hex": "#F7DABE",
+   "family": "Bej",
+   "slug": "a-14-b"
+  },
+  {
+   "name": "A14-C",
+   "code": "A14-C",
+   "hex": "#FCCB9E",
+   "family": "Bej",
+   "slug": "a-14-c"
+  },
+  {
+   "name": "A15-B",
+   "code": "A15-B",
+   "hex": "#FADEC0",
+   "family": "Bej",
+   "slug": "a-15-b"
+  },
+  {
+   "name": "A15-C",
+   "code": "A15-C",
+   "hex": "#FFD3AB",
+   "family": "Bej",
+   "slug": "a-15-c"
+  },
+  {
+   "name": "A16-B",
+   "code": "A16-B",
+   "hex": "#F8E2C4",
+   "family": "Bej",
+   "slug": "a-16-b"
+  },
+  {
+   "name": "A16-C",
+   "code": "A16-C",
+   "hex": "#FDD9AE",
+   "family": "Bej",
+   "slug": "a-16-c"
+  },
+  {
+   "name": "A17-B",
+   "code": "A17-B",
+   "hex": "#F6E5BD",
+   "family": "Bej",
+   "slug": "a-17-b"
+  },
+  {
+   "name": "A17-C",
+   "code": "A17-C",
+   "hex": "#FAE0A9",
+   "family": "Bej",
+   "slug": "a-17-c"
+  },
+  {
+   "name": "A18-B",
+   "code": "A18-B",
+   "hex": "#F2E7C3",
+   "family": "Bej",
+   "slug": "a-18-b"
+  },
+  {
+   "name": "A18-C",
+   "code": "A18-C",
+   "hex": "#F7E0A3",
+   "family": "Bej",
+   "slug": "a-18-c"
+  },
+  {
+   "name": "A19-C",
+   "code": "A19-C",
+   "hex": "#F2E2A9",
+   "family": "Bej",
+   "slug": "a-19-c"
+  },
+  {
+   "name": "A20-B",
+   "code": "A20-B",
+   "hex": "#F4E4B0",
+   "family": "Bej",
+   "slug": "a-20-b"
+  },
+  {
+   "name": "A21-B",
+   "code": "A21-B",
+   "hex": "#EFE5B0",
+   "family": "Bej",
+   "slug": "a-21-b"
+  },
+  {
+   "name": "A22-B",
+   "code": "A22-B",
+   "hex": "#EBE5BC",
+   "family": "Bej",
+   "slug": "a-22-b"
+  },
+  {
+   "name": "A22-C",
+   "code": "A22-C",
+   "hex": "#E3DD9C",
+   "family": "Bej",
+   "slug": "a-22-c"
+  },
+  {
+   "name": "A23-B",
+   "code": "A23-B",
+   "hex": "#E8E8C1",
+   "family": "Bej",
+   "slug": "a-23-b"
+  },
+  {
+   "name": "A23-C",
+   "code": "A23-C",
+   "hex": "#D7DD9F",
+   "family": "Bej",
+   "slug": "a-23-c"
+  },
+  {
+   "name": "A24-B",
+   "code": "A24-B",
+   "hex": "#E3E9BB",
+   "family": "Bej",
+   "slug": "a-24-b"
+  },
+  {
+   "name": "B10-B",
+   "code": "B10-B",
+   "hex": "#EFC9B8",
+   "family": "Bej",
+   "slug": "b-10-b"
+  },
+  {
+   "name": "B10-C",
+   "code": "B10-C",
+   "hex": "#E6B59E",
+   "family": "Bej",
+   "slug": "b-10-c"
+  },
+  {
+   "name": "B10-D",
+   "code": "B10-D",
+   "hex": "#DAA18A",
+   "family": "Bej",
+   "slug": "b-10-d"
+  },
+  {
+   "name": "B11-C",
+   "code": "B11-C",
+   "hex": "#F6CCAE",
+   "family": "Bej",
+   "slug": "b-11-c"
+  },
+  {
+   "name": "B12-C",
+   "code": "B12-C",
+   "hex": "#F7CCAA",
+   "family": "Bej",
+   "slug": "b-12-c"
+  },
+  {
+   "name": "B13-B",
+   "code": "B13-B",
+   "hex": "#F4D0B2",
+   "family": "Bej",
+   "slug": "b-13-b"
+  },
+  {
+   "name": "B13-C",
+   "code": "B13-C",
+   "hex": "#EBBE9C",
+   "family": "Bej",
+   "slug": "b-13-c"
+  },
+  {
+   "name": "B13-D",
+   "code": "B13-D",
+   "hex": "#DDAA82",
+   "family": "Bej",
+   "slug": "b-13-d"
+  },
+  {
+   "name": "B14-B",
+   "code": "B14-B",
+   "hex": "#F1C9A5",
+   "family": "Bej",
+   "slug": "b-14-b"
+  },
+  {
+   "name": "B14-C",
+   "code": "B14-C",
+   "hex": "#E8BA91",
+   "family": "Bej",
+   "slug": "b-14-c"
+  },
+  {
+   "name": "B14-D",
+   "code": "B14-D",
+   "hex": "#DDA97A",
+   "family": "Bej",
+   "slug": "b-14-d"
+  },
+  {
+   "name": "B15-B",
+   "code": "B15-B",
+   "hex": "#F5D8B4",
+   "family": "Bej",
+   "slug": "b-15-b"
+  },
+  {
+   "name": "B15-C",
+   "code": "B15-C",
+   "hex": "#F5C592",
+   "family": "Bej",
+   "slug": "b-15-c"
+  },
+  {
+   "name": "B16-C",
+   "code": "B16-C",
+   "hex": "#F8D7AE",
+   "family": "Bej",
+   "slug": "b-16-c"
+  },
+  {
+   "name": "B17-C",
+   "code": "B17-C",
+   "hex": "#F3D4AA",
+   "family": "Bej",
+   "slug": "b-17-c"
+  },
+  {
+   "name": "B17-D",
+   "code": "B17-D",
+   "hex": "#E3B57D",
+   "family": "Bej",
+   "slug": "b-17-d"
+  },
+  {
+   "name": "B18-B",
+   "code": "B18-B",
+   "hex": "#F4E4C3",
+   "family": "Bej",
+   "slug": "b-18-b"
+  },
+  {
+   "name": "B18-C",
+   "code": "B18-C",
+   "hex": "#F6DAA3",
+   "family": "Bej",
+   "slug": "b-18-c"
+  },
+  {
+   "name": "B19-B",
+   "code": "B19-B",
+   "hex": "#F2E1BF",
+   "family": "Bej",
+   "slug": "b-19-b"
+  },
+  {
+   "name": "B19-C",
+   "code": "B19-C",
+   "hex": "#F3D49E",
+   "family": "Bej",
+   "slug": "b-19-c"
+  },
+  {
+   "name": "B20-C",
+   "code": "B20-C",
+   "hex": "#F4DCAC",
+   "family": "Bej",
+   "slug": "b-20-c"
+  },
+  {
+   "name": "B21-A",
+   "code": "B21-A",
+   "hex": "#F3E5BC",
+   "family": "Bej",
+   "slug": "b-21-a"
+  },
+  {
+   "name": "B21-B",
+   "code": "B21-B",
+   "hex": "#F4DCA3",
+   "family": "Bej",
+   "slug": "b-21-b"
+  },
+  {
+   "name": "B22-B",
+   "code": "B22-B",
+   "hex": "#EBDEB1",
+   "family": "Bej",
+   "slug": "b-22-b"
+  },
+  {
+   "name": "B22-C",
+   "code": "B22-C",
+   "hex": "#DECC8C",
+   "family": "Bej",
+   "slug": "b-22-c"
+  },
+  {
+   "name": "B23-B",
+   "code": "B23-B",
+   "hex": "#ECE0B6",
+   "family": "Bej",
+   "slug": "b-23-b"
+  },
+  {
+   "name": "B23-C",
+   "code": "B23-C",
+   "hex": "#DFD096",
+   "family": "Bej",
+   "slug": "b-23-c"
+  },
+  {
+   "name": "B24-B",
+   "code": "B24-B",
+   "hex": "#E5DFB9",
+   "family": "Bej",
+   "slug": "b-24-b"
+  },
+  {
+   "name": "B24-C",
+   "code": "B24-C",
+   "hex": "#D2CF9C",
+   "family": "Bej",
+   "slug": "b-24-c"
+  },
+  {
+   "name": "B24-D",
+   "code": "B24-D",
+   "hex": "#B9B776",
+   "family": "Bej",
+   "slug": "b-24-d"
+  },
+  {
+   "name": "C11-C",
+   "code": "C11-C",
+   "hex": "#DCBDAB",
+   "family": "Bej",
+   "slug": "c-11-c"
+  },
+  {
+   "name": "C11-D",
+   "code": "C11-D",
+   "hex": "#C49E8A",
+   "family": "Bej",
+   "slug": "c-11-d"
+  },
+  {
+   "name": "C12-B",
+   "code": "C12-B",
+   "hex": "#E8CAB5",
+   "family": "Bej",
+   "slug": "c-12-b"
+  },
+  {
+   "name": "C12-C",
+   "code": "C12-C",
+   "hex": "#D7B49A",
+   "family": "Bej",
+   "slug": "c-12-c"
+  },
+  {
+   "name": "C12-D",
+   "code": "C12-D",
+   "hex": "#C89D7F",
+   "family": "Bej",
+   "slug": "c-12-d"
+  },
+  {
+   "name": "C13-B",
+   "code": "C13-B",
+   "hex": "#E7CCB4",
+   "family": "Bej",
+   "slug": "c-13-b"
+  },
+  {
+   "name": "C13-C",
+   "code": "C13-C",
+   "hex": "#D5B69D",
+   "family": "Bej",
+   "slug": "c-13-c"
+  },
+  {
+   "name": "C13-D",
+   "code": "C13-D",
+   "hex": "#C4A487",
+   "family": "Bej",
+   "slug": "c-13-d"
+  },
+  {
+   "name": "C14-B",
+   "code": "C14-B",
+   "hex": "#EBD2B1",
+   "family": "Bej",
+   "slug": "c-14-b"
+  },
+  {
+   "name": "C14-C",
+   "code": "C14-C",
+   "hex": "#E0BE96",
+   "family": "Bej",
+   "slug": "c-14-c"
+  },
+  {
+   "name": "C14-D",
+   "code": "C14-D",
+   "hex": "#D3AB7E",
+   "family": "Bej",
+   "slug": "c-14-d"
+  },
+  {
+   "name": "C15-C",
+   "code": "C15-C",
+   "hex": "#C5AA96",
+   "family": "Bej",
+   "slug": "c-15-c"
+  },
+  {
+   "name": "C16-B",
+   "code": "C16-B",
+   "hex": "#E8D3BC",
+   "family": "Bej",
+   "slug": "c-16-b"
+  },
+  {
+   "name": "C16-C",
+   "code": "C16-C",
+   "hex": "#D7BC9F",
+   "family": "Bej",
+   "slug": "c-16-c"
+  },
+  {
+   "name": "C16-D",
+   "code": "C16-D",
+   "hex": "#C1A17D",
+   "family": "Bej",
+   "slug": "c-16-d"
+  },
+  {
+   "name": "C17-C",
+   "code": "C17-C",
+   "hex": "#E2CAAE",
+   "family": "Bej",
+   "slug": "c-17-c"
+  },
+  {
+   "name": "C17-D",
+   "code": "C17-D",
+   "hex": "#CDB18E",
+   "family": "Bej",
+   "slug": "c-17-d"
+  },
+  {
+   "name": "C18-C",
+   "code": "C18-C",
+   "hex": "#E2C6A1",
+   "family": "Bej",
+   "slug": "c-18-c"
+  },
+  {
+   "name": "C18-D",
+   "code": "C18-D",
+   "hex": "#CDAB7D",
+   "family": "Bej",
+   "slug": "c-18-d"
+  },
+  {
+   "name": "C19-B",
+   "code": "C19-B",
+   "hex": "#F1DFBE",
+   "family": "Bej",
+   "slug": "c-19-b"
+  },
+  {
+   "name": "C19-C",
+   "code": "C19-C",
+   "hex": "#E7CC9E",
+   "family": "Bej",
+   "slug": "c-19-c"
+  },
+  {
+   "name": "C19-D",
+   "code": "C19-D",
+   "hex": "#CFB07A",
+   "family": "Bej",
+   "slug": "c-19-d"
+  },
+  {
+   "name": "C21-C",
+   "code": "C21-C",
+   "hex": "#D8C6AC",
+   "family": "Bej",
+   "slug": "c-21-c"
+  },
+  {
+   "name": "C21-D",
+   "code": "C21-D",
+   "hex": "#BDAB8D",
+   "family": "Bej",
+   "slug": "c-21-d"
+  },
+  {
+   "name": "C22-B",
+   "code": "C22-B",
+   "hex": "#E7D4B5",
+   "family": "Bej",
+   "slug": "c-22-b"
+  },
+  {
+   "name": "C22-C",
+   "code": "C22-C",
+   "hex": "#D2BD96",
+   "family": "Bej",
+   "slug": "c-22-c"
+  },
+  {
+   "name": "C22-D",
+   "code": "C22-D",
+   "hex": "#BAA371",
+   "family": "Bej",
+   "slug": "c-22-d"
+  },
+  {
+   "name": "C26-C",
+   "code": "C26-C",
+   "hex": "#D0CDB0",
+   "family": "Bej",
+   "slug": "c-26-c"
+  },
+  {
+   "name": "C26-D",
+   "code": "C26-D",
+   "hex": "#B5B591",
+   "family": "Bej",
+   "slug": "c-26-d"
+  },
+  {
+   "name": "HC2-B",
+   "code": "HC2-B",
+   "hex": "#AB5446",
+   "family": "Kahverengi",
+   "slug": "hc-2-b"
+  },
+  {
+   "name": "HC9-E",
+   "code": "HC9-E",
+   "hex": "#86423A",
+   "family": "Kahverengi",
+   "slug": "hc-9-e"
+  },
+  {
+   "name": "B7-F",
+   "code": "B7-F",
+   "hex": "#A5534E",
+   "family": "Kahverengi",
+   "slug": "b-7-f"
+  },
+  {
+   "name": "B8-F",
+   "code": "B8-F",
+   "hex": "#AB5445",
+   "family": "Kahverengi",
+   "slug": "b-8-f"
+  },
+  {
+   "name": "B9-F",
+   "code": "B9-F",
+   "hex": "#B96142",
+   "family": "Kahverengi",
+   "slug": "b-9-f"
+  },
+  {
+   "name": "B10-F",
+   "code": "B10-F",
+   "hex": "#AC684C",
+   "family": "Kahverengi",
+   "slug": "b-10-f"
+  },
+  {
+   "name": "B11-F",
+   "code": "B11-F",
+   "hex": "#C4663A",
+   "family": "Kahverengi",
+   "slug": "b-11-f"
+  },
+  {
+   "name": "B13-F",
+   "code": "B13-F",
+   "hex": "#AD7043",
+   "family": "Kahverengi",
+   "slug": "b-13-f"
+  },
+  {
+   "name": "B6-F",
+   "code": "B6-F",
+   "hex": "#9E4444",
+   "family": "Kahverengi",
+   "slug": "b-6-f"
+  },
+  {
+   "name": "C8-E",
+   "code": "C8-E",
+   "hex": "#856B5E",
+   "family": "Kahverengi",
+   "slug": "c-8-e"
+  },
+  {
+   "name": "C8-F",
+   "code": "C8-F",
+   "hex": "#735649",
+   "family": "Kahverengi",
+   "slug": "c-8-f"
+  },
+  {
+   "name": "C9-E",
+   "code": "C9-E",
+   "hex": "#8C695B",
+   "family": "Kahverengi",
+   "slug": "c-9-e"
+  },
+  {
+   "name": "C9-F",
+   "code": "C9-F",
+   "hex": "#7A5647",
+   "family": "Kahverengi",
+   "slug": "c-9-f"
+  },
+  {
+   "name": "C11-E",
+   "code": "C11-E",
+   "hex": "#A0765F",
+   "family": "Kahverengi",
+   "slug": "c-11-e"
+  },
+  {
+   "name": "C11-F",
+   "code": "C11-F",
+   "hex": "#8B634D",
+   "family": "Kahverengi",
+   "slug": "c-11-f"
+  },
+  {
+   "name": "C12-E",
+   "code": "C12-E",
+   "hex": "#A97A59",
+   "family": "Kahverengi",
+   "slug": "c-12-e"
+  },
+  {
+   "name": "C12-F",
+   "code": "C12-F",
+   "hex": "#895E40",
+   "family": "Kahverengi",
+   "slug": "c-12-f"
+  },
+  {
+   "name": "C13-F",
+   "code": "C13-F",
+   "hex": "#916E50",
+   "family": "Kahverengi",
+   "slug": "c-13-f"
+  },
+  {
+   "name": "C14-F",
+   "code": "C14-F",
+   "hex": "#926A3D",
+   "family": "Kahverengi",
+   "slug": "c-14-f"
+  },
+  {
+   "name": "C15-F",
+   "code": "C15-F",
+   "hex": "#896B51",
+   "family": "Kahverengi",
+   "slug": "c-15-f"
+  },
+  {
+   "name": "C16-F",
+   "code": "C16-F",
+   "hex": "#876644",
+   "family": "Kahverengi",
+   "slug": "c-16-f"
+  },
+  {
+   "name": "C17-F",
+   "code": "C17-F",
+   "hex": "#94764F",
+   "family": "Kahverengi",
+   "slug": "c-17-f"
+  },
+  {
+   "name": "C18-F",
+   "code": "C18-F",
+   "hex": "#927447",
+   "family": "Kahverengi",
+   "slug": "c-18-f"
+  },
+  {
+   "name": "C21-F",
+   "code": "C21-F",
+   "hex": "#7B6746",
+   "family": "Kahverengi",
+   "slug": "c-21-f"
+  },
+  {
+   "name": "C22-F",
+   "code": "C22-F",
+   "hex": "#856E3C",
+   "family": "Kahverengi",
+   "slug": "c-22-f"
+  },
+  {
+   "name": "C4-F",
+   "code": "C4-F",
+   "hex": "#7A4D50",
+   "family": "Kahverengi",
+   "slug": "c-4-f"
+  },
+  {
+   "name": "C5-E",
+   "code": "C5-E",
+   "hex": "#906865",
+   "family": "Kahverengi",
+   "slug": "c-5-e"
+  },
+  {
+   "name": "C5-F",
+   "code": "C5-F",
+   "hex": "#7E5752",
+   "family": "Kahverengi",
+   "slug": "c-5-f"
+  },
+  {
+   "name": "D12-E",
+   "code": "D12-E",
+   "hex": "#8F766A",
+   "family": "Kahverengi",
+   "slug": "d-12-e"
+  },
+  {
+   "name": "D12-F",
+   "code": "D12-F",
+   "hex": "#73574A",
+   "family": "Kahverengi",
+   "slug": "d-12-f"
+  },
+  {
+   "name": "D13-E",
+   "code": "D13-E",
+   "hex": "#917A67",
+   "family": "Kahverengi",
+   "slug": "d-13-e"
+  },
+  {
+   "name": "D13-F",
+   "code": "D13-F",
+   "hex": "#7E6653",
+   "family": "Kahverengi",
+   "slug": "d-13-f"
+  },
+  {
+   "name": "D18-E",
+   "code": "D18-E",
+   "hex": "#847B64",
+   "family": "Kahverengi",
+   "slug": "d-18-e"
+  },
+  {
+   "name": "D6-F",
+   "code": "D6-F",
+   "hex": "#6D544A",
+   "family": "Kahverengi",
+   "slug": "d-6-f"
+  },
+  {
+   "name": "HC3-A",
+   "code": "HC3-A",
+   "hex": "#D65D3C",
+   "family": "Kırmızı",
+   "slug": "hc-3-a"
+  },
+  {
+   "name": "A7-E",
+   "code": "A7-E",
+   "hex": "#D66263",
+   "family": "Kırmızı",
+   "slug": "a-7-e"
+  },
+  {
+   "name": "A7-F",
+   "code": "A7-F",
+   "hex": "#C64B47",
+   "family": "Kırmızı",
+   "slug": "a-7-f"
+  },
+  {
+   "name": "A8-D",
+   "code": "A8-D",
+   "hex": "#EA9993",
+   "family": "Kırmızı",
+   "slug": "a-8-d"
+  },
+  {
+   "name": "A8-E",
+   "code": "A8-E",
+   "hex": "#D86E66",
+   "family": "Kırmızı",
+   "slug": "a-8-e"
+  },
+  {
+   "name": "A8-F",
+   "code": "A8-F",
+   "hex": "#C35244",
+   "family": "Kırmızı",
+   "slug": "a-8-f"
+  },
+  {
+   "name": "A9-E",
+   "code": "A9-E",
+   "hex": "#E87B5F",
+   "family": "Kırmızı",
+   "slug": "a-9-e"
+  },
+  {
+   "name": "A9-F",
+   "code": "A9-F",
+   "hex": "#D65D3D",
+   "family": "Kırmızı",
+   "slug": "a-9-f"
+  },
+  {
+   "name": "A10-E",
+   "code": "A10-E",
+   "hex": "#F58E6A",
+   "family": "Kırmızı",
+   "slug": "a-10-e"
+  },
+  {
+   "name": "A4-E",
+   "code": "A4-E",
+   "hex": "#BF6391",
+   "family": "Kırmızı",
+   "slug": "a-4-e"
+  },
+  {
+   "name": "A4-F",
+   "code": "A4-F",
+   "hex": "#AA4F78",
+   "family": "Kırmızı",
+   "slug": "a-4-f"
+  },
+  {
+   "name": "A5-E",
+   "code": "A5-E",
+   "hex": "#C26889",
+   "family": "Kırmızı",
+   "slug": "a-5-e"
+  },
+  {
+   "name": "A5-F",
+   "code": "A5-F",
+   "hex": "#B2506B",
+   "family": "Kırmızı",
+   "slug": "a-5-f"
+  },
+  {
+   "name": "A6-E",
+   "code": "A6-E",
+   "hex": "#D0646C",
+   "family": "Kırmızı",
+   "slug": "a-6-e"
+  },
+  {
+   "name": "A6-F",
+   "code": "A6-F",
+   "hex": "#B64850",
+   "family": "Kırmızı",
+   "slug": "a-6-f"
+  },
+  {
+   "name": "B7-E",
+   "code": "B7-E",
+   "hex": "#BF6E6F",
+   "family": "Kırmızı",
+   "slug": "b-7-e"
+  },
+  {
+   "name": "B8-D",
+   "code": "B8-D",
+   "hex": "#E3908A",
+   "family": "Kırmızı",
+   "slug": "b-8-d"
+  },
+  {
+   "name": "B8-E",
+   "code": "B8-E",
+   "hex": "#CB6D63",
+   "family": "Kırmızı",
+   "slug": "b-8-e"
+  },
+  {
+   "name": "B9-D",
+   "code": "B9-D",
+   "hex": "#E89E8E",
+   "family": "Kırmızı",
+   "slug": "b-9-d"
+  },
+  {
+   "name": "B9-E",
+   "code": "B9-E",
+   "hex": "#D07B64",
+   "family": "Kırmızı",
+   "slug": "b-9-e"
+  },
+  {
+   "name": "B3-F",
+   "code": "B3-F",
+   "hex": "#6C455A",
+   "family": "Kırmızı",
+   "slug": "b-3-f"
+  },
+  {
+   "name": "B4-E",
+   "code": "B4-E",
+   "hex": "#9E5C7E",
+   "family": "Kırmızı",
+   "slug": "b-4-e"
+  },
+  {
+   "name": "B4-F",
+   "code": "B4-F",
+   "hex": "#854861",
+   "family": "Kırmızı",
+   "slug": "b-4-f"
+  },
+  {
+   "name": "B5-D",
+   "code": "B5-D",
+   "hex": "#CE8CA9",
+   "family": "Kırmızı",
+   "slug": "b-5-d"
+  },
+  {
+   "name": "B5-E",
+   "code": "B5-E",
+   "hex": "#AB5B76",
+   "family": "Kırmızı",
+   "slug": "b-5-e"
+  },
+  {
+   "name": "B5-F",
+   "code": "B5-F",
+   "hex": "#8E4251",
+   "family": "Kırmızı",
+   "slug": "b-5-f"
+  },
+  {
+   "name": "B6-D",
+   "code": "B6-D",
+   "hex": "#D38D9C",
+   "family": "Kırmızı",
+   "slug": "b-6-d"
+  },
+  {
+   "name": "B6-E",
+   "code": "B6-E",
+   "hex": "#B7626F",
+   "family": "Kırmızı",
+   "slug": "b-6-e"
+  },
+  {
+   "name": "C3-D",
+   "code": "C3-D",
+   "hex": "#B995A7",
+   "family": "Kırmızı",
+   "slug": "c-3-d"
+  },
+  {
+   "name": "C3-E",
+   "code": "C3-E",
+   "hex": "#8D6372",
+   "family": "Kırmızı",
+   "slug": "c-3-e"
+  },
+  {
+   "name": "C3-F",
+   "code": "C3-F",
+   "hex": "#6C4A50",
+   "family": "Kırmızı",
+   "slug": "c-3-f"
+  },
+  {
+   "name": "C4-D",
+   "code": "C4-D",
+   "hex": "#B7919C",
+   "family": "Kırmızı",
+   "slug": "c-4-d"
+  },
+  {
+   "name": "C4-E",
+   "code": "C4-E",
+   "hex": "#91626A",
+   "family": "Kırmızı",
+   "slug": "c-4-e"
+  },
+  {
+   "name": "C5-D",
+   "code": "C5-D",
+   "hex": "#B39292",
+   "family": "Kırmızı",
+   "slug": "c-5-d"
+  },
+  {
+   "name": "HC1-C",
+   "code": "HC1-C",
+   "hex": "#EB7942",
+   "family": "Turuncu",
+   "slug": "hc-1-c"
+  },
+  {
+   "name": "HC2-A",
+   "code": "HC2-A",
+   "hex": "#ECB176",
+   "family": "Turuncu",
+   "slug": "hc-2-a"
+  },
+  {
+   "name": "HC2-C",
+   "code": "HC2-C",
+   "hex": "#9E8167",
+   "family": "Turuncu",
+   "slug": "hc-2-c"
+  },
+  {
+   "name": "HC2-D",
+   "code": "HC2-D",
+   "hex": "#FFCB88",
+   "family": "Turuncu",
+   "slug": "hc-2-d"
+  },
+  {
+   "name": "HC3-C",
+   "code": "HC3-C",
+   "hex": "#FFBC77",
+   "family": "Turuncu",
+   "slug": "hc-3-c"
+  },
+  {
+   "name": "A10-D",
+   "code": "A10-D",
+   "hex": "#F8B195",
+   "family": "Turuncu",
+   "slug": "a-10-d"
+  },
+  {
+   "name": "A10-F",
+   "code": "A10-F",
+   "hex": "#E67248",
+   "family": "Turuncu",
+   "slug": "a-10-f"
+  },
+  {
+   "name": "A11-D",
+   "code": "A11-D",
+   "hex": "#FCB690",
+   "family": "Turuncu",
+   "slug": "a-11-d"
+  },
+  {
+   "name": "A11-E",
+   "code": "A11-E",
+   "hex": "#F69463",
+   "family": "Turuncu",
+   "slug": "a-11-e"
+  },
+  {
+   "name": "A11-F",
+   "code": "A11-F",
+   "hex": "#F27B40",
+   "family": "Turuncu",
+   "slug": "a-11-f"
+  },
+  {
+   "name": "A12-D",
+   "code": "A12-D",
+   "hex": "#FBB991",
+   "family": "Turuncu",
+   "slug": "a-12-d"
+  },
+  {
+   "name": "A12-E",
+   "code": "A12-E",
+   "hex": "#F69C67",
+   "family": "Turuncu",
+   "slug": "a-12-e"
+  },
+  {
+   "name": "A12-F",
+   "code": "A12-F",
+   "hex": "#F38748",
+   "family": "Turuncu",
+   "slug": "a-12-f"
+  },
+  {
+   "name": "A13-D",
+   "code": "A13-D",
+   "hex": "#F3B17E",
+   "family": "Turuncu",
+   "slug": "a-13-d"
+  },
+  {
+   "name": "A13-E",
+   "code": "A13-E",
+   "hex": "#E59758",
+   "family": "Turuncu",
+   "slug": "a-13-e"
+  },
+  {
+   "name": "A13-F",
+   "code": "A13-F",
+   "hex": "#D38344",
+   "family": "Turuncu",
+   "slug": "a-13-f"
+  },
+  {
+   "name": "A14-D",
+   "code": "A14-D",
+   "hex": "#F9BB83",
+   "family": "Turuncu",
+   "slug": "a-14-d"
+  },
+  {
+   "name": "A14-E",
+   "code": "A14-E",
+   "hex": "#F5A663",
+   "family": "Turuncu",
+   "slug": "a-14-e"
+  },
+  {
+   "name": "A14-F",
+   "code": "A14-F",
+   "hex": "#E78838",
+   "family": "Turuncu",
+   "slug": "a-14-f"
+  },
+  {
+   "name": "A15-D",
+   "code": "A15-D",
+   "hex": "#FFBB76",
+   "family": "Turuncu",
+   "slug": "a-15-d"
+  },
+  {
+   "name": "A15-E",
+   "code": "A15-E",
+   "hex": "#FF9F4D",
+   "family": "Turuncu",
+   "slug": "a-15-e"
+  },
+  {
+   "name": "A15-F",
+   "code": "A15-F",
+   "hex": "#FA882F",
+   "family": "Turuncu",
+   "slug": "a-15-f"
+  },
+  {
+   "name": "A16-D",
+   "code": "A16-D",
+   "hex": "#FFCB87",
+   "family": "Turuncu",
+   "slug": "a-16-d"
+  },
+  {
+   "name": "A16-E",
+   "code": "A16-E",
+   "hex": "#FFB650",
+   "family": "Turuncu",
+   "slug": "a-16-e"
+  },
+  {
+   "name": "A16-F",
+   "code": "A16-F",
+   "hex": "#FFA40B",
+   "family": "Turuncu",
+   "slug": "a-16-f"
+  },
+  {
+   "name": "B10-E",
+   "code": "B10-E",
+   "hex": "#BB7960",
+   "family": "Turuncu",
+   "slug": "b-10-e"
+  },
+  {
+   "name": "B11-D",
+   "code": "B11-D",
+   "hex": "#EBA980",
+   "family": "Turuncu",
+   "slug": "b-11-d"
+  },
+  {
+   "name": "B11-E",
+   "code": "B11-E",
+   "hex": "#D68450",
+   "family": "Turuncu",
+   "slug": "b-11-e"
+  },
+  {
+   "name": "B12-D",
+   "code": "B12-D",
+   "hex": "#EFB288",
+   "family": "Turuncu",
+   "slug": "b-12-d"
+  },
+  {
+   "name": "B12-E",
+   "code": "B12-E",
+   "hex": "#D28C5A",
+   "family": "Turuncu",
+   "slug": "b-12-e"
+  },
+  {
+   "name": "B12-F",
+   "code": "B12-F",
+   "hex": "#BF7946",
+   "family": "Turuncu",
+   "slug": "b-12-f"
+  },
+  {
+   "name": "B13-E",
+   "code": "B13-E",
+   "hex": "#C98D60",
+   "family": "Turuncu",
+   "slug": "b-13-e"
+  },
+  {
+   "name": "B14-E",
+   "code": "B14-E",
+   "hex": "#CA8E5A",
+   "family": "Turuncu",
+   "slug": "b-14-e"
+  },
+  {
+   "name": "B14-F",
+   "code": "B14-F",
+   "hex": "#B57945",
+   "family": "Turuncu",
+   "slug": "b-14-f"
+  },
+  {
+   "name": "B15-D",
+   "code": "B15-D",
+   "hex": "#EDB376",
+   "family": "Turuncu",
+   "slug": "b-15-d"
+  },
+  {
+   "name": "B15-E",
+   "code": "B15-E",
+   "hex": "#E1A15F",
+   "family": "Turuncu",
+   "slug": "b-15-e"
+  },
+  {
+   "name": "B15-F",
+   "code": "B15-F",
+   "hex": "#D4914B",
+   "family": "Turuncu",
+   "slug": "b-15-f"
+  },
+  {
+   "name": "B16-D",
+   "code": "B16-D",
+   "hex": "#ECB87D",
+   "family": "Turuncu",
+   "slug": "b-16-d"
+  },
+  {
+   "name": "B16-E",
+   "code": "B16-E",
+   "hex": "#DFA55E",
+   "family": "Turuncu",
+   "slug": "b-16-e"
+  },
+  {
+   "name": "B16-F",
+   "code": "B16-F",
+   "hex": "#C98C3E",
+   "family": "Turuncu",
+   "slug": "b-16-f"
+  },
+  {
+   "name": "B17-E",
+   "code": "B17-E",
+   "hex": "#D09D60",
+   "family": "Turuncu",
+   "slug": "b-17-e"
+  },
+  {
+   "name": "B17-F",
+   "code": "B17-F",
+   "hex": "#C38A48",
+   "family": "Turuncu",
+   "slug": "b-17-f"
+  },
+  {
+   "name": "B18-F",
+   "code": "B18-F",
+   "hex": "#DB9931",
+   "family": "Turuncu",
+   "slug": "b-18-f"
+  },
+  {
+   "name": "C9-D",
+   "code": "C9-D",
+   "hex": "#B8988C",
+   "family": "Turuncu",
+   "slug": "c-9-d"
+  },
+  {
+   "name": "C13-E",
+   "code": "C13-E",
+   "hex": "#AA8565",
+   "family": "Turuncu",
+   "slug": "c-13-e"
+  },
+  {
+   "name": "C14-E",
+   "code": "C14-E",
+   "hex": "#B78B58",
+   "family": "Turuncu",
+   "slug": "c-14-e"
+  },
+  {
+   "name": "C15-D",
+   "code": "C15-D",
+   "hex": "#B59880",
+   "family": "Turuncu",
+   "slug": "c-15-d"
+  },
+  {
+   "name": "C15-E",
+   "code": "C15-E",
+   "hex": "#A08167",
+   "family": "Turuncu",
+   "slug": "c-15-e"
+  },
+  {
+   "name": "C16-E",
+   "code": "C16-E",
+   "hex": "#AE8C67",
+   "family": "Turuncu",
+   "slug": "c-16-e"
+  },
+  {
+   "name": "C17-E",
+   "code": "C17-E",
+   "hex": "#AE8E68",
+   "family": "Turuncu",
+   "slug": "c-17-e"
+  },
+  {
+   "name": "C18-E",
+   "code": "C18-E",
+   "hex": "#AB8A5D",
+   "family": "Turuncu",
+   "slug": "c-18-e"
+  },
+  {
+   "name": "A17-D",
+   "code": "A17-D",
+   "hex": "#FED586",
+   "family": "Sarı",
+   "slug": "a-17-d"
+  },
+  {
+   "name": "A17-E",
+   "code": "A17-E",
+   "hex": "#FFC250",
+   "family": "Sarı",
+   "slug": "a-17-e"
+  },
+  {
+   "name": "A17-F",
+   "code": "A17-F",
+   "hex": "#FAB118",
+   "family": "Sarı",
+   "slug": "a-17-f"
+  },
+  {
+   "name": "A18-D",
+   "code": "A18-D",
+   "hex": "#F7D785",
+   "family": "Sarı",
+   "slug": "a-18-d"
+  },
+  {
+   "name": "A18-E",
+   "code": "A18-E",
+   "hex": "#F9C852",
+   "family": "Sarı",
+   "slug": "a-18-e"
+  },
+  {
+   "name": "A18-F",
+   "code": "A18-F",
+   "hex": "#F4B92A",
+   "family": "Sarı",
+   "slug": "a-18-f"
+  },
+  {
+   "name": "A19-D",
+   "code": "A19-D",
+   "hex": "#F3DB88",
+   "family": "Sarı",
+   "slug": "a-19-d"
+  },
+  {
+   "name": "A19-E",
+   "code": "A19-E",
+   "hex": "#F7CD53",
+   "family": "Sarı",
+   "slug": "a-19-e"
+  },
+  {
+   "name": "A19-F",
+   "code": "A19-F",
+   "hex": "#F3BE27",
+   "family": "Sarı",
+   "slug": "a-19-f"
+  },
+  {
+   "name": "A20-C",
+   "code": "A20-C",
+   "hex": "#EFDB8C",
+   "family": "Sarı",
+   "slug": "a-20-c"
+  },
+  {
+   "name": "A20-D",
+   "code": "A20-D",
+   "hex": "#E8D170",
+   "family": "Sarı",
+   "slug": "a-20-d"
+  },
+  {
+   "name": "A20-E",
+   "code": "A20-E",
+   "hex": "#DDC352",
+   "family": "Sarı",
+   "slug": "a-20-e"
+  },
+  {
+   "name": "A20-F",
+   "code": "A20-F",
+   "hex": "#D4B738",
+   "family": "Sarı",
+   "slug": "a-20-f"
+  },
+  {
+   "name": "A21-C",
+   "code": "A21-C",
+   "hex": "#EEDD8D",
+   "family": "Sarı",
+   "slug": "a-21-c"
+  },
+  {
+   "name": "A21-D",
+   "code": "A21-D",
+   "hex": "#E1D36E",
+   "family": "Sarı",
+   "slug": "a-21-d"
+  },
+  {
+   "name": "A21-E",
+   "code": "A21-E",
+   "hex": "#D9C84B",
+   "family": "Sarı",
+   "slug": "a-21-e"
+  },
+  {
+   "name": "A21-F",
+   "code": "A21-F",
+   "hex": "#C6B82B",
+   "family": "Sarı",
+   "slug": "a-21-f"
+  },
+  {
+   "name": "A22-D",
+   "code": "A22-D",
+   "hex": "#D6D382",
+   "family": "Sarı",
+   "slug": "a-22-d"
+  },
+  {
+   "name": "A22-E",
+   "code": "A22-E",
+   "hex": "#C4C65F",
+   "family": "Sarı",
+   "slug": "a-22-e"
+  },
+  {
+   "name": "A22-F",
+   "code": "A22-F",
+   "hex": "#A9AD41",
+   "family": "Sarı",
+   "slug": "a-22-f"
+  },
+  {
+   "name": "B18-D",
+   "code": "B18-D",
+   "hex": "#F5C97E",
+   "family": "Sarı",
+   "slug": "b-18-d"
+  },
+  {
+   "name": "B18-E",
+   "code": "B18-E",
+   "hex": "#E8B04E",
+   "family": "Sarı",
+   "slug": "b-18-e"
+  },
+  {
+   "name": "B19-D",
+   "code": "B19-D",
+   "hex": "#EAC382",
+   "family": "Sarı",
+   "slug": "b-19-d"
+  },
+  {
+   "name": "B19-E",
+   "code": "B19-E",
+   "hex": "#E3B160",
+   "family": "Sarı",
+   "slug": "b-19-e"
+  },
+  {
+   "name": "B19-F",
+   "code": "B19-F",
+   "hex": "#C79341",
+   "family": "Sarı",
+   "slug": "b-19-f"
+  },
+  {
+   "name": "B20-D",
+   "code": "B20-D",
+   "hex": "#E7BE6F",
+   "family": "Sarı",
+   "slug": "b-20-d"
+  },
+  {
+   "name": "B20-E",
+   "code": "B20-E",
+   "hex": "#DDAA49",
+   "family": "Sarı",
+   "slug": "b-20-e"
+  },
+  {
+   "name": "B20-F",
+   "code": "B20-F",
+   "hex": "#C3932F",
+   "family": "Sarı",
+   "slug": "b-20-f"
+  },
+  {
+   "name": "B21-C",
+   "code": "B21-C",
+   "hex": "#EFD185",
+   "family": "Sarı",
+   "slug": "b-21-c"
+  },
+  {
+   "name": "B21-D",
+   "code": "B21-D",
+   "hex": "#E7C56E",
+   "family": "Sarı",
+   "slug": "b-21-d"
+  },
+  {
+   "name": "B21-E",
+   "code": "B21-E",
+   "hex": "#D2AD4B",
+   "family": "Sarı",
+   "slug": "b-21-e"
+  },
+  {
+   "name": "B21-F",
+   "code": "B21-F",
+   "hex": "#B99437",
+   "family": "Sarı",
+   "slug": "b-21-f"
+  },
+  {
+   "name": "B22-D",
+   "code": "B22-D",
+   "hex": "#D6C076",
+   "family": "Sarı",
+   "slug": "b-22-d"
+  },
+  {
+   "name": "B22-E",
+   "code": "B22-E",
+   "hex": "#C7AC54",
+   "family": "Sarı",
+   "slug": "b-22-e"
+  },
+  {
+   "name": "B22-F",
+   "code": "B22-F",
+   "hex": "#B19844",
+   "family": "Sarı",
+   "slug": "b-22-f"
+  },
+  {
+   "name": "B23-D",
+   "code": "B23-D",
+   "hex": "#D0BE75",
+   "family": "Sarı",
+   "slug": "b-23-d"
+  },
+  {
+   "name": "B23-E",
+   "code": "B23-E",
+   "hex": "#BEAD5C",
+   "family": "Sarı",
+   "slug": "b-23-e"
+  },
+  {
+   "name": "B24-E",
+   "code": "B24-E",
+   "hex": "#A9A761",
+   "family": "Sarı",
+   "slug": "b-24-e"
+  },
+  {
+   "name": "C19-E",
+   "code": "C19-E",
+   "hex": "#B89452",
+   "family": "Sarı",
+   "slug": "c-19-e"
+  },
+  {
+   "name": "C22-E",
+   "code": "C22-E",
+   "hex": "#A9925D",
+   "family": "Sarı",
+   "slug": "c-22-e"
+  },
+  {
+   "name": "C25-D",
+   "code": "C25-D",
+   "hex": "#ABA58A",
+   "family": "Sarı",
+   "slug": "c-25-d"
+  },
+  {
+   "name": "HC5-C",
+   "code": "HC5-C",
+   "hex": "#D2E299",
+   "family": "Yeşil",
+   "slug": "hc-5-c"
+  },
+  {
+   "name": "HC6-B",
+   "code": "HC6-B",
+   "hex": "#D5E0BB",
+   "family": "Yeşil",
+   "slug": "hc-6-b"
+  },
+  {
+   "name": "HC10-A",
+   "code": "HC10-A",
+   "hex": "#ADC5A1",
+   "family": "Yeşil",
+   "slug": "hc-10-a"
+  },
+  {
+   "name": "HC10-E",
+   "code": "HC10-E",
+   "hex": "#88A577",
+   "family": "Yeşil",
+   "slug": "hc-10-e"
+  },
+  {
+   "name": "HC12-A",
+   "code": "HC12-A",
+   "hex": "#A7B298",
+   "family": "Yeşil",
+   "slug": "hc-12-a"
+  },
+  {
+   "name": "A23-D",
+   "code": "A23-D",
+   "hex": "#CAD587",
+   "family": "Yeşil",
+   "slug": "a-23-d"
+  },
+  {
+   "name": "A23-E",
+   "code": "A23-E",
+   "hex": "#B7C669",
+   "family": "Yeşil",
+   "slug": "a-23-e"
+  },
+  {
+   "name": "A23-F",
+   "code": "A23-F",
+   "hex": "#9BB243",
+   "family": "Yeşil",
+   "slug": "a-23-f"
+  },
+  {
+   "name": "A24-C",
+   "code": "A24-C",
+   "hex": "#D4E398",
+   "family": "Yeşil",
+   "slug": "a-24-c"
+  },
+  {
+   "name": "A24-D",
+   "code": "A24-D",
+   "hex": "#C5DB7F",
+   "family": "Yeşil",
+   "slug": "a-24-d"
+  },
+  {
+   "name": "A24-E",
+   "code": "A24-E",
+   "hex": "#B1D060",
+   "family": "Yeşil",
+   "slug": "a-24-e"
+  },
+  {
+   "name": "A24-F",
+   "code": "A24-F",
+   "hex": "#9BC446",
+   "family": "Yeşil",
+   "slug": "a-24-f"
+  },
+  {
+   "name": "A25-B",
+   "code": "A25-B",
+   "hex": "#D6E0B9",
+   "family": "Yeşil",
+   "slug": "a-25-b"
+  },
+  {
+   "name": "A25-C",
+   "code": "A25-C",
+   "hex": "#C8D8A6",
+   "family": "Yeşil",
+   "slug": "a-25-c"
+  },
+  {
+   "name": "A25-D",
+   "code": "A25-D",
+   "hex": "#AEC682",
+   "family": "Yeşil",
+   "slug": "a-25-d"
+  },
+  {
+   "name": "A25-E",
+   "code": "A25-E",
+   "hex": "#94B060",
+   "family": "Yeşil",
+   "slug": "a-25-e"
+  },
+  {
+   "name": "A25-F",
+   "code": "A25-F",
+   "hex": "#789A45",
+   "family": "Yeşil",
+   "slug": "a-25-f"
+  },
+  {
+   "name": "A26-B",
+   "code": "A26-B",
+   "hex": "#D1E7C3",
+   "family": "Yeşil",
+   "slug": "a-26-b"
+  },
+  {
+   "name": "A26-C",
+   "code": "A26-C",
+   "hex": "#B7DDA6",
+   "family": "Yeşil",
+   "slug": "a-26-c"
+  },
+  {
+   "name": "A26-D",
+   "code": "A26-D",
+   "hex": "#9ACC84",
+   "family": "Yeşil",
+   "slug": "a-26-d"
+  },
+  {
+   "name": "A26-E",
+   "code": "A26-E",
+   "hex": "#70AD54",
+   "family": "Yeşil",
+   "slug": "a-26-e"
+  },
+  {
+   "name": "A26-F",
+   "code": "A26-F",
+   "hex": "#5D9C49",
+   "family": "Yeşil",
+   "slug": "a-26-f"
+  },
+  {
+   "name": "A27-C",
+   "code": "A27-C",
+   "hex": "#ADDFB3",
+   "family": "Yeşil",
+   "slug": "a-27-c"
+  },
+  {
+   "name": "A27-D",
+   "code": "A27-D",
+   "hex": "#88CE95",
+   "family": "Yeşil",
+   "slug": "a-27-d"
+  },
+  {
+   "name": "A27-E",
+   "code": "A27-E",
+   "hex": "#5FB66C",
+   "family": "Yeşil",
+   "slug": "a-27-e"
+  },
+  {
+   "name": "A27-F",
+   "code": "A27-F",
+   "hex": "#3C9B52",
+   "family": "Yeşil",
+   "slug": "a-27-f"
+  },
+  {
+   "name": "A28-B",
+   "code": "A28-B",
+   "hex": "#C8E6D1",
+   "family": "Yeşil",
+   "slug": "a-28-b"
+  },
+  {
+   "name": "A28-C",
+   "code": "A28-C",
+   "hex": "#B0DEC2",
+   "family": "Yeşil",
+   "slug": "a-28-c"
+  },
+  {
+   "name": "A28-D",
+   "code": "A28-D",
+   "hex": "#88C9A3",
+   "family": "Yeşil",
+   "slug": "a-28-d"
+  },
+  {
+   "name": "A28-E",
+   "code": "A28-E",
+   "hex": "#5BAA79",
+   "family": "Yeşil",
+   "slug": "a-28-e"
+  },
+  {
+   "name": "A28-F",
+   "code": "A28-F",
+   "hex": "#3D8955",
+   "family": "Yeşil",
+   "slug": "a-28-f"
+  },
+  {
+   "name": "B23-F",
+   "code": "B23-F",
+   "hex": "#99893C",
+   "family": "Yeşil",
+   "slug": "b-23-f"
+  },
+  {
+   "name": "B24-F",
+   "code": "B24-F",
+   "hex": "#81813D",
+   "family": "Yeşil",
+   "slug": "b-24-f"
+  },
+  {
+   "name": "B25-C",
+   "code": "B25-C",
+   "hex": "#D0D7B7",
+   "family": "Yeşil",
+   "slug": "b-25-c"
+  },
+  {
+   "name": "B25-D",
+   "code": "B25-D",
+   "hex": "#B4C096",
+   "family": "Yeşil",
+   "slug": "b-25-d"
+  },
+  {
+   "name": "B25-E",
+   "code": "B25-E",
+   "hex": "#98A475",
+   "family": "Yeşil",
+   "slug": "b-25-e"
+  },
+  {
+   "name": "B25-F",
+   "code": "B25-F",
+   "hex": "#747F50",
+   "family": "Yeşil",
+   "slug": "b-25-f"
+  },
+  {
+   "name": "B26-C",
+   "code": "B26-C",
+   "hex": "#C9DBBE",
+   "family": "Yeşil",
+   "slug": "b-26-c"
+  },
+  {
+   "name": "B26-D",
+   "code": "B26-D",
+   "hex": "#AEC7A1",
+   "family": "Yeşil",
+   "slug": "b-26-d"
+  },
+  {
+   "name": "B26-E",
+   "code": "B26-E",
+   "hex": "#89A676",
+   "family": "Yeşil",
+   "slug": "b-26-e"
+  },
+  {
+   "name": "B26-F",
+   "code": "B26-F",
+   "hex": "#678454",
+   "family": "Yeşil",
+   "slug": "b-26-f"
+  },
+  {
+   "name": "B27-C",
+   "code": "B27-C",
+   "hex": "#B6D7BE",
+   "family": "Yeşil",
+   "slug": "b-27-c"
+  },
+  {
+   "name": "B27-D",
+   "code": "B27-D",
+   "hex": "#96C1A1",
+   "family": "Yeşil",
+   "slug": "b-27-d"
+  },
+  {
+   "name": "B27-E",
+   "code": "B27-E",
+   "hex": "#6B9C75",
+   "family": "Yeşil",
+   "slug": "b-27-e"
+  },
+  {
+   "name": "B27-F",
+   "code": "B27-F",
+   "hex": "#507750",
+   "family": "Yeşil",
+   "slug": "b-27-f"
+  },
+  {
+   "name": "B28-C",
+   "code": "B28-C",
+   "hex": "#B4DDC8",
+   "family": "Yeşil",
+   "slug": "b-28-c"
+  },
+  {
+   "name": "B28-D",
+   "code": "B28-D",
+   "hex": "#85C4A5",
+   "family": "Yeşil",
+   "slug": "b-28-d"
+  },
+  {
+   "name": "B28-E",
+   "code": "B28-E",
+   "hex": "#52A078",
+   "family": "Yeşil",
+   "slug": "b-28-e"
+  },
+  {
+   "name": "B28-F",
+   "code": "B28-F",
+   "hex": "#30724F",
+   "family": "Yeşil",
+   "slug": "b-28-f"
+  },
+  {
+   "name": "C19-F",
+   "code": "C19-F",
+   "hex": "#A57F3F",
+   "family": "Yeşil",
+   "slug": "c-19-f"
+  },
+  {
+   "name": "C21-E",
+   "code": "C21-E",
+   "hex": "#9C8864",
+   "family": "Yeşil",
+   "slug": "c-21-e"
+  },
+  {
+   "name": "C25-E",
+   "code": "C25-E",
+   "hex": "#888265",
+   "family": "Yeşil",
+   "slug": "c-25-e"
+  },
+  {
+   "name": "C25-F",
+   "code": "C25-F",
+   "hex": "#706A4E",
+   "family": "Yeşil",
+   "slug": "c-25-f"
+  },
+  {
+   "name": "C26-E",
+   "code": "C26-E",
+   "hex": "#8C8B61",
+   "family": "Yeşil",
+   "slug": "c-26-e"
+  },
+  {
+   "name": "C26-F",
+   "code": "C26-F",
+   "hex": "#78754D",
+   "family": "Yeşil",
+   "slug": "c-26-f"
+  },
+  {
+   "name": "C28-D",
+   "code": "C28-D",
+   "hex": "#A6B198",
+   "family": "Yeşil",
+   "slug": "c-28-d"
+  },
+  {
+   "name": "C28-E",
+   "code": "C28-E",
+   "hex": "#788467",
+   "family": "Yeşil",
+   "slug": "c-28-e"
+  },
+  {
+   "name": "C28-F",
+   "code": "C28-F",
+   "hex": "#636B4F",
+   "family": "Yeşil",
+   "slug": "c-28-f"
+  },
+  {
+   "name": "C30-C",
+   "code": "C30-C",
+   "hex": "#B1CEBF",
+   "family": "Yeşil",
+   "slug": "c-30-c"
+  },
+  {
+   "name": "C30-D",
+   "code": "C30-D",
+   "hex": "#8FB4A1",
+   "family": "Yeşil",
+   "slug": "c-30-d"
+  },
+  {
+   "name": "C30-E",
+   "code": "C30-E",
+   "hex": "#63866E",
+   "family": "Yeşil",
+   "slug": "c-30-e"
+  },
+  {
+   "name": "C30-F",
+   "code": "C30-F",
+   "hex": "#516D57",
+   "family": "Yeşil",
+   "slug": "c-30-f"
+  },
+  {
+   "name": "D21-E",
+   "code": "D21-E",
+   "hex": "#7F7D65",
+   "family": "Yeşil",
+   "slug": "d-21-e"
+  },
+  {
+   "name": "HC5-E",
+   "code": "HC5-E",
+   "hex": "#B6E2DB",
+   "family": "Turkuaz",
+   "slug": "hc-5-e"
+  },
+  {
+   "name": "HC11-D",
+   "code": "HC11-D",
+   "hex": "#93CFDC",
+   "family": "Turkuaz",
+   "slug": "hc-11-d"
+  },
+  {
+   "name": "A29-B",
+   "code": "A29-B",
+   "hex": "#C0E4D8",
+   "family": "Turkuaz",
+   "slug": "a-29-b"
+  },
+  {
+   "name": "A29-C",
+   "code": "A29-C",
+   "hex": "#9CD9C9",
+   "family": "Turkuaz",
+   "slug": "a-29-c"
+  },
+  {
+   "name": "A29-D",
+   "code": "A29-D",
+   "hex": "#73C4B0",
+   "family": "Turkuaz",
+   "slug": "a-29-d"
+  },
+  {
+   "name": "A29-E",
+   "code": "A29-E",
+   "hex": "#4DAD91",
+   "family": "Turkuaz",
+   "slug": "a-29-e"
+  },
+  {
+   "name": "A29-F",
+   "code": "A29-F",
+   "hex": "#278566",
+   "family": "Turkuaz",
+   "slug": "a-29-f"
+  },
+  {
+   "name": "A30-B",
+   "code": "A30-B",
+   "hex": "#B7E3DE",
+   "family": "Turkuaz",
+   "slug": "a-30-b"
+  },
+  {
+   "name": "A30-C",
+   "code": "A30-C",
+   "hex": "#93D7D2",
+   "family": "Turkuaz",
+   "slug": "a-30-c"
+  },
+  {
+   "name": "A30-D",
+   "code": "A30-D",
+   "hex": "#61C4BF",
+   "family": "Turkuaz",
+   "slug": "a-30-d"
+  },
+  {
+   "name": "A30-E",
+   "code": "A30-E",
+   "hex": "#24ABA4",
+   "family": "Turkuaz",
+   "slug": "a-30-e"
+  },
+  {
+   "name": "A30-F",
+   "code": "A30-F",
+   "hex": "#008A7F",
+   "family": "Turkuaz",
+   "slug": "a-30-f"
+  },
+  {
+   "name": "A31-B",
+   "code": "A31-B",
+   "hex": "#B6E1E1",
+   "family": "Turkuaz",
+   "slug": "a-31-b"
+  },
+  {
+   "name": "A31-C",
+   "code": "A31-C",
+   "hex": "#92D3D9",
+   "family": "Turkuaz",
+   "slug": "a-31-c"
+  },
+  {
+   "name": "A31-D",
+   "code": "A31-D",
+   "hex": "#63BFC9",
+   "family": "Turkuaz",
+   "slug": "a-31-d"
+  },
+  {
+   "name": "A31-E",
+   "code": "A31-E",
+   "hex": "#16A0AA",
+   "family": "Turkuaz",
+   "slug": "a-31-e"
+  },
+  {
+   "name": "A31-F",
+   "code": "A31-F",
+   "hex": "#00878F",
+   "family": "Turkuaz",
+   "slug": "a-31-f"
+  },
+  {
+   "name": "A32-B",
+   "code": "A32-B",
+   "hex": "#BFE0E4",
+   "family": "Turkuaz",
+   "slug": "a-32-b"
+  },
+  {
+   "name": "A32-C",
+   "code": "A32-C",
+   "hex": "#92CFDE",
+   "family": "Turkuaz",
+   "slug": "a-32-c"
+  },
+  {
+   "name": "A33-B",
+   "code": "A33-B",
+   "hex": "#BFE2E7",
+   "family": "Turkuaz",
+   "slug": "a-33-b"
+  },
+  {
+   "name": "B29-B",
+   "code": "B29-B",
+   "hex": "#B7DDD1",
+   "family": "Turkuaz",
+   "slug": "b-29-b"
+  },
+  {
+   "name": "B29-C",
+   "code": "B29-C",
+   "hex": "#A1D3C4",
+   "family": "Turkuaz",
+   "slug": "b-29-c"
+  },
+  {
+   "name": "B29-D",
+   "code": "B29-D",
+   "hex": "#7BBAA7",
+   "family": "Turkuaz",
+   "slug": "b-29-d"
+  },
+  {
+   "name": "B29-E",
+   "code": "B29-E",
+   "hex": "#519880",
+   "family": "Turkuaz",
+   "slug": "b-29-e"
+  },
+  {
+   "name": "B29-F",
+   "code": "B29-F",
+   "hex": "#3E7A62",
+   "family": "Turkuaz",
+   "slug": "b-29-f"
+  },
+  {
+   "name": "B30-B",
+   "code": "B30-B",
+   "hex": "#B8DCD6",
+   "family": "Turkuaz",
+   "slug": "b-30-b"
+  },
+  {
+   "name": "B30-C",
+   "code": "B30-C",
+   "hex": "#9BD0CA",
+   "family": "Turkuaz",
+   "slug": "b-30-c"
+  },
+  {
+   "name": "B30-D",
+   "code": "B30-D",
+   "hex": "#76BBB5",
+   "family": "Turkuaz",
+   "slug": "b-30-d"
+  },
+  {
+   "name": "B30-E",
+   "code": "B30-E",
+   "hex": "#499992",
+   "family": "Turkuaz",
+   "slug": "b-30-e"
+  },
+  {
+   "name": "B30-F",
+   "code": "B30-F",
+   "hex": "#327F76",
+   "family": "Turkuaz",
+   "slug": "b-30-f"
+  },
+  {
+   "name": "B31-B",
+   "code": "B31-B",
+   "hex": "#B3DDDB",
+   "family": "Turkuaz",
+   "slug": "b-31-b"
+  },
+  {
+   "name": "B31-C",
+   "code": "B31-C",
+   "hex": "#95CDCE",
+   "family": "Turkuaz",
+   "slug": "b-31-c"
+  },
+  {
+   "name": "B31-D",
+   "code": "B31-D",
+   "hex": "#68B2B6",
+   "family": "Turkuaz",
+   "slug": "b-31-d"
+  },
+  {
+   "name": "B31-E",
+   "code": "B31-E",
+   "hex": "#469A9C",
+   "family": "Turkuaz",
+   "slug": "b-31-e"
+  },
+  {
+   "name": "B31-F",
+   "code": "B31-F",
+   "hex": "#2B7A7C",
+   "family": "Turkuaz",
+   "slug": "b-31-f"
+  },
+  {
+   "name": "B32-B",
+   "code": "B32-B",
+   "hex": "#B3D8DC",
+   "family": "Turkuaz",
+   "slug": "b-32-b"
+  },
+  {
+   "name": "B32-C",
+   "code": "B32-C",
+   "hex": "#92C8D4",
+   "family": "Turkuaz",
+   "slug": "b-32-c"
+  },
+  {
+   "name": "C31-D",
+   "code": "C31-D",
+   "hex": "#84A59E",
+   "family": "Turkuaz",
+   "slug": "c-31-d"
+  },
+  {
+   "name": "C31-E",
+   "code": "C31-E",
+   "hex": "#67857C",
+   "family": "Turkuaz",
+   "slug": "c-31-e"
+  },
+  {
+   "name": "C32-C",
+   "code": "C32-C",
+   "hex": "#89BAC0",
+   "family": "Turkuaz",
+   "slug": "c-32-c"
+  },
+  {
+   "name": "C32-D",
+   "code": "C32-D",
+   "hex": "#659BA1",
+   "family": "Turkuaz",
+   "slug": "c-32-d"
+  },
+  {
+   "name": "C32-E",
+   "code": "C32-E",
+   "hex": "#4B7C83",
+   "family": "Turkuaz",
+   "slug": "c-32-e"
+  },
+  {
+   "name": "C32-F",
+   "code": "C32-F",
+   "hex": "#3B5D64",
+   "family": "Turkuaz",
+   "slug": "c-32-f"
+  },
+  {
+   "name": "C33-B",
+   "code": "C33-B",
+   "hex": "#ABD6DB",
+   "family": "Turkuaz",
+   "slug": "c-33-b"
+  },
+  {
+   "name": "C33-C",
+   "code": "C33-C",
+   "hex": "#8DC6CF",
+   "family": "Turkuaz",
+   "slug": "c-33-c"
+  },
+  {
+   "name": "C33-D",
+   "code": "C33-D",
+   "hex": "#68AAB7",
+   "family": "Turkuaz",
+   "slug": "c-33-d"
+  },
+  {
+   "name": "C33-E",
+   "code": "C33-E",
+   "hex": "#438B99",
+   "family": "Turkuaz",
+   "slug": "c-33-e"
+  },
+  {
+   "name": "HC4-E",
+   "code": "HC4-E",
+   "hex": "#9FC0D5",
+   "family": "Mavi",
+   "slug": "hc-4-e"
+  },
+  {
+   "name": "HC6-E",
+   "code": "HC6-E",
+   "hex": "#A6C0D5",
+   "family": "Mavi",
+   "slug": "hc-6-e"
+  },
+  {
+   "name": "HC7-E",
+   "code": "HC7-E",
+   "hex": "#2C4B63",
+   "family": "Mavi",
+   "slug": "hc-7-e"
+  },
+  {
+   "name": "HC8-E",
+   "code": "HC8-E",
+   "hex": "#5E7185",
+   "family": "Mavi",
+   "slug": "hc-8-e"
+  },
+  {
+   "name": "HC11-A",
+   "code": "HC11-A",
+   "hex": "#27517A",
+   "family": "Mavi",
+   "slug": "hc-11-a"
+  },
+  {
+   "name": "HC11-E",
+   "code": "HC11-E",
+   "hex": "#348AB9",
+   "family": "Mavi",
+   "slug": "hc-11-e"
+  },
+  {
+   "name": "A32-D",
+   "code": "A32-D",
+   "hex": "#60B8CF",
+   "family": "Mavi",
+   "slug": "a-32-d"
+  },
+  {
+   "name": "A32-E",
+   "code": "A32-E",
+   "hex": "#1C9CB7",
+   "family": "Mavi",
+   "slug": "a-32-e"
+  },
+  {
+   "name": "A32-F",
+   "code": "A32-F",
+   "hex": "#00839F",
+   "family": "Mavi",
+   "slug": "a-32-f"
+  },
+  {
+   "name": "A33-C",
+   "code": "A33-C",
+   "hex": "#96D3E7",
+   "family": "Mavi",
+   "slug": "a-33-c"
+  },
+  {
+   "name": "A33-D",
+   "code": "A33-D",
+   "hex": "#64BBDF",
+   "family": "Mavi",
+   "slug": "a-33-d"
+  },
+  {
+   "name": "A33-E",
+   "code": "A33-E",
+   "hex": "#0E92C3",
+   "family": "Mavi",
+   "slug": "a-33-e"
+  },
+  {
+   "name": "A33-F",
+   "code": "A33-F",
+   "hex": "#007CB1",
+   "family": "Mavi",
+   "slug": "a-33-f"
+  },
+  {
+   "name": "A34-B",
+   "code": "A34-B",
+   "hex": "#B4D8E4",
+   "family": "Mavi",
+   "slug": "a-34-b"
+  },
+  {
+   "name": "A34-C",
+   "code": "A34-C",
+   "hex": "#93C8E1",
+   "family": "Mavi",
+   "slug": "a-34-c"
+  },
+  {
+   "name": "A34-D",
+   "code": "A34-D",
+   "hex": "#65ACD3",
+   "family": "Mavi",
+   "slug": "a-34-d"
+  },
+  {
+   "name": "A34-E",
+   "code": "A34-E",
+   "hex": "#318ABA",
+   "family": "Mavi",
+   "slug": "a-34-e"
+  },
+  {
+   "name": "A34-F",
+   "code": "A34-F",
+   "hex": "#2370A0",
+   "family": "Mavi",
+   "slug": "a-34-f"
+  },
+  {
+   "name": "A35-C",
+   "code": "A35-C",
+   "hex": "#9DC1DD",
+   "family": "Mavi",
+   "slug": "a-35-c"
+  },
+  {
+   "name": "A35-D",
+   "code": "A35-D",
+   "hex": "#76A6CE",
+   "family": "Mavi",
+   "slug": "a-35-d"
+  },
+  {
+   "name": "A35-E",
+   "code": "A35-E",
+   "hex": "#4B83B7",
+   "family": "Mavi",
+   "slug": "a-35-e"
+  },
+  {
+   "name": "A35-F",
+   "code": "A35-F",
+   "hex": "#39699D",
+   "family": "Mavi",
+   "slug": "a-35-f"
+  },
+  {
+   "name": "A36-C",
+   "code": "A36-C",
+   "hex": "#A8BFDA",
+   "family": "Mavi",
+   "slug": "a-36-c"
+  },
+  {
+   "name": "A36-D",
+   "code": "A36-D",
+   "hex": "#83A3CC",
+   "family": "Mavi",
+   "slug": "a-36-d"
+  },
+  {
+   "name": "A36-E",
+   "code": "A36-E",
+   "hex": "#5A7EB1",
+   "family": "Mavi",
+   "slug": "a-36-e"
+  },
+  {
+   "name": "A36-F",
+   "code": "A36-F",
+   "hex": "#47699A",
+   "family": "Mavi",
+   "slug": "a-36-f"
+  },
+  {
+   "name": "A37-C",
+   "code": "A37-C",
+   "hex": "#B0BDDD",
+   "family": "Mavi",
+   "slug": "a-37-c"
+  },
+  {
+   "name": "A37-D",
+   "code": "A37-D",
+   "hex": "#8B9ECE",
+   "family": "Mavi",
+   "slug": "a-37-d"
+  },
+  {
+   "name": "A37-E",
+   "code": "A37-E",
+   "hex": "#647AB0",
+   "family": "Mavi",
+   "slug": "a-37-e"
+  },
+  {
+   "name": "A37-F",
+   "code": "A37-F",
+   "hex": "#4D5F97",
+   "family": "Mavi",
+   "slug": "a-37-f"
+  },
+  {
+   "name": "A38-C",
+   "code": "A38-C",
+   "hex": "#B8BFDC",
+   "family": "Mavi",
+   "slug": "a-38-c"
+  },
+  {
+   "name": "A38-D",
+   "code": "A38-D",
+   "hex": "#96A2CD",
+   "family": "Mavi",
+   "slug": "a-38-d"
+  },
+  {
+   "name": "A38-E",
+   "code": "A38-E",
+   "hex": "#6E7BAF",
+   "family": "Mavi",
+   "slug": "a-38-e"
+  },
+  {
+   "name": "A38-F",
+   "code": "A38-F",
+   "hex": "#545D90",
+   "family": "Mavi",
+   "slug": "a-38-f"
+  },
+  {
+   "name": "B32-D",
+   "code": "B32-D",
+   "hex": "#69ADC0",
+   "family": "Mavi",
+   "slug": "b-32-d"
+  },
+  {
+   "name": "B32-E",
+   "code": "B32-E",
+   "hex": "#3E8CA0",
+   "family": "Mavi",
+   "slug": "b-32-e"
+  },
+  {
+   "name": "B32-F",
+   "code": "B32-F",
+   "hex": "#317082",
+   "family": "Mavi",
+   "slug": "b-32-f"
+  },
+  {
+   "name": "B33-B",
+   "code": "B33-B",
+   "hex": "#A9D3DE",
+   "family": "Mavi",
+   "slug": "b-33-b"
+  },
+  {
+   "name": "B33-C",
+   "code": "B33-C",
+   "hex": "#83BFD1",
+   "family": "Mavi",
+   "slug": "b-33-c"
+  },
+  {
+   "name": "B33-D",
+   "code": "B33-D",
+   "hex": "#5BA4BA",
+   "family": "Mavi",
+   "slug": "b-33-d"
+  },
+  {
+   "name": "B33-E",
+   "code": "B33-E",
+   "hex": "#35748B",
+   "family": "Mavi",
+   "slug": "b-33-e"
+  },
+  {
+   "name": "B33-F",
+   "code": "B33-F",
+   "hex": "#2E6074",
+   "family": "Mavi",
+   "slug": "b-33-f"
+  },
+  {
+   "name": "B34-B",
+   "code": "B34-B",
+   "hex": "#A9D3E1",
+   "family": "Mavi",
+   "slug": "b-34-b"
+  },
+  {
+   "name": "B34-C",
+   "code": "B34-C",
+   "hex": "#83BDD5",
+   "family": "Mavi",
+   "slug": "b-34-c"
+  },
+  {
+   "name": "B34-D",
+   "code": "B34-D",
+   "hex": "#5DA3C2",
+   "family": "Mavi",
+   "slug": "b-34-d"
+  },
+  {
+   "name": "B34-E",
+   "code": "B34-E",
+   "hex": "#3883A4",
+   "family": "Mavi",
+   "slug": "b-34-e"
+  },
+  {
+   "name": "B34-F",
+   "code": "B34-F",
+   "hex": "#2F617E",
+   "family": "Mavi",
+   "slug": "b-34-f"
+  },
+  {
+   "name": "B35-B",
+   "code": "B35-B",
+   "hex": "#B3D1E2",
+   "family": "Mavi",
+   "slug": "b-35-b"
+  },
+  {
+   "name": "B35-C",
+   "code": "B35-C",
+   "hex": "#94BCDA",
+   "family": "Mavi",
+   "slug": "b-35-c"
+  },
+  {
+   "name": "B35-D",
+   "code": "B35-D",
+   "hex": "#699FCA",
+   "family": "Mavi",
+   "slug": "b-35-d"
+  },
+  {
+   "name": "B35-E",
+   "code": "B35-E",
+   "hex": "#4583B4",
+   "family": "Mavi",
+   "slug": "b-35-e"
+  },
+  {
+   "name": "B35-F",
+   "code": "B35-F",
+   "hex": "#305B88",
+   "family": "Mavi",
+   "slug": "b-35-f"
+  },
+  {
+   "name": "B36-C",
+   "code": "B36-C",
+   "hex": "#A2BDD8",
+   "family": "Mavi",
+   "slug": "b-36-c"
+  },
+  {
+   "name": "B36-D",
+   "code": "B36-D",
+   "hex": "#7A9FC6",
+   "family": "Mavi",
+   "slug": "b-36-d"
+  },
+  {
+   "name": "B36-E",
+   "code": "B36-E",
+   "hex": "#4B7AAA",
+   "family": "Mavi",
+   "slug": "b-36-e"
+  },
+  {
+   "name": "B36-F",
+   "code": "B36-F",
+   "hex": "#385B88",
+   "family": "Mavi",
+   "slug": "b-36-f"
+  },
+  {
+   "name": "B37-C",
+   "code": "B37-C",
+   "hex": "#A7B7D4",
+   "family": "Mavi",
+   "slug": "b-37-c"
+  },
+  {
+   "name": "B37-D",
+   "code": "B37-D",
+   "hex": "#8399C1",
+   "family": "Mavi",
+   "slug": "b-37-d"
+  },
+  {
+   "name": "B37-E",
+   "code": "B37-E",
+   "hex": "#6176A0",
+   "family": "Mavi",
+   "slug": "b-37-e"
+  },
+  {
+   "name": "B37-F",
+   "code": "B37-F",
+   "hex": "#4D5D82",
+   "family": "Mavi",
+   "slug": "b-37-f"
+  },
+  {
+   "name": "B38-C",
+   "code": "B38-C",
+   "hex": "#B2B6D4",
+   "family": "Mavi",
+   "slug": "b-38-c"
+  },
+  {
+   "name": "B38-D",
+   "code": "B38-D",
+   "hex": "#9096BD",
+   "family": "Mavi",
+   "slug": "b-38-d"
+  },
+  {
+   "name": "B38-E",
+   "code": "B38-E",
+   "hex": "#737AA6",
+   "family": "Mavi",
+   "slug": "b-38-e"
+  },
+  {
+   "name": "B38-F",
+   "code": "B38-F",
+   "hex": "#4E5375",
+   "family": "Mavi",
+   "slug": "b-38-f"
+  },
+  {
+   "name": "C33-F",
+   "code": "C33-F",
+   "hex": "#346370",
+   "family": "Mavi",
+   "slug": "c-33-f"
+  },
+  {
+   "name": "C34-B",
+   "code": "C34-B",
+   "hex": "#B4D5E0",
+   "family": "Mavi",
+   "slug": "c-34-b"
+  },
+  {
+   "name": "C34-C",
+   "code": "C34-C",
+   "hex": "#93C0D5",
+   "family": "Mavi",
+   "slug": "c-34-c"
+  },
+  {
+   "name": "C34-D",
+   "code": "C34-D",
+   "hex": "#669FBC",
+   "family": "Mavi",
+   "slug": "c-34-d"
+  },
+  {
+   "name": "C34-E",
+   "code": "C34-E",
+   "hex": "#387293",
+   "family": "Mavi",
+   "slug": "c-34-e"
+  },
+  {
+   "name": "C34-F",
+   "code": "C34-F",
+   "hex": "#2A5973",
+   "family": "Mavi",
+   "slug": "c-34-f"
+  },
+  {
+   "name": "C35-C",
+   "code": "C35-C",
+   "hex": "#9FC0D6",
+   "family": "Mavi",
+   "slug": "c-35-c"
+  },
+  {
+   "name": "C35-D",
+   "code": "C35-D",
+   "hex": "#77A2C2",
+   "family": "Mavi",
+   "slug": "c-35-d"
+  },
+  {
+   "name": "C35-E",
+   "code": "C35-E",
+   "hex": "#5384A6",
+   "family": "Mavi",
+   "slug": "c-35-e"
+  },
+  {
+   "name": "C35-F",
+   "code": "C35-F",
+   "hex": "#3A5C7A",
+   "family": "Mavi",
+   "slug": "c-35-f"
+  },
+  {
+   "name": "C36-C",
+   "code": "C36-C",
+   "hex": "#A4BFD7",
+   "family": "Mavi",
+   "slug": "c-36-c"
+  },
+  {
+   "name": "C36-D",
+   "code": "C36-D",
+   "hex": "#7EA2C3",
+   "family": "Mavi",
+   "slug": "c-36-d"
+  },
+  {
+   "name": "C36-E",
+   "code": "C36-E",
+   "hex": "#5D83A8",
+   "family": "Mavi",
+   "slug": "c-36-e"
+  },
+  {
+   "name": "C36-F",
+   "code": "C36-F",
+   "hex": "#3E6081",
+   "family": "Mavi",
+   "slug": "c-36-f"
+  },
+  {
+   "name": "C37-C",
+   "code": "C37-C",
+   "hex": "#ACBDD4",
+   "family": "Mavi",
+   "slug": "c-37-c"
+  },
+  {
+   "name": "C37-D",
+   "code": "C37-D",
+   "hex": "#8DA2C0",
+   "family": "Mavi",
+   "slug": "c-37-d"
+  },
+  {
+   "name": "C37-E",
+   "code": "C37-E",
+   "hex": "#677EA1",
+   "family": "Mavi",
+   "slug": "c-37-e"
+  },
+  {
+   "name": "C37-F",
+   "code": "C37-F",
+   "hex": "#4A5975",
+   "family": "Mavi",
+   "slug": "c-37-f"
+  },
+  {
+   "name": "C38-D",
+   "code": "C38-D",
+   "hex": "#9194AD",
+   "family": "Mavi",
+   "slug": "c-38-d"
+  },
+  {
+   "name": "C38-E",
+   "code": "C38-E",
+   "hex": "#72748D",
+   "family": "Mavi",
+   "slug": "c-38-e"
+  },
+  {
+   "name": "C38-F",
+   "code": "C38-F",
+   "hex": "#5E5F76",
+   "family": "Mavi",
+   "slug": "c-38-f"
+  },
+  {
+   "name": "D35-D",
+   "code": "D35-D",
+   "hex": "#7C8FA3",
+   "family": "Mavi",
+   "slug": "d-35-d"
+  },
+  {
+   "name": "D35-E",
+   "code": "D35-E",
+   "hex": "#5F7083",
+   "family": "Mavi",
+   "slug": "d-35-e"
+  },
+  {
+   "name": "HC8-B",
+   "code": "HC8-B",
+   "hex": "#CFC0D7",
+   "family": "Mor",
+   "slug": "hc-8-b"
+  },
+  {
+   "name": "A1-C",
+   "code": "A1-C",
+   "hex": "#CFBFD9",
+   "family": "Mor",
+   "slug": "a-1-c"
+  },
+  {
+   "name": "A1-D",
+   "code": "A1-D",
+   "hex": "#B5A3C8",
+   "family": "Mor",
+   "slug": "a-1-d"
+  },
+  {
+   "name": "A1-E",
+   "code": "A1-E",
+   "hex": "#8F7CA9",
+   "family": "Mor",
+   "slug": "a-1-e"
+  },
+  {
+   "name": "A1-F",
+   "code": "A1-F",
+   "hex": "#6E5B84",
+   "family": "Mor",
+   "slug": "a-1-f"
+  },
+  {
+   "name": "A2-C",
+   "code": "A2-C",
+   "hex": "#D4B6D6",
+   "family": "Mor",
+   "slug": "a-2-c"
+  },
+  {
+   "name": "A2-D",
+   "code": "A2-D",
+   "hex": "#BA95C2",
+   "family": "Mor",
+   "slug": "a-2-d"
+  },
+  {
+   "name": "A2-E",
+   "code": "A2-E",
+   "hex": "#8E669B",
+   "family": "Mor",
+   "slug": "a-2-e"
+  },
+  {
+   "name": "A2-F",
+   "code": "A2-F",
+   "hex": "#775380",
+   "family": "Mor",
+   "slug": "a-2-f"
+  },
+  {
+   "name": "A3-D",
+   "code": "A3-D",
+   "hex": "#C996C5",
+   "family": "Mor",
+   "slug": "a-3-d"
+  },
+  {
+   "name": "B1-D",
+   "code": "B1-D",
+   "hex": "#9F95B4",
+   "family": "Mor",
+   "slug": "b-1-d"
+  },
+  {
+   "name": "B1-E",
+   "code": "B1-E",
+   "hex": "#7B7192",
+   "family": "Mor",
+   "slug": "b-1-e"
+  },
+  {
+   "name": "B1-F",
+   "code": "B1-F",
+   "hex": "#5F5672",
+   "family": "Mor",
+   "slug": "b-1-f"
+  },
+  {
+   "name": "B2-C",
+   "code": "B2-C",
+   "hex": "#C6AFC7",
+   "family": "Mor",
+   "slug": "b-2-c"
+  },
+  {
+   "name": "B2-D",
+   "code": "B2-D",
+   "hex": "#A78DAB",
+   "family": "Mor",
+   "slug": "b-2-d"
+  },
+  {
+   "name": "B2-E",
+   "code": "B2-E",
+   "hex": "#866886",
+   "family": "Mor",
+   "slug": "b-2-e"
+  },
+  {
+   "name": "HC3-D",
+   "code": "HC3-D",
+   "hex": "#D994BE",
+   "family": "Pembe",
+   "slug": "hc-3-d"
+  },
+  {
+   "name": "HC3-E",
+   "code": "HC3-E",
+   "hex": "#956588",
+   "family": "Pembe",
+   "slug": "hc-3-e"
+  },
+  {
+   "name": "HC5-D",
+   "code": "HC5-D",
+   "hex": "#DB9BB6",
+   "family": "Pembe",
+   "slug": "hc-5-d"
+  },
+  {
+   "name": "A7-B",
+   "code": "A7-B",
+   "hex": "#F2CCCB",
+   "family": "Pembe",
+   "slug": "a-7-b"
+  },
+  {
+   "name": "A7-C",
+   "code": "A7-C",
+   "hex": "#F1B6B9",
+   "family": "Pembe",
+   "slug": "a-7-c"
+  },
+  {
+   "name": "A7-D",
+   "code": "A7-D",
+   "hex": "#EA969B",
+   "family": "Pembe",
+   "slug": "a-7-d"
+  },
+  {
+   "name": "A8-B",
+   "code": "A8-B",
+   "hex": "#F4D0CA",
+   "family": "Pembe",
+   "slug": "a-8-b"
+  },
+  {
+   "name": "A8-C",
+   "code": "A8-C",
+   "hex": "#F3B8B3",
+   "family": "Pembe",
+   "slug": "a-8-c"
+  },
+  {
+   "name": "A9-C",
+   "code": "A9-C",
+   "hex": "#F9C1B1",
+   "family": "Pembe",
+   "slug": "a-9-c"
+  },
+  {
+   "name": "A9-D",
+   "code": "A9-D",
+   "hex": "#F2A18F",
+   "family": "Pembe",
+   "slug": "a-9-d"
+  },
+  {
+   "name": "A3-C",
+   "code": "A3-C",
+   "hex": "#DEB7D6",
+   "family": "Pembe",
+   "slug": "a-3-c"
+  },
+  {
+   "name": "A3-E",
+   "code": "A3-E",
+   "hex": "#A769A1",
+   "family": "Pembe",
+   "slug": "a-3-e"
+  },
+  {
+   "name": "A3-F",
+   "code": "A3-F",
+   "hex": "#8B4E7D",
+   "family": "Pembe",
+   "slug": "a-3-f"
+  },
+  {
+   "name": "A4-B",
+   "code": "A4-B",
+   "hex": "#EBCCDD",
+   "family": "Pembe",
+   "slug": "a-4-b"
+  },
+  {
+   "name": "A4-C",
+   "code": "A4-C",
+   "hex": "#E6B4D1",
+   "family": "Pembe",
+   "slug": "a-4-c"
+  },
+  {
+   "name": "A4-D",
+   "code": "A4-D",
+   "hex": "#D591BC",
+   "family": "Pembe",
+   "slug": "a-4-d"
+  },
+  {
+   "name": "A5-B",
+   "code": "A5-B",
+   "hex": "#E9C9D7",
+   "family": "Pembe",
+   "slug": "a-5-b"
+  },
+  {
+   "name": "A5-C",
+   "code": "A5-C",
+   "hex": "#E5B6CB",
+   "family": "Pembe",
+   "slug": "a-5-c"
+  },
+  {
+   "name": "A5-D",
+   "code": "A5-D",
+   "hex": "#DA9AB6",
+   "family": "Pembe",
+   "slug": "a-5-d"
+  },
+  {
+   "name": "A6-B",
+   "code": "A6-B",
+   "hex": "#F0CFD3",
+   "family": "Pembe",
+   "slug": "a-6-b"
+  },
+  {
+   "name": "A6-C",
+   "code": "A6-C",
+   "hex": "#EEB8C2",
+   "family": "Pembe",
+   "slug": "a-6-c"
+  },
+  {
+   "name": "A6-D",
+   "code": "A6-D",
+   "hex": "#E496A4",
+   "family": "Pembe",
+   "slug": "a-6-d"
+  },
+  {
+   "name": "B7-B",
+   "code": "B7-B",
+   "hex": "#F1CFCF",
+   "family": "Pembe",
+   "slug": "b-7-b"
+  },
+  {
+   "name": "B7-C",
+   "code": "B7-C",
+   "hex": "#EBB6B9",
+   "family": "Pembe",
+   "slug": "b-7-c"
+  },
+  {
+   "name": "B7-D",
+   "code": "B7-D",
+   "hex": "#D89398",
+   "family": "Pembe",
+   "slug": "b-7-d"
+  },
+  {
+   "name": "B8-B",
+   "code": "B8-B",
+   "hex": "#F3D2CE",
+   "family": "Pembe",
+   "slug": "b-8-b"
+  },
+  {
+   "name": "B8-C",
+   "code": "B8-C",
+   "hex": "#F4BCB7",
+   "family": "Pembe",
+   "slug": "b-8-c"
+  },
+  {
+   "name": "B9-B",
+   "code": "B9-B",
+   "hex": "#F5CCBF",
+   "family": "Pembe",
+   "slug": "b-9-b"
+  },
+  {
+   "name": "B9-C",
+   "code": "B9-C",
+   "hex": "#F4BDAF",
+   "family": "Pembe",
+   "slug": "b-9-c"
+  },
+  {
+   "name": "B2-F",
+   "code": "B2-F",
+   "hex": "#694F64",
+   "family": "Pembe",
+   "slug": "b-2-f"
+  },
+  {
+   "name": "B3-B",
+   "code": "B3-B",
+   "hex": "#E2C6D7",
+   "family": "Pembe",
+   "slug": "b-3-b"
+  },
+  {
+   "name": "B3-C",
+   "code": "B3-C",
+   "hex": "#D2ACC9",
+   "family": "Pembe",
+   "slug": "b-3-c"
+  },
+  {
+   "name": "B3-D",
+   "code": "B3-D",
+   "hex": "#B98DB0",
+   "family": "Pembe",
+   "slug": "b-3-d"
+  },
+  {
+   "name": "B3-E",
+   "code": "B3-E",
+   "hex": "#956486",
+   "family": "Pembe",
+   "slug": "b-3-e"
+  },
+  {
+   "name": "B4-B",
+   "code": "B4-B",
+   "hex": "#E6C7D7",
+   "family": "Pembe",
+   "slug": "b-4-b"
+  },
+  {
+   "name": "B4-C",
+   "code": "B4-C",
+   "hex": "#DBAFCB",
+   "family": "Pembe",
+   "slug": "b-4-c"
+  },
+  {
+   "name": "B4-D",
+   "code": "B4-D",
+   "hex": "#C68BAF",
+   "family": "Pembe",
+   "slug": "b-4-d"
+  },
+  {
+   "name": "B5-B",
+   "code": "B5-B",
+   "hex": "#E7C5D5",
+   "family": "Pembe",
+   "slug": "b-5-b"
+  },
+  {
+   "name": "B5-C",
+   "code": "B5-C",
+   "hex": "#DFAEC4",
+   "family": "Pembe",
+   "slug": "b-5-c"
+  },
+  {
+   "name": "B6-B",
+   "code": "B6-B",
+   "hex": "#ECC5CC",
+   "family": "Pembe",
+   "slug": "b-6-b"
+  },
+  {
+   "name": "B6-C",
+   "code": "B6-C",
+   "hex": "#E5AEB9",
+   "family": "Pembe",
+   "slug": "b-6-c"
+  },
+  {
+   "name": "C9-C",
+   "code": "C9-C",
+   "hex": "#D3B5AB",
+   "family": "Pembe",
+   "slug": "c-9-c"
+  },
+  {
+   "name": "C2-D",
+   "code": "C2-D",
+   "hex": "#A48CA0",
+   "family": "Pembe",
+   "slug": "c-2-d"
+  },
+  {
+   "name": "C2-E",
+   "code": "C2-E",
+   "hex": "#826D7E",
+   "family": "Pembe",
+   "slug": "c-2-e"
+  },
+  {
+   "name": "C3-C",
+   "code": "C3-C",
+   "hex": "#D4B4C2",
+   "family": "Pembe",
+   "slug": "c-3-c"
+  },
+  {
+   "name": "C4-C",
+   "code": "C4-C",
+   "hex": "#D3B0BA",
+   "family": "Pembe",
+   "slug": "c-4-c"
+  }
+ ],
+ "exterior": [
+  {
+   "name": "LFC 0331",
+   "code": "LFC 0331",
+   "hex": "#F7DACF",
+   "family": "Beyaz",
+   "slug": "lfc-0331"
+  },
+  {
+   "name": "LFW 0011",
+   "code": "LFW 0011",
+   "hex": "#F4E7CC",
+   "family": "Beyaz",
+   "slug": "lfw-0011"
+  },
+  {
+   "name": "LFW 0012",
+   "code": "LFW 0012",
+   "hex": "#F0EACF",
+   "family": "Beyaz",
+   "slug": "lfw-0012"
+  },
+  {
+   "name": "LFW 0021",
+   "code": "LFW 0021",
+   "hex": "#F4EAD9",
+   "family": "Beyaz",
+   "slug": "lfw-0021"
+  },
+  {
+   "name": "LFW 0022",
+   "code": "LFW 0022",
+   "hex": "#F6E8CD",
+   "family": "Beyaz",
+   "slug": "lfw-0022"
+  },
+  {
+   "name": "LFW 0023",
+   "code": "LFW 0023",
+   "hex": "#F4E2CB",
+   "family": "Beyaz",
+   "slug": "lfw-0023"
+  },
+  {
+   "name": "LFW 0033",
+   "code": "LFW 0033",
+   "hex": "#F5DDCD",
+   "family": "Beyaz",
+   "slug": "lfw-0033"
+  },
+  {
+   "name": "LFW 0043",
+   "code": "LFW 0043",
+   "hex": "#F4DCD2",
+   "family": "Beyaz",
+   "slug": "lfw-0043"
+  },
+  {
+   "name": "LFW 0051",
+   "code": "LFW 0051",
+   "hex": "#F2E0D3",
+   "family": "Beyaz",
+   "slug": "lfw-0051"
+  },
+  {
+   "name": "LFW 0052",
+   "code": "LFW 0052",
+   "hex": "#FADDC8",
+   "family": "Beyaz",
+   "slug": "lfw-0052"
+  },
+  {
+   "name": "LFW 0061",
+   "code": "LFW 0061",
+   "hex": "#F8E1D0",
+   "family": "Beyaz",
+   "slug": "lfw-0061"
+  },
+  {
+   "name": "LFW 0073",
+   "code": "LFW 0073",
+   "hex": "#D9E8DD",
+   "family": "Beyaz",
+   "slug": "lfw-0073"
+  },
+  {
+   "name": "LFW 0083",
+   "code": "LFW 0083",
+   "hex": "#D0E4E2",
+   "family": "Beyaz",
+   "slug": "lfw-0083"
+  },
+  {
+   "name": "LFW 0101",
+   "code": "LFW 0101",
+   "hex": "#ECEBDF",
+   "family": "Beyaz",
+   "slug": "lfw-0101"
+  },
+  {
+   "name": "LFW 0102",
+   "code": "LFW 0102",
+   "hex": "#E3EBDD",
+   "family": "Beyaz",
+   "slug": "lfw-0102"
+  },
+  {
+   "name": "LFW 0111",
+   "code": "LFW 0111",
+   "hex": "#ECE9DE",
+   "family": "Beyaz",
+   "slug": "lfw-0111"
+  },
+  {
+   "name": "LFW 0112",
+   "code": "LFW 0112",
+   "hex": "#F2E9D4",
+   "family": "Beyaz",
+   "slug": "lfw-0112"
+  },
+  {
+   "name": "LFW 0113",
+   "code": "LFW 0113",
+   "hex": "#F3EDDB",
+   "family": "Beyaz",
+   "slug": "lfw-0113"
+  },
+  {
+   "name": "LFW 0121",
+   "code": "LFW 0121",
+   "hex": "#D9E6DB",
+   "family": "Beyaz",
+   "slug": "lfw-0121"
+  },
+  {
+   "name": "LFW 0122",
+   "code": "LFW 0122",
+   "hex": "#E2EAD7",
+   "family": "Beyaz",
+   "slug": "lfw-0122"
+  },
+  {
+   "name": "LFW 0123",
+   "code": "LFW 0123",
+   "hex": "#EEEAD1",
+   "family": "Beyaz",
+   "slug": "lfw-0123"
+  },
+  {
+   "name": "LFW 0132",
+   "code": "LFW 0132",
+   "hex": "#F0E5D5",
+   "family": "Beyaz",
+   "slug": "lfw-0132"
+  },
+  {
+   "name": "LFW 0133",
+   "code": "LFW 0133",
+   "hex": "#ECDFD4",
+   "family": "Beyaz",
+   "slug": "lfw-0133"
+  },
+  {
+   "name": "LFW 0141",
+   "code": "LFW 0141",
+   "hex": "#E7E0CC",
+   "family": "Beyaz",
+   "slug": "lfw-0141"
+  },
+  {
+   "name": "LFC 0291",
+   "code": "LFC 0291",
+   "hex": "#CBAEAA",
+   "family": "Gri",
+   "slug": "lfc-0291"
+  },
+  {
+   "name": "LFC 0301",
+   "code": "LFC 0301",
+   "hex": "#E4CAC5",
+   "family": "Gri",
+   "slug": "lfc-0301"
+  },
+  {
+   "name": "LFC 0361",
+   "code": "LFC 0361",
+   "hex": "#D4D2D3",
+   "family": "Gri",
+   "slug": "lfc-0361"
+  },
+  {
+   "name": "LFC 0362",
+   "code": "LFC 0362",
+   "hex": "#8C8E9A",
+   "family": "Gri",
+   "slug": "lfc-0362"
+  },
+  {
+   "name": "LFC 0363",
+   "code": "LFC 0363",
+   "hex": "#6E6E77",
+   "family": "Gri",
+   "slug": "lfc-0363"
+  },
+  {
+   "name": "LFC 0371",
+   "code": "LFC 0371",
+   "hex": "#C2C7CD",
+   "family": "Gri",
+   "slug": "lfc-0371"
+  },
+  {
+   "name": "LFC 0372",
+   "code": "LFC 0372",
+   "hex": "#979AA4",
+   "family": "Gri",
+   "slug": "lfc-0372"
+  },
+  {
+   "name": "LFC 0373",
+   "code": "LFC 0373",
+   "hex": "#757480",
+   "family": "Gri",
+   "slug": "lfc-0373"
+  },
+  {
+   "name": "LFC 0381",
+   "code": "LFC 0381",
+   "hex": "#C3CCD2",
+   "family": "Gri",
+   "slug": "lfc-0381"
+  },
+  {
+   "name": "LFC 0382",
+   "code": "LFC 0382",
+   "hex": "#6B7B8D",
+   "family": "Gri",
+   "slug": "lfc-0382"
+  },
+  {
+   "name": "LFC 0383",
+   "code": "LFC 0383",
+   "hex": "#5A6679",
+   "family": "Gri",
+   "slug": "lfc-0383"
+  },
+  {
+   "name": "LFC 0391",
+   "code": "LFC 0391",
+   "hex": "#BBD0D7",
+   "family": "Gri",
+   "slug": "lfc-0391"
+  },
+  {
+   "name": "LFC 0392",
+   "code": "LFC 0392",
+   "hex": "#879DAA",
+   "family": "Gri",
+   "slug": "lfc-0392"
+  },
+  {
+   "name": "LFC 0393",
+   "code": "LFC 0393",
+   "hex": "#4F5C68",
+   "family": "Gri",
+   "slug": "lfc-0393"
+  },
+  {
+   "name": "LFC 0401",
+   "code": "LFC 0401",
+   "hex": "#C8DADE",
+   "family": "Gri",
+   "slug": "lfc-0401"
+  },
+  {
+   "name": "LFC 0471",
+   "code": "LFC 0471",
+   "hex": "#CAE0D8",
+   "family": "Gri",
+   "slug": "lfc-0471"
+  },
+  {
+   "name": "LFC 0481",
+   "code": "LFC 0481",
+   "hex": "#BCDAD3",
+   "family": "Gri",
+   "slug": "lfc-0481"
+  },
+  {
+   "name": "LFN 0661",
+   "code": "LFN 0661",
+   "hex": "#E1CBC2",
+   "family": "Gri",
+   "slug": "lfn-0661"
+  },
+  {
+   "name": "LFN 0671",
+   "code": "LFN 0671",
+   "hex": "#CBBAB2",
+   "family": "Gri",
+   "slug": "lfn-0671"
+  },
+  {
+   "name": "LFN 0681",
+   "code": "LFN 0681",
+   "hex": "#C4BDBE",
+   "family": "Gri",
+   "slug": "lfn-0681"
+  },
+  {
+   "name": "LFN 0682",
+   "code": "LFN 0682",
+   "hex": "#92888A",
+   "family": "Gri",
+   "slug": "lfn-0682"
+  },
+  {
+   "name": "LFN 0683",
+   "code": "LFN 0683",
+   "hex": "#5E4E4B",
+   "family": "Gri",
+   "slug": "lfn-0683"
+  },
+  {
+   "name": "LFN 0691",
+   "code": "LFN 0691",
+   "hex": "#E5DAD7",
+   "family": "Gri",
+   "slug": "lfn-0691"
+  },
+  {
+   "name": "LFN 0692",
+   "code": "LFN 0692",
+   "hex": "#957F7D",
+   "family": "Gri",
+   "slug": "lfn-0692"
+  },
+  {
+   "name": "LFN 0693",
+   "code": "LFN 0693",
+   "hex": "#7F6665",
+   "family": "Gri",
+   "slug": "lfn-0693"
+  },
+  {
+   "name": "LFN 0701",
+   "code": "LFN 0701",
+   "hex": "#C8BBBD",
+   "family": "Gri",
+   "slug": "lfn-0701"
+  },
+  {
+   "name": "LFN 0702",
+   "code": "LFN 0702",
+   "hex": "#96858A",
+   "family": "Gri",
+   "slug": "lfn-0702"
+  },
+  {
+   "name": "LFN 0703",
+   "code": "LFN 0703",
+   "hex": "#705C5D",
+   "family": "Gri",
+   "slug": "lfn-0703"
+  },
+  {
+   "name": "LFN 0711",
+   "code": "LFN 0711",
+   "hex": "#D0D8D9",
+   "family": "Gri",
+   "slug": "lfn-0711"
+  },
+  {
+   "name": "LFN 0712",
+   "code": "LFN 0712",
+   "hex": "#9DB2C1",
+   "family": "Gri",
+   "slug": "lfn-0712"
+  },
+  {
+   "name": "LFN 0721",
+   "code": "LFN 0721",
+   "hex": "#B6D0D8",
+   "family": "Gri",
+   "slug": "lfn-0721"
+  },
+  {
+   "name": "LFN 0722",
+   "code": "LFN 0722",
+   "hex": "#9BB5C3",
+   "family": "Gri",
+   "slug": "lfn-0722"
+  },
+  {
+   "name": "LFN 0731",
+   "code": "LFN 0731",
+   "hex": "#CED5CF",
+   "family": "Gri",
+   "slug": "lfn-0731"
+  },
+  {
+   "name": "LFN 0732",
+   "code": "LFN 0732",
+   "hex": "#A0B0AD",
+   "family": "Gri",
+   "slug": "lfn-0732"
+  },
+  {
+   "name": "LFN 0733",
+   "code": "LFN 0733",
+   "hex": "#869694",
+   "family": "Gri",
+   "slug": "lfn-0733"
+  },
+  {
+   "name": "LFN 0741",
+   "code": "LFN 0741",
+   "hex": "#CDCEB5",
+   "family": "Gri",
+   "slug": "lfn-0741"
+  },
+  {
+   "name": "LFN 0751",
+   "code": "LFN 0751",
+   "hex": "#DDD3BF",
+   "family": "Gri",
+   "slug": "lfn-0751"
+  },
+  {
+   "name": "LFN 0761",
+   "code": "LFN 0761",
+   "hex": "#CFC8B1",
+   "family": "Gri",
+   "slug": "lfn-0761"
+  },
+  {
+   "name": "LFN 0771",
+   "code": "LFN 0771",
+   "hex": "#E6D9C4",
+   "family": "Gri",
+   "slug": "lfn-0771"
+  },
+  {
+   "name": "LFN 0801",
+   "code": "LFN 0801",
+   "hex": "#CBC5B9",
+   "family": "Gri",
+   "slug": "lfn-0801"
+  },
+  {
+   "name": "LFN 0802",
+   "code": "LFN 0802",
+   "hex": "#929186",
+   "family": "Gri",
+   "slug": "lfn-0802"
+  },
+  {
+   "name": "LFN 0803",
+   "code": "LFN 0803",
+   "hex": "#7D796B",
+   "family": "Gri",
+   "slug": "lfn-0803"
+  },
+  {
+   "name": "LFN 0811",
+   "code": "LFN 0811",
+   "hex": "#C7C3B9",
+   "family": "Gri",
+   "slug": "lfn-0811"
+  },
+  {
+   "name": "LFN 0812",
+   "code": "LFN 0812",
+   "hex": "#958D82",
+   "family": "Gri",
+   "slug": "lfn-0812"
+  },
+  {
+   "name": "LFN 0813",
+   "code": "LFN 0813",
+   "hex": "#786F63",
+   "family": "Gri",
+   "slug": "lfn-0813"
+  },
+  {
+   "name": "LFN 0821",
+   "code": "LFN 0821",
+   "hex": "#CAC1B8",
+   "family": "Gri",
+   "slug": "lfn-0821"
+  },
+  {
+   "name": "LFN 0822",
+   "code": "LFN 0822",
+   "hex": "#ACA198",
+   "family": "Gri",
+   "slug": "lfn-0822"
+  },
+  {
+   "name": "LFN 0823",
+   "code": "LFN 0823",
+   "hex": "#94877D",
+   "family": "Gri",
+   "slug": "lfn-0823"
+  },
+  {
+   "name": "LFN 0831",
+   "code": "LFN 0831",
+   "hex": "#BDC4C2",
+   "family": "Gri",
+   "slug": "lfn-0831"
+  },
+  {
+   "name": "LFN 0832",
+   "code": "LFN 0832",
+   "hex": "#8B9390",
+   "family": "Gri",
+   "slug": "lfn-0832"
+  },
+  {
+   "name": "LFN 0833",
+   "code": "LFN 0833",
+   "hex": "#5A5D5A",
+   "family": "Gri",
+   "slug": "lfn-0833"
+  },
+  {
+   "name": "LFN 0841",
+   "code": "LFN 0841",
+   "hex": "#C3CAC6",
+   "family": "Gri",
+   "slug": "lfn-0841"
+  },
+  {
+   "name": "LFN 0842",
+   "code": "LFN 0842",
+   "hex": "#959F9D",
+   "family": "Gri",
+   "slug": "lfn-0842"
+  },
+  {
+   "name": "LFN 0843",
+   "code": "LFN 0843",
+   "hex": "#727C7A",
+   "family": "Gri",
+   "slug": "lfn-0843"
+  },
+  {
+   "name": "LFN 0851",
+   "code": "LFN 0851",
+   "hex": "#D3D4D0",
+   "family": "Gri",
+   "slug": "lfn-0851"
+  },
+  {
+   "name": "LFN 0852",
+   "code": "LFN 0852",
+   "hex": "#C4C7C7",
+   "family": "Gri",
+   "slug": "lfn-0852"
+  },
+  {
+   "name": "LFN 0853",
+   "code": "LFN 0853",
+   "hex": "#A0A4A6",
+   "family": "Gri",
+   "slug": "lfn-0853"
+  },
+  {
+   "name": "LFN 0861",
+   "code": "LFN 0861",
+   "hex": "#D2D2CE",
+   "family": "Gri",
+   "slug": "lfn-0861"
+  },
+  {
+   "name": "LFN 0862",
+   "code": "LFN 0862",
+   "hex": "#9EA0A1",
+   "family": "Gri",
+   "slug": "lfn-0862"
+  },
+  {
+   "name": "LFN 0863",
+   "code": "LFN 0863",
+   "hex": "#818282",
+   "family": "Gri",
+   "slug": "lfn-0863"
+  },
+  {
+   "name": "LFN 0871",
+   "code": "LFN 0871",
+   "hex": "#D3D0CA",
+   "family": "Gri",
+   "slug": "lfn-0871"
+  },
+  {
+   "name": "LFN 0872",
+   "code": "LFN 0872",
+   "hex": "#BFBEBB",
+   "family": "Gri",
+   "slug": "lfn-0872"
+  },
+  {
+   "name": "LFN 0873",
+   "code": "LFN 0873",
+   "hex": "#828582",
+   "family": "Gri",
+   "slug": "lfn-0873"
+  },
+  {
+   "name": "LFW 0042",
+   "code": "LFW 0042",
+   "hex": "#EBD5C9",
+   "family": "Gri",
+   "slug": "lfw-0042"
+  },
+  {
+   "name": "LFW 0062",
+   "code": "LFW 0062",
+   "hex": "#F1E1DB",
+   "family": "Gri",
+   "slug": "lfw-0062"
+  },
+  {
+   "name": "LFW 0063",
+   "code": "LFW 0063",
+   "hex": "#E5E1DC",
+   "family": "Gri",
+   "slug": "lfw-0063"
+  },
+  {
+   "name": "LFW 0071",
+   "code": "LFW 0071",
+   "hex": "#E5E9E0",
+   "family": "Gri",
+   "slug": "lfw-0071"
+  },
+  {
+   "name": "LFW 0072",
+   "code": "LFW 0072",
+   "hex": "#E2E7DF",
+   "family": "Gri",
+   "slug": "lfw-0072"
+  },
+  {
+   "name": "LFW 0081",
+   "code": "LFW 0081",
+   "hex": "#D6DDDC",
+   "family": "Gri",
+   "slug": "lfw-0081"
+  },
+  {
+   "name": "LFW 0082",
+   "code": "LFW 0082",
+   "hex": "#D1DDDE",
+   "family": "Gri",
+   "slug": "lfw-0082"
+  },
+  {
+   "name": "LFW 0091",
+   "code": "LFW 0091",
+   "hex": "#DCE4DC",
+   "family": "Gri",
+   "slug": "lfw-0091"
+  },
+  {
+   "name": "LFW 0092",
+   "code": "LFW 0092",
+   "hex": "#E2E8DD",
+   "family": "Gri",
+   "slug": "lfw-0092"
+  },
+  {
+   "name": "LFW 0093",
+   "code": "LFW 0093",
+   "hex": "#E3E6DF",
+   "family": "Gri",
+   "slug": "lfw-0093"
+  },
+  {
+   "name": "LFW 0103",
+   "code": "LFW 0103",
+   "hex": "#DDE7DD",
+   "family": "Gri",
+   "slug": "lfw-0103"
+  },
+  {
+   "name": "LFW 0131",
+   "code": "LFW 0131",
+   "hex": "#EAE4DB",
+   "family": "Gri",
+   "slug": "lfw-0131"
+  },
+  {
+   "name": "LFW 0142",
+   "code": "LFW 0142",
+   "hex": "#E2DED1",
+   "family": "Gri",
+   "slug": "lfw-0142"
+  },
+  {
+   "name": "LFW 0143",
+   "code": "LFW 0143",
+   "hex": "#EAE3D8",
+   "family": "Gri",
+   "slug": "lfw-0143"
+  },
+  {
+   "name": "LFC 0151",
+   "code": "LFC 0151",
+   "hex": "#FAE6B2",
+   "family": "Bej",
+   "slug": "lfc-0151"
+  },
+  {
+   "name": "LFC 0161",
+   "code": "LFC 0161",
+   "hex": "#F6DCAC",
+   "family": "Bej",
+   "slug": "lfc-0161"
+  },
+  {
+   "name": "LFC 0171",
+   "code": "LFC 0171",
+   "hex": "#FDE1A5",
+   "family": "Bej",
+   "slug": "lfc-0171"
+  },
+  {
+   "name": "LFC 0181",
+   "code": "LFC 0181",
+   "hex": "#FCDDA1",
+   "family": "Bej",
+   "slug": "lfc-0181"
+  },
+  {
+   "name": "LFC 0191",
+   "code": "LFC 0191",
+   "hex": "#FCD8A4",
+   "family": "Bej",
+   "slug": "lfc-0191"
+  },
+  {
+   "name": "LFC 0201",
+   "code": "LFC 0201",
+   "hex": "#F2D39F",
+   "family": "Bej",
+   "slug": "lfc-0201"
+  },
+  {
+   "name": "LFC 0211",
+   "code": "LFC 0211",
+   "hex": "#F3D4A9",
+   "family": "Bej",
+   "slug": "lfc-0211"
+  },
+  {
+   "name": "LFC 0221",
+   "code": "LFC 0221",
+   "hex": "#FCD5AA",
+   "family": "Bej",
+   "slug": "lfc-0221"
+  },
+  {
+   "name": "LFC 0231",
+   "code": "LFC 0231",
+   "hex": "#FAD0A9",
+   "family": "Bej",
+   "slug": "lfc-0231"
+  },
+  {
+   "name": "LFC 0232",
+   "code": "LFC 0232",
+   "hex": "#F0BF90",
+   "family": "Bej",
+   "slug": "lfc-0232"
+  },
+  {
+   "name": "LFC 0241",
+   "code": "LFC 0241",
+   "hex": "#EFCAA8",
+   "family": "Bej",
+   "slug": "lfc-0241"
+  },
+  {
+   "name": "LFC 0242",
+   "code": "LFC 0242",
+   "hex": "#DBAA7F",
+   "family": "Bej",
+   "slug": "lfc-0242"
+  },
+  {
+   "name": "LFC 0251",
+   "code": "LFC 0251",
+   "hex": "#F5C8A6",
+   "family": "Bej",
+   "slug": "lfc-0251"
+  },
+  {
+   "name": "LFC 0261",
+   "code": "LFC 0261",
+   "hex": "#F2C7A8",
+   "family": "Bej",
+   "slug": "lfc-0261"
+  },
+  {
+   "name": "LFC 0271",
+   "code": "LFC 0271",
+   "hex": "#F0BFA6",
+   "family": "Bej",
+   "slug": "lfc-0271"
+  },
+  {
+   "name": "LFC 0281",
+   "code": "LFC 0281",
+   "hex": "#F3CABA",
+   "family": "Bej",
+   "slug": "lfc-0281"
+  },
+  {
+   "name": "LFC 0282",
+   "code": "LFC 0282",
+   "hex": "#DBA08B",
+   "family": "Bej",
+   "slug": "lfc-0282"
+  },
+  {
+   "name": "LFC 0531",
+   "code": "LFC 0531",
+   "hex": "#D3D5B7",
+   "family": "Bej",
+   "slug": "lfc-0531"
+  },
+  {
+   "name": "LFC 0541",
+   "code": "LFC 0541",
+   "hex": "#DBE2AF",
+   "family": "Bej",
+   "slug": "lfc-0541"
+  },
+  {
+   "name": "LFC 0551",
+   "code": "LFC 0551",
+   "hex": "#E5E8AB",
+   "family": "Bej",
+   "slug": "lfc-0551"
+  },
+  {
+   "name": "LFN 0571",
+   "code": "LFN 0571",
+   "hex": "#DDCAAE",
+   "family": "Bej",
+   "slug": "lfn-0571"
+  },
+  {
+   "name": "LFN 0572",
+   "code": "LFN 0572",
+   "hex": "#BFA481",
+   "family": "Bej",
+   "slug": "lfn-0572"
+  },
+  {
+   "name": "LFN 0581",
+   "code": "LFN 0581",
+   "hex": "#E7CCAA",
+   "family": "Bej",
+   "slug": "lfn-0581"
+  },
+  {
+   "name": "LFN 0582",
+   "code": "LFN 0582",
+   "hex": "#D2B286",
+   "family": "Bej",
+   "slug": "lfn-0582"
+  },
+  {
+   "name": "LFN 0583",
+   "code": "LFN 0583",
+   "hex": "#C4A477",
+   "family": "Bej",
+   "slug": "lfn-0583"
+  },
+  {
+   "name": "LFN 0591",
+   "code": "LFN 0591",
+   "hex": "#E9D0B1",
+   "family": "Bej",
+   "slug": "lfn-0591"
+  },
+  {
+   "name": "LFN 0592",
+   "code": "LFN 0592",
+   "hex": "#CFAB81",
+   "family": "Bej",
+   "slug": "lfn-0592"
+  },
+  {
+   "name": "LFN 0601",
+   "code": "LFN 0601",
+   "hex": "#EBD4BD",
+   "family": "Bej",
+   "slug": "lfn-0601"
+  },
+  {
+   "name": "LFN 0602",
+   "code": "LFN 0602",
+   "hex": "#D9BCA1",
+   "family": "Bej",
+   "slug": "lfn-0602"
+  },
+  {
+   "name": "LFN 0611",
+   "code": "LFN 0611",
+   "hex": "#DCC2AA",
+   "family": "Bej",
+   "slug": "lfn-0611"
+  },
+  {
+   "name": "LFN 0612",
+   "code": "LFN 0612",
+   "hex": "#C6A689",
+   "family": "Bej",
+   "slug": "lfn-0612"
+  },
+  {
+   "name": "LFN 0621",
+   "code": "LFN 0621",
+   "hex": "#E9C6A9",
+   "family": "Bej",
+   "slug": "lfn-0621"
+  },
+  {
+   "name": "LFN 0622",
+   "code": "LFN 0622",
+   "hex": "#D1A27B",
+   "family": "Bej",
+   "slug": "lfn-0622"
+  },
+  {
+   "name": "LFN 0631",
+   "code": "LFN 0631",
+   "hex": "#E7C9B6",
+   "family": "Bej",
+   "slug": "lfn-0631"
+  },
+  {
+   "name": "LFN 0632",
+   "code": "LFN 0632",
+   "hex": "#D5B29B",
+   "family": "Bej",
+   "slug": "lfn-0632"
+  },
+  {
+   "name": "LFN 0641",
+   "code": "LFN 0641",
+   "hex": "#E1C0AB",
+   "family": "Bej",
+   "slug": "lfn-0641"
+  },
+  {
+   "name": "LFN 0651",
+   "code": "LFN 0651",
+   "hex": "#EBD0C1",
+   "family": "Bej",
+   "slug": "lfn-0651"
+  },
+  {
+   "name": "LFN 0652",
+   "code": "LFN 0652",
+   "hex": "#C3A08F",
+   "family": "Bej",
+   "slug": "lfn-0652"
+  },
+  {
+   "name": "LFN 0772",
+   "code": "LFN 0772",
+   "hex": "#BBAA8E",
+   "family": "Bej",
+   "slug": "lfn-0772"
+  },
+  {
+   "name": "LFN 0781",
+   "code": "LFN 0781",
+   "hex": "#EAD6AF",
+   "family": "Bej",
+   "slug": "lfn-0781"
+  },
+  {
+   "name": "LFN 0782",
+   "code": "LFN 0782",
+   "hex": "#CCAE76",
+   "family": "Bej",
+   "slug": "lfn-0782"
+  },
+  {
+   "name": "LFN 0791",
+   "code": "LFN 0791",
+   "hex": "#EAD7AA",
+   "family": "Bej",
+   "slug": "lfn-0791"
+  },
+  {
+   "name": "LFW 0013",
+   "code": "LFW 0013",
+   "hex": "#F2EBC8",
+   "family": "Bej",
+   "slug": "lfw-0013"
+  },
+  {
+   "name": "LFW 0031",
+   "code": "LFW 0031",
+   "hex": "#F5E4C0",
+   "family": "Bej",
+   "slug": "lfw-0031"
+  },
+  {
+   "name": "LFW 0032",
+   "code": "LFW 0032",
+   "hex": "#FBDFC2",
+   "family": "Bej",
+   "slug": "lfw-0032"
+  },
+  {
+   "name": "LFW 0041",
+   "code": "LFW 0041",
+   "hex": "#EED6C4",
+   "family": "Bej",
+   "slug": "lfw-0041"
+  },
+  {
+   "name": "LFW 0053",
+   "code": "LFW 0053",
+   "hex": "#F8DCC2",
+   "family": "Bej",
+   "slug": "lfw-0053"
+  },
+  {
+   "name": "LFC 0292",
+   "code": "LFC 0292",
+   "hex": "#A17871",
+   "family": "Kahverengi",
+   "slug": "lfc-0292"
+  },
+  {
+   "name": "LFC 0293",
+   "code": "LFC 0293",
+   "hex": "#7C554C",
+   "family": "Kahverengi",
+   "slug": "lfc-0293"
+  },
+  {
+   "name": "LFC 0303",
+   "code": "LFC 0303",
+   "hex": "#916966",
+   "family": "Kahverengi",
+   "slug": "lfc-0303"
+  },
+  {
+   "name": "LFC 0313",
+   "code": "LFC 0313",
+   "hex": "#A25B4A",
+   "family": "Kahverengi",
+   "slug": "lfc-0313"
+  },
+  {
+   "name": "LFC 0322",
+   "code": "LFC 0322",
+   "hex": "#B66759",
+   "family": "Kahverengi",
+   "slug": "lfc-0322"
+  },
+  {
+   "name": "LFC 0323",
+   "code": "LFC 0323",
+   "hex": "#AA5B4A",
+   "family": "Kahverengi",
+   "slug": "lfc-0323"
+  },
+  {
+   "name": "LFC 0332",
+   "code": "LFC 0332",
+   "hex": "#B66960",
+   "family": "Kahverengi",
+   "slug": "lfc-0332"
+  },
+  {
+   "name": "LFC 0333",
+   "code": "LFC 0333",
+   "hex": "#A95748",
+   "family": "Kahverengi",
+   "slug": "lfc-0333"
+  },
+  {
+   "name": "LFC 0343",
+   "code": "LFC 0343",
+   "hex": "#A16E5F",
+   "family": "Kahverengi",
+   "slug": "lfc-0343"
+  },
+  {
+   "name": "LFC 0353",
+   "code": "LFC 0353",
+   "hex": "#9A6660",
+   "family": "Kahverengi",
+   "slug": "lfc-0353"
+  },
+  {
+   "name": "LFN 0633",
+   "code": "LFN 0633",
+   "hex": "#A67A5B",
+   "family": "Kahverengi",
+   "slug": "lfn-0633"
+  },
+  {
+   "name": "LFN 0643",
+   "code": "LFN 0643",
+   "hex": "#9B7257",
+   "family": "Kahverengi",
+   "slug": "lfn-0643"
+  },
+  {
+   "name": "LFN 0653",
+   "code": "LFN 0653",
+   "hex": "#8A644E",
+   "family": "Kahverengi",
+   "slug": "lfn-0653"
+  },
+  {
+   "name": "LFN 0663",
+   "code": "LFN 0663",
+   "hex": "#7C584B",
+   "family": "Kahverengi",
+   "slug": "lfn-0663"
+  },
+  {
+   "name": "LFN 0673",
+   "code": "LFN 0673",
+   "hex": "#7D6257",
+   "family": "Kahverengi",
+   "slug": "lfn-0673"
+  },
+  {
+   "name": "LFC 0302",
+   "code": "LFC 0302",
+   "hex": "#B69596",
+   "family": "Kırmızı",
+   "slug": "lfc-0302"
+  },
+  {
+   "name": "LFC 0312",
+   "code": "LFC 0312",
+   "hex": "#B47364",
+   "family": "Kırmızı",
+   "slug": "lfc-0312"
+  },
+  {
+   "name": "LFC 0342",
+   "code": "LFC 0342",
+   "hex": "#B78C81",
+   "family": "Kırmızı",
+   "slug": "lfc-0342"
+  },
+  {
+   "name": "LFC 0351",
+   "code": "LFC 0351",
+   "hex": "#D0AAA7",
+   "family": "Kırmızı",
+   "slug": "lfc-0351"
+  },
+  {
+   "name": "LFC 0352",
+   "code": "LFC 0352",
+   "hex": "#B78884",
+   "family": "Kırmızı",
+   "slug": "lfc-0352"
+  },
+  {
+   "name": "LFN 0662",
+   "code": "LFN 0662",
+   "hex": "#B6988E",
+   "family": "Kırmızı",
+   "slug": "lfn-0662"
+  },
+  {
+   "name": "LFC 0192",
+   "code": "LFC 0192",
+   "hex": "#EFB769",
+   "family": "Turuncu",
+   "slug": "lfc-0192"
+  },
+  {
+   "name": "LFC 0193",
+   "code": "LFC 0193",
+   "hex": "#E5A854",
+   "family": "Turuncu",
+   "slug": "lfc-0193"
+  },
+  {
+   "name": "LFC 0212",
+   "code": "LFC 0212",
+   "hex": "#E1AF6E",
+   "family": "Turuncu",
+   "slug": "lfc-0212"
+  },
+  {
+   "name": "LFC 0213",
+   "code": "LFC 0213",
+   "hex": "#C68F4F",
+   "family": "Turuncu",
+   "slug": "lfc-0213"
+  },
+  {
+   "name": "LFC 0222",
+   "code": "LFC 0222",
+   "hex": "#EAAD6C",
+   "family": "Turuncu",
+   "slug": "lfc-0222"
+  },
+  {
+   "name": "LFC 0223",
+   "code": "LFC 0223",
+   "hex": "#D69550",
+   "family": "Turuncu",
+   "slug": "lfc-0223"
+  },
+  {
+   "name": "LFC 0233",
+   "code": "LFC 0233",
+   "hex": "#D49155",
+   "family": "Turuncu",
+   "slug": "lfc-0233"
+  },
+  {
+   "name": "LFC 0243",
+   "code": "LFC 0243",
+   "hex": "#C88D5C",
+   "family": "Turuncu",
+   "slug": "lfc-0243"
+  },
+  {
+   "name": "LFC 0252",
+   "code": "LFC 0252",
+   "hex": "#E19F6F",
+   "family": "Turuncu",
+   "slug": "lfc-0252"
+  },
+  {
+   "name": "LFC 0253",
+   "code": "LFC 0253",
+   "hex": "#C57E4E",
+   "family": "Turuncu",
+   "slug": "lfc-0253"
+  },
+  {
+   "name": "LFC 0262",
+   "code": "LFC 0262",
+   "hex": "#D9966C",
+   "family": "Turuncu",
+   "slug": "lfc-0262"
+  },
+  {
+   "name": "LFC 0263",
+   "code": "LFC 0263",
+   "hex": "#C8845C",
+   "family": "Turuncu",
+   "slug": "lfc-0263"
+  },
+  {
+   "name": "LFC 0272",
+   "code": "LFC 0272",
+   "hex": "#D28C6A",
+   "family": "Turuncu",
+   "slug": "lfc-0272"
+  },
+  {
+   "name": "LFC 0273",
+   "code": "LFC 0273",
+   "hex": "#BD714F",
+   "family": "Turuncu",
+   "slug": "lfc-0273"
+  },
+  {
+   "name": "LFC 0283",
+   "code": "LFC 0283",
+   "hex": "#BC7A62",
+   "family": "Turuncu",
+   "slug": "lfc-0283"
+  },
+  {
+   "name": "LFN 0593",
+   "code": "LFN 0593",
+   "hex": "#B2885A",
+   "family": "Turuncu",
+   "slug": "lfn-0593"
+  },
+  {
+   "name": "LFN 0603",
+   "code": "LFN 0603",
+   "hex": "#AF8E6B",
+   "family": "Turuncu",
+   "slug": "lfn-0603"
+  },
+  {
+   "name": "LFN 0613",
+   "code": "LFN 0613",
+   "hex": "#AD8867",
+   "family": "Turuncu",
+   "slug": "lfn-0613"
+  },
+  {
+   "name": "LFN 0623",
+   "code": "LFN 0623",
+   "hex": "#B8845C",
+   "family": "Turuncu",
+   "slug": "lfn-0623"
+  },
+  {
+   "name": "LFN 0642",
+   "code": "LFN 0642",
+   "hex": "#B88F73",
+   "family": "Turuncu",
+   "slug": "lfn-0642"
+  },
+  {
+   "name": "LFN 0672",
+   "code": "LFN 0672",
+   "hex": "#9C8377",
+   "family": "Turuncu",
+   "slug": "lfn-0672"
+  },
+  {
+   "name": "LFC 0152",
+   "code": "LFC 0152",
+   "hex": "#FBDF97",
+   "family": "Sarı",
+   "slug": "lfc-0152"
+  },
+  {
+   "name": "LFC 0153",
+   "code": "LFC 0153",
+   "hex": "#FCDA6A",
+   "family": "Sarı",
+   "slug": "lfc-0153"
+  },
+  {
+   "name": "LFC 0162",
+   "code": "LFC 0162",
+   "hex": "#E4BC72",
+   "family": "Sarı",
+   "slug": "lfc-0162"
+  },
+  {
+   "name": "LFC 0163",
+   "code": "LFC 0163",
+   "hex": "#D6A64C",
+   "family": "Sarı",
+   "slug": "lfc-0163"
+  },
+  {
+   "name": "LFC 0172",
+   "code": "LFC 0172",
+   "hex": "#FCD586",
+   "family": "Sarı",
+   "slug": "lfc-0172"
+  },
+  {
+   "name": "LFC 0173",
+   "code": "LFC 0173",
+   "hex": "#EEB44C",
+   "family": "Sarı",
+   "slug": "lfc-0173"
+  },
+  {
+   "name": "LFC 0182",
+   "code": "LFC 0182",
+   "hex": "#F8C874",
+   "family": "Sarı",
+   "slug": "lfc-0182"
+  },
+  {
+   "name": "LFC 0183",
+   "code": "LFC 0183",
+   "hex": "#EAB152",
+   "family": "Sarı",
+   "slug": "lfc-0183"
+  },
+  {
+   "name": "LFC 0202",
+   "code": "LFC 0202",
+   "hex": "#DDB066",
+   "family": "Sarı",
+   "slug": "lfc-0202"
+  },
+  {
+   "name": "LFC 0203",
+   "code": "LFC 0203",
+   "hex": "#C69240",
+   "family": "Sarı",
+   "slug": "lfc-0203"
+  },
+  {
+   "name": "LFC 0552",
+   "code": "LFC 0552",
+   "hex": "#CAD671",
+   "family": "Sarı",
+   "slug": "lfc-0552"
+  },
+  {
+   "name": "LFC 0561",
+   "code": "LFC 0561",
+   "hex": "#EFEBA3",
+   "family": "Sarı",
+   "slug": "lfc-0561"
+  },
+  {
+   "name": "LFC 0562",
+   "code": "LFC 0562",
+   "hex": "#DEDE6F",
+   "family": "Sarı",
+   "slug": "lfc-0562"
+  },
+  {
+   "name": "LFC 0563",
+   "code": "LFC 0563",
+   "hex": "#D3D355",
+   "family": "Sarı",
+   "slug": "lfc-0563"
+  },
+  {
+   "name": "LFN 0742",
+   "code": "LFN 0742",
+   "hex": "#9DA081",
+   "family": "Sarı",
+   "slug": "lfn-0742"
+  },
+  {
+   "name": "LFN 0752",
+   "code": "LFN 0752",
+   "hex": "#AAA58B",
+   "family": "Sarı",
+   "slug": "lfn-0752"
+  },
+  {
+   "name": "LFN 0762",
+   "code": "LFN 0762",
+   "hex": "#A3997B",
+   "family": "Sarı",
+   "slug": "lfn-0762"
+  },
+  {
+   "name": "LFN 0783",
+   "code": "LFN 0783",
+   "hex": "#AD905C",
+   "family": "Sarı",
+   "slug": "lfn-0783"
+  },
+  {
+   "name": "LFN 0792",
+   "code": "LFN 0792",
+   "hex": "#D2B471",
+   "family": "Sarı",
+   "slug": "lfn-0792"
+  },
+  {
+   "name": "LFN 0793",
+   "code": "LFN 0793",
+   "hex": "#B89650",
+   "family": "Sarı",
+   "slug": "lfn-0793"
+  },
+  {
+   "name": "LFC 0491",
+   "code": "LFC 0491",
+   "hex": "#B5D5C1",
+   "family": "Yeşil",
+   "slug": "lfc-0491"
+  },
+  {
+   "name": "LFC 0501",
+   "code": "LFC 0501",
+   "hex": "#BBD7C4",
+   "family": "Yeşil",
+   "slug": "lfc-0501"
+  },
+  {
+   "name": "LFC 0502",
+   "code": "LFC 0502",
+   "hex": "#97C5AE",
+   "family": "Yeşil",
+   "slug": "lfc-0502"
+  },
+  {
+   "name": "LFC 0503",
+   "code": "LFC 0503",
+   "hex": "#5DA280",
+   "family": "Yeşil",
+   "slug": "lfc-0503"
+  },
+  {
+   "name": "LFC 0511",
+   "code": "LFC 0511",
+   "hex": "#CFDCBF",
+   "family": "Yeşil",
+   "slug": "lfc-0511"
+  },
+  {
+   "name": "LFC 0512",
+   "code": "LFC 0512",
+   "hex": "#B7CDAD",
+   "family": "Yeşil",
+   "slug": "lfc-0512"
+  },
+  {
+   "name": "LFC 0513",
+   "code": "LFC 0513",
+   "hex": "#97B996",
+   "family": "Yeşil",
+   "slug": "lfc-0513"
+  },
+  {
+   "name": "LFC 0521",
+   "code": "LFC 0521",
+   "hex": "#D6E0B9",
+   "family": "Yeşil",
+   "slug": "lfc-0521"
+  },
+  {
+   "name": "LFC 0522",
+   "code": "LFC 0522",
+   "hex": "#C7D7A5",
+   "family": "Yeşil",
+   "slug": "lfc-0522"
+  },
+  {
+   "name": "LFC 0523",
+   "code": "LFC 0523",
+   "hex": "#546F5B",
+   "family": "Yeşil",
+   "slug": "lfc-0523"
+  },
+  {
+   "name": "LFC 0532",
+   "code": "LFC 0532",
+   "hex": "#A5AC85",
+   "family": "Yeşil",
+   "slug": "lfc-0532"
+  },
+  {
+   "name": "LFC 0533",
+   "code": "LFC 0533",
+   "hex": "#798156",
+   "family": "Yeşil",
+   "slug": "lfc-0533"
+  },
+  {
+   "name": "LFC 0542",
+   "code": "LFC 0542",
+   "hex": "#B9C675",
+   "family": "Yeşil",
+   "slug": "lfc-0542"
+  },
+  {
+   "name": "LFC 0543",
+   "code": "LFC 0543",
+   "hex": "#A0B55F",
+   "family": "Yeşil",
+   "slug": "lfc-0543"
+  },
+  {
+   "name": "LFC 0553",
+   "code": "LFC 0553",
+   "hex": "#BACA5A",
+   "family": "Yeşil",
+   "slug": "lfc-0553"
+  },
+  {
+   "name": "LFN 0573",
+   "code": "LFN 0573",
+   "hex": "#A18661",
+   "family": "Yeşil",
+   "slug": "lfn-0573"
+  },
+  {
+   "name": "LFN 0743",
+   "code": "LFN 0743",
+   "hex": "#696E50",
+   "family": "Yeşil",
+   "slug": "lfn-0743"
+  },
+  {
+   "name": "LFN 0753",
+   "code": "LFN 0753",
+   "hex": "#706C52",
+   "family": "Yeşil",
+   "slug": "lfn-0753"
+  },
+  {
+   "name": "LFN 0763",
+   "code": "LFN 0763",
+   "hex": "#837B5B",
+   "family": "Yeşil",
+   "slug": "lfn-0763"
+  },
+  {
+   "name": "LFN 0773",
+   "code": "LFN 0773",
+   "hex": "#9E8A69",
+   "family": "Yeşil",
+   "slug": "lfn-0773"
+  },
+  {
+   "name": "LFC 0411",
+   "code": "LFC 0411",
+   "hex": "#B1D5DE",
+   "family": "Turkuaz",
+   "slug": "lfc-0411"
+  },
+  {
+   "name": "LFC 0421",
+   "code": "LFC 0421",
+   "hex": "#B2D5DC",
+   "family": "Turkuaz",
+   "slug": "lfc-0421"
+  },
+  {
+   "name": "LFC 0431",
+   "code": "LFC 0431",
+   "hex": "#A3CBD4",
+   "family": "Turkuaz",
+   "slug": "lfc-0431"
+  },
+  {
+   "name": "LFC 0451",
+   "code": "LFC 0451",
+   "hex": "#B5D8DE",
+   "family": "Turkuaz",
+   "slug": "lfc-0451"
+  },
+  {
+   "name": "LFC 0452",
+   "code": "LFC 0452",
+   "hex": "#87BEC9",
+   "family": "Turkuaz",
+   "slug": "lfc-0452"
+  },
+  {
+   "name": "LFC 0453",
+   "code": "LFC 0453",
+   "hex": "#4297A8",
+   "family": "Turkuaz",
+   "slug": "lfc-0453"
+  },
+  {
+   "name": "LFC 0461",
+   "code": "LFC 0461",
+   "hex": "#94C6C7",
+   "family": "Turkuaz",
+   "slug": "lfc-0461"
+  },
+  {
+   "name": "LFC 0462",
+   "code": "LFC 0462",
+   "hex": "#6EB2B7",
+   "family": "Turkuaz",
+   "slug": "lfc-0462"
+  },
+  {
+   "name": "LFC 0463",
+   "code": "LFC 0463",
+   "hex": "#469699",
+   "family": "Turkuaz",
+   "slug": "lfc-0463"
+  },
+  {
+   "name": "LFC 0472",
+   "code": "LFC 0472",
+   "hex": "#76B7AD",
+   "family": "Turkuaz",
+   "slug": "lfc-0472"
+  },
+  {
+   "name": "LFC 0473",
+   "code": "LFC 0473",
+   "hex": "#539E93",
+   "family": "Turkuaz",
+   "slug": "lfc-0473"
+  },
+  {
+   "name": "LFC 0482",
+   "code": "LFC 0482",
+   "hex": "#9FCCC4",
+   "family": "Turkuaz",
+   "slug": "lfc-0482"
+  },
+  {
+   "name": "LFC 0483",
+   "code": "LFC 0483",
+   "hex": "#4DA092",
+   "family": "Turkuaz",
+   "slug": "lfc-0483"
+  },
+  {
+   "name": "LFC 0492",
+   "code": "LFC 0492",
+   "hex": "#8CBEAC",
+   "family": "Turkuaz",
+   "slug": "lfc-0492"
+  },
+  {
+   "name": "LFC 0493",
+   "code": "LFC 0493",
+   "hex": "#6EAE9B",
+   "family": "Turkuaz",
+   "slug": "lfc-0493"
+  },
+  {
+   "name": "LFC 0402",
+   "code": "LFC 0402",
+   "hex": "#79A4C0",
+   "family": "Mavi",
+   "slug": "lfc-0402"
+  },
+  {
+   "name": "LFC 0403",
+   "code": "LFC 0403",
+   "hex": "#5D86A6",
+   "family": "Mavi",
+   "slug": "lfc-0403"
+  },
+  {
+   "name": "LFC 0412",
+   "code": "LFC 0412",
+   "hex": "#68ACD0",
+   "family": "Mavi",
+   "slug": "lfc-0412"
+  },
+  {
+   "name": "LFC 0413",
+   "code": "LFC 0413",
+   "hex": "#24729B",
+   "family": "Mavi",
+   "slug": "lfc-0413"
+  },
+  {
+   "name": "LFC 0422",
+   "code": "LFC 0422",
+   "hex": "#67A0BC",
+   "family": "Mavi",
+   "slug": "lfc-0422"
+  },
+  {
+   "name": "LFC 0423",
+   "code": "LFC 0423",
+   "hex": "#2D5D78",
+   "family": "Mavi",
+   "slug": "lfc-0423"
+  },
+  {
+   "name": "LFC 0432",
+   "code": "LFC 0432",
+   "hex": "#74B3C3",
+   "family": "Mavi",
+   "slug": "lfc-0432"
+  },
+  {
+   "name": "LFC 0433",
+   "code": "LFC 0433",
+   "hex": "#4C9CB6",
+   "family": "Mavi",
+   "slug": "lfc-0433"
+  },
+  {
+   "name": "LFC 0441",
+   "code": "LFC 0441",
+   "hex": "#BBDAE3",
+   "family": "Mavi",
+   "slug": "lfc-0441"
+  },
+  {
+   "name": "LFC 0442",
+   "code": "LFC 0442",
+   "hex": "#7EB9D9",
+   "family": "Mavi",
+   "slug": "lfc-0442"
+  },
+  {
+   "name": "LFC 0443",
+   "code": "LFC 0443",
+   "hex": "#218CBA",
+   "family": "Mavi",
+   "slug": "lfc-0443"
+  },
+  {
+   "name": "LFN 0713",
+   "code": "LFN 0713",
+   "hex": "#607386",
+   "family": "Mavi",
+   "slug": "lfn-0713"
+  },
+  {
+   "name": "LFN 0723",
+   "code": "LFN 0723",
+   "hex": "#4D667B",
+   "family": "Mavi",
+   "slug": "lfn-0723"
+  },
+  {
+   "name": "LFC 0311",
+   "code": "LFC 0311",
+   "hex": "#E1ADA2",
+   "family": "Pembe",
+   "slug": "lfc-0311"
+  },
+  {
+   "name": "LFC 0321",
+   "code": "LFC 0321",
+   "hex": "#F2CBC2",
+   "family": "Pembe",
+   "slug": "lfc-0321"
+  },
+  {
+   "name": "LFC 0341",
+   "code": "LFC 0341",
+   "hex": "#D5AEA6",
+   "family": "Pembe",
+   "slug": "lfc-0341"
+  }
+ ],
+ "interiorWaterBased": [
+  {
+   "name": "BUZ BEYAZI",
+   "code": "105",
+   "hex": "#F8FEF5",
+   "family": "Beyaz",
+   "slug": "105-buz-beyazi"
+  },
+  {
+   "name": "KIRIK BEYAZ",
+   "code": "1087",
+   "hex": "#F6F2E9",
+   "family": "Beyaz",
+   "slug": "1087-kirik-beyaz"
+  },
+  {
+   "name": "BUZ MAVISI",
+   "code": "1115",
+   "hex": "#E8FDF6",
+   "family": "Beyaz",
+   "slug": "1115-buz-mavisi"
+  },
+  {
+   "name": "FILDISI",
+   "code": "1318",
+   "hex": "#FEFDE4",
+   "family": "Beyaz",
+   "slug": "1318-fildisi"
+  },
+  {
+   "name": "Safi Beyaz",
+   "code": "1920",
+   "hex": "#F0EEE5",
+   "family": "Beyaz",
+   "slug": "1920-safi-beyaz"
+  },
+  {
+   "name": "FLAMINGO",
+   "code": "2060",
+   "hex": "#DEDBF1",
+   "family": "Beyaz",
+   "slug": "2060-flamingo"
+  },
+  {
+   "name": "KETEN",
+   "code": "2101",
+   "hex": "#F4E9D6",
+   "family": "Beyaz",
+   "slug": "2101-keten"
+  },
+  {
+   "name": "KUM BEJI",
+   "code": "2206",
+   "hex": "#EBE0CC",
+   "family": "Beyaz",
+   "slug": "2206-kum-beji"
+  },
+  {
+   "name": "BADEM",
+   "code": "2209",
+   "hex": "#F8ECD8",
+   "family": "Beyaz",
+   "slug": "2209-badem"
+  },
+  {
+   "name": "UN KURABIYESI",
+   "code": "2211",
+   "hex": "#F3EADD",
+   "family": "Beyaz",
+   "slug": "2211-un-kurabiyesi"
+  },
+  {
+   "name": "SAKIZ",
+   "code": "2213",
+   "hex": "#F5EFE1",
+   "family": "Beyaz",
+   "slug": "2213-sakiz"
+  },
+  {
+   "name": "PAMUK SEKERI",
+   "code": "3101",
+   "hex": "#FDF1F1",
+   "family": "Beyaz",
+   "slug": "3101-pamuk-sekeri"
+  },
+  {
+   "name": "LAVANTA",
+   "code": "4007",
+   "hex": "#DCE9FB",
+   "family": "Beyaz",
+   "slug": "4007-lavanta"
+  },
+  {
+   "name": "BEBEK MAVISI",
+   "code": "4336",
+   "hex": "#E0F2F6",
+   "family": "Beyaz",
+   "slug": "4336-bebek-mavisi"
+  },
+  {
+   "name": "A33-A",
+   "code": "A33-A",
+   "hex": "#CFE5E8",
+   "family": "Beyaz",
+   "slug": "a-33-a"
+  },
+  {
+   "name": "B16-A",
+   "code": "B16-A",
+   "hex": "#F5E8D2",
+   "family": "Beyaz",
+   "slug": "b-16-a"
+  },
+  {
+   "name": "C22-A",
+   "code": "C22-A",
+   "hex": "#EDE1CD",
+   "family": "Beyaz",
+   "slug": "c-22-a"
+  },
+  {
+   "name": "D13-A",
+   "code": "D13-A",
+   "hex": "#E9E0D3",
+   "family": "Beyaz",
+   "slug": "d-13-a"
+  },
+  {
+   "name": "OW2-A",
+   "code": "OW2-A",
+   "hex": "#E9EDEE",
+   "family": "Beyaz",
+   "slug": "ow-2-a"
+  },
+  {
+   "name": "OW6-A",
+   "code": "OW6-A",
+   "hex": "#F3F2E5",
+   "family": "Beyaz",
+   "slug": "ow-6-a"
+  },
+  {
+   "name": "OW7-C",
+   "code": "OW7-C",
+   "hex": "#F5EEDC",
+   "family": "Beyaz",
+   "slug": "ow-7-c"
+  },
+  {
+   "name": "OW8-A",
+   "code": "OW8-A",
+   "hex": "#F2EBE1",
+   "family": "Beyaz",
+   "slug": "ow-8-a"
+  },
+  {
+   "name": "PR1-M",
+   "code": "PR1-M",
+   "hex": "#EDEBE2",
+   "family": "Beyaz",
+   "slug": "pr-1-m"
+  },
+  {
+   "name": "PR8-M",
+   "code": "PR8-M",
+   "hex": "#F1EFE8",
+   "family": "Beyaz",
+   "slug": "pr-8-m"
+  },
+  {
+   "name": "PR9-M",
+   "code": "PR9-M",
+   "hex": "#F4E6DA",
+   "family": "Beyaz",
+   "slug": "pr-9-m"
+  },
+  {
+   "name": "Duman",
+   "code": "1215",
+   "hex": "#C5C8C7",
+   "family": "Gri",
+   "slug": "1215-duman"
+  },
+  {
+   "name": "KAPADOKYA BEJI",
+   "code": "1355",
+   "hex": "#E8D9C5",
+   "family": "Gri",
+   "slug": "1355-kapadokya-beji"
+  },
+  {
+   "name": "Tas Gri",
+   "code": "1710",
+   "hex": "#787A7A",
+   "family": "Gri",
+   "slug": "1710-tas-gri"
+  },
+  {
+   "name": "Platin Gri",
+   "code": "1867",
+   "hex": "#B8BAB9",
+   "family": "Gri",
+   "slug": "1867-platin-gri"
+  },
+  {
+   "name": "TOPRAK GRI",
+   "code": "1894",
+   "hex": "#5E5A59",
+   "family": "Gri",
+   "slug": "1894-toprak-gri"
+  },
+  {
+   "name": "Akca Gri",
+   "code": "1984",
+   "hex": "#D3D4D2",
+   "family": "Gri",
+   "slug": "1984-akca-gri"
+  },
+  {
+   "name": "KUMSAL",
+   "code": "2215",
+   "hex": "#E5DDD0",
+   "family": "Gri",
+   "slug": "2215-kumsal"
+  },
+  {
+   "name": "CAKIL",
+   "code": "2216",
+   "hex": "#D9D2C4",
+   "family": "Gri",
+   "slug": "2216-cakil"
+  },
+  {
+   "name": "AY PERISI",
+   "code": "2809",
+   "hex": "#DEE0DA",
+   "family": "Gri",
+   "slug": "2809-ay-perisi"
+  },
+  {
+   "name": "SIYAM KEDISI",
+   "code": "2909",
+   "hex": "#707070",
+   "family": "Gri",
+   "slug": "2909-siyam-kedisi"
+  },
+  {
+   "name": "Kul Kedisi",
+   "code": "3008",
+   "hex": "#9B9B9A",
+   "family": "Gri",
+   "slug": "3008-kul-kedisi"
+  },
+  {
+   "name": "Antik Gri",
+   "code": "3300",
+   "hex": "#9A9C9C",
+   "family": "Gri",
+   "slug": "3300-antik-gri"
+  },
+  {
+   "name": "GUMUS PUL",
+   "code": "991",
+   "hex": "#C4C7C7",
+   "family": "Gri",
+   "slug": "991-gumus-pul"
+  },
+  {
+   "name": "B2-A",
+   "code": "B2-A",
+   "hex": "#E7DADF",
+   "family": "Gri",
+   "slug": "b-2-a"
+  },
+  {
+   "name": "B32-A",
+   "code": "B32-A",
+   "hex": "#D6E5E3",
+   "family": "Gri",
+   "slug": "b-32-a"
+  },
+  {
+   "name": "B38-A",
+   "code": "B38-A",
+   "hex": "#D8DDE6",
+   "family": "Gri",
+   "slug": "b-38-a"
+  },
+  {
+   "name": "B38-B",
+   "code": "B38-B",
+   "hex": "#C8CBDD",
+   "family": "Gri",
+   "slug": "b-38-b"
+  },
+  {
+   "name": "D11-D",
+   "code": "D11-D",
+   "hex": "#B09E95",
+   "family": "Gri",
+   "slug": "d-11-d"
+  },
+  {
+   "name": "D11-E",
+   "code": "D11-E",
+   "hex": "#8F7D72",
+   "family": "Gri",
+   "slug": "d-11-e"
+  },
+  {
+   "name": "D11-F",
+   "code": "D11-F",
+   "hex": "#6B594C",
+   "family": "Gri",
+   "slug": "d-11-f"
+  },
+  {
+   "name": "D12-B",
+   "code": "D12-B",
+   "hex": "#D7C9C0",
+   "family": "Gri",
+   "slug": "d-12-b"
+  },
+  {
+   "name": "D13-B",
+   "code": "D13-B",
+   "hex": "#DCD0C4",
+   "family": "Gri",
+   "slug": "d-13-b"
+  },
+  {
+   "name": "D13-D",
+   "code": "D13-D",
+   "hex": "#B8A594",
+   "family": "Gri",
+   "slug": "d-13-d"
+  },
+  {
+   "name": "D15-A",
+   "code": "D15-A",
+   "hex": "#E3DBD0",
+   "family": "Gri",
+   "slug": "d-15-a"
+  },
+  {
+   "name": "D15-B",
+   "code": "D15-B",
+   "hex": "#D6CDC1",
+   "family": "Gri",
+   "slug": "d-15-b"
+  },
+  {
+   "name": "D15-C",
+   "code": "D15-C",
+   "hex": "#C3B9AD",
+   "family": "Gri",
+   "slug": "d-15-c"
+  },
+  {
+   "name": "D15-D",
+   "code": "D15-D",
+   "hex": "#A69A8B",
+   "family": "Gri",
+   "slug": "d-15-d"
+  },
+  {
+   "name": "D15-E",
+   "code": "D15-E",
+   "hex": "#8C7D6E",
+   "family": "Gri",
+   "slug": "d-15-e"
+  },
+  {
+   "name": "D15-F",
+   "code": "D15-F",
+   "hex": "#6C5D4F",
+   "family": "Gri",
+   "slug": "d-15-f"
+  },
+  {
+   "name": "D17-A",
+   "code": "D17-A",
+   "hex": "#DBD5C7",
+   "family": "Gri",
+   "slug": "d-17-a"
+  },
+  {
+   "name": "D17-B",
+   "code": "D17-B",
+   "hex": "#C6C0B1",
+   "family": "Gri",
+   "slug": "d-17-b"
+  },
+  {
+   "name": "D17-D",
+   "code": "D17-D",
+   "hex": "#A09886",
+   "family": "Gri",
+   "slug": "d-17-d"
+  },
+  {
+   "name": "D17-E",
+   "code": "D17-E",
+   "hex": "#817866",
+   "family": "Gri",
+   "slug": "d-17-e"
+  },
+  {
+   "name": "D17-F",
+   "code": "D17-F",
+   "hex": "#6E6554",
+   "family": "Gri",
+   "slug": "d-17-f"
+  },
+  {
+   "name": "D18-A",
+   "code": "D18-A",
+   "hex": "#E9E4D6",
+   "family": "Gri",
+   "slug": "d-18-a"
+  },
+  {
+   "name": "D18-C",
+   "code": "D18-C",
+   "hex": "#C3BDAA",
+   "family": "Gri",
+   "slug": "d-18-c"
+  },
+  {
+   "name": "D19-A",
+   "code": "D19-A",
+   "hex": "#E3E2DB",
+   "family": "Gri",
+   "slug": "d-19-a"
+  },
+  {
+   "name": "D30-F",
+   "code": "D30-F",
+   "hex": "#595856",
+   "family": "Gri",
+   "slug": "d-30-f"
+  },
+  {
+   "name": "D31-E",
+   "code": "D31-E",
+   "hex": "#747C7E",
+   "family": "Gri",
+   "slug": "d-31-e"
+  },
+  {
+   "name": "D35-C",
+   "code": "D35-C",
+   "hex": "#A0B2C1",
+   "family": "Gri",
+   "slug": "d-35-c"
+  },
+  {
+   "name": "D38-A",
+   "code": "D38-A",
+   "hex": "#D5D8DB",
+   "family": "Gri",
+   "slug": "d-38-a"
+  },
+  {
+   "name": "D3-A",
+   "code": "D3-A",
+   "hex": "#E6DDD9",
+   "family": "Gri",
+   "slug": "d-3-a"
+  },
+  {
+   "name": "D3-B",
+   "code": "D3-B",
+   "hex": "#D5C9CA",
+   "family": "Gri",
+   "slug": "d-3-b"
+  },
+  {
+   "name": "D3-C",
+   "code": "D3-C",
+   "hex": "#C3B6B8",
+   "family": "Gri",
+   "slug": "d-3-c"
+  },
+  {
+   "name": "D3-D",
+   "code": "D3-D",
+   "hex": "#A6959A",
+   "family": "Gri",
+   "slug": "d-3-d"
+  },
+  {
+   "name": "D3-E",
+   "code": "D3-E",
+   "hex": "#7D6869",
+   "family": "Gri",
+   "slug": "d-3-e"
+  },
+  {
+   "name": "D3-F",
+   "code": "D3-F",
+   "hex": "#63514D",
+   "family": "Gri",
+   "slug": "d-3-f"
+  },
+  {
+   "name": "D5-C",
+   "code": "D5-C",
+   "hex": "#C5B9B6",
+   "family": "Gri",
+   "slug": "d-5-c"
+  },
+  {
+   "name": "D7-A",
+   "code": "D7-A",
+   "hex": "#E1DAD3",
+   "family": "Gri",
+   "slug": "d-7-a"
+  },
+  {
+   "name": "D7-B",
+   "code": "D7-B",
+   "hex": "#D2CAC6",
+   "family": "Gri",
+   "slug": "d-7-b"
+  },
+  {
+   "name": "D7-C",
+   "code": "D7-C",
+   "hex": "#BCB3AF",
+   "family": "Gri",
+   "slug": "d-7-c"
+  },
+  {
+   "name": "D7-D",
+   "code": "D7-D",
+   "hex": "#9E948E",
+   "family": "Gri",
+   "slug": "d-7-d"
+  },
+  {
+   "name": "D7-E",
+   "code": "D7-E",
+   "hex": "#867770",
+   "family": "Gri",
+   "slug": "d-7-e"
+  },
+  {
+   "name": "Permolit Grej D9-A",
+   "code": "Permolit Grej D9-A",
+   "hex": "#DFDED8",
+   "family": "Gri",
+   "slug": "permolit-grej-d-9-a"
+  },
+  {
+   "name": "HC10-C",
+   "code": "HC10-C",
+   "hex": "#E0DFD7",
+   "family": "Gri",
+   "slug": "hc-10-c"
+  },
+  {
+   "name": "HC1-E",
+   "code": "HC1-E",
+   "hex": "#E2D9C6",
+   "family": "Gri",
+   "slug": "hc-1-e"
+  },
+  {
+   "name": "OW12-A",
+   "code": "OW12-A",
+   "hex": "#E9E8E1",
+   "family": "Gri",
+   "slug": "ow-12-a"
+  },
+  {
+   "name": "Permolit Grej OW12-B",
+   "code": "Permolit Grej OW12-B",
+   "hex": "#E7E7DB",
+   "family": "Gri",
+   "slug": "permolit-grej-ow-12-b"
+  },
+  {
+   "name": "OW13-C",
+   "code": "OW13-C",
+   "hex": "#E7DDD4",
+   "family": "Gri",
+   "slug": "ow-13-c"
+  },
+  {
+   "name": "OW14-C",
+   "code": "OW14-C",
+   "hex": "#E9E2D8",
+   "family": "Gri",
+   "slug": "ow-14-c"
+  },
+  {
+   "name": "OW15-B",
+   "code": "OW15-B",
+   "hex": "#EAE7DC",
+   "family": "Gri",
+   "slug": "ow-15-b"
+  },
+  {
+   "name": "OW18-A",
+   "code": "OW18-A",
+   "hex": "#E5E4DD",
+   "family": "Gri",
+   "slug": "ow-18-a"
+  },
+  {
+   "name": "OW18-B",
+   "code": "OW18-B",
+   "hex": "#DFE0DD",
+   "family": "Gri",
+   "slug": "ow-18-b"
+  },
+  {
+   "name": "PR10-M",
+   "code": "PR10-M",
+   "hex": "#A08C86",
+   "family": "Gri",
+   "slug": "pr-10-m"
+  },
+  {
+   "name": "PR11-M",
+   "code": "PR11-M",
+   "hex": "#EAE6DF",
+   "family": "Gri",
+   "slug": "pr-11-m"
+  },
+  {
+   "name": "PR12-M",
+   "code": "PR12-M",
+   "hex": "#C9C7C2",
+   "family": "Gri",
+   "slug": "pr-12-m"
+  },
+  {
+   "name": "PR13-M",
+   "code": "PR13-M",
+   "hex": "#BCB8B2",
+   "family": "Gri",
+   "slug": "pr-13-m"
+  },
+  {
+   "name": "Permolit Grej PR14-M",
+   "code": "Permolit Grej PR14-M",
+   "hex": "#C3B9B1",
+   "family": "Gri",
+   "slug": "permolit-grej-pr-14-m"
+  },
+  {
+   "name": "Permolit Grej PR15-M",
+   "code": "Permolit Grej PR15-M",
+   "hex": "#A69A90",
+   "family": "Gri",
+   "slug": "permolit-grej-pr-15-m"
+  },
+  {
+   "name": "PR16-M",
+   "code": "PR16-M",
+   "hex": "#B6BEC0",
+   "family": "Gri",
+   "slug": "pr-16-m"
+  },
+  {
+   "name": "PR17-M",
+   "code": "PR17-M",
+   "hex": "#A7AFB3",
+   "family": "Gri",
+   "slug": "pr-17-m"
+  },
+  {
+   "name": "PR18-M",
+   "code": "PR18-M",
+   "hex": "#929A9E",
+   "family": "Gri",
+   "slug": "pr-18-m"
+  },
+  {
+   "name": "PR21-M",
+   "code": "PR21-M",
+   "hex": "#C3BEC5",
+   "family": "Gri",
+   "slug": "pr-21-m"
+  },
+  {
+   "name": "PR22-M",
+   "code": "PR22-M",
+   "hex": "#989294",
+   "family": "Gri",
+   "slug": "pr-22-m"
+  },
+  {
+   "name": "PR23-M",
+   "code": "PR23-M",
+   "hex": "#747174",
+   "family": "Gri",
+   "slug": "pr-23-m"
+  },
+  {
+   "name": "PR24-M",
+   "code": "PR24-M",
+   "hex": "#67615A",
+   "family": "Gri",
+   "slug": "pr-24-m"
+  },
+  {
+   "name": "PR25-M",
+   "code": "PR25-M",
+   "hex": "#706A68",
+   "family": "Gri",
+   "slug": "pr-25-m"
+  },
+  {
+   "name": "PR27-M",
+   "code": "PR27-M",
+   "hex": "#787871",
+   "family": "Gri",
+   "slug": "pr-27-m"
+  },
+  {
+   "name": "PR28-M",
+   "code": "PR28-M",
+   "hex": "#63635E",
+   "family": "Gri",
+   "slug": "pr-28-m"
+  },
+  {
+   "name": "PR29-M",
+   "code": "PR29-M",
+   "hex": "#595A58",
+   "family": "Gri",
+   "slug": "pr-29-m"
+  },
+  {
+   "name": "Permolit Grej PR2-M",
+   "code": "Permolit Grej PR2-M",
+   "hex": "#E5E1DA",
+   "family": "Gri",
+   "slug": "permolit-grej-pr-2-m"
+  },
+  {
+   "name": "PR30-M",
+   "code": "PR30-M",
+   "hex": "#545153",
+   "family": "Gri",
+   "slug": "pr-30-m"
+  },
+  {
+   "name": "PR31-M",
+   "code": "PR31-M",
+   "hex": "#434648",
+   "family": "Gri",
+   "slug": "pr-31-m"
+  },
+  {
+   "name": "PR3-M",
+   "code": "PR3-M",
+   "hex": "#E7E3DC",
+   "family": "Gri",
+   "slug": "pr-3-m"
+  },
+  {
+   "name": "PR4-M",
+   "code": "PR4-M",
+   "hex": "#DBD4CE",
+   "family": "Gri",
+   "slug": "pr-4-m"
+  },
+  {
+   "name": "Permolit Grej PR6-M",
+   "code": "Permolit Grej PR6-M",
+   "hex": "#D7D4CE",
+   "family": "Gri",
+   "slug": "permolit-grej-pr-6-m"
+  },
+  {
+   "name": "Permolit Grej PR7-M",
+   "code": "Permolit Grej PR7-M",
+   "hex": "#C9C7C1",
+   "family": "Gri",
+   "slug": "permolit-grej-pr-7-m"
+  },
+  {
+   "name": "SAMPANYA",
+   "code": "1306",
+   "hex": "#FEF1CF",
+   "family": "Bej",
+   "slug": "1306-sampanya"
+  },
+  {
+   "name": "Cemre",
+   "code": "1919",
+   "hex": "#E8EEB8",
+   "family": "Bej",
+   "slug": "1919-cemre"
+  },
+  {
+   "name": "Yeni Fistik",
+   "code": "5505",
+   "hex": "#DDE5A2",
+   "family": "Bej",
+   "slug": "5505-yeni-fistik"
+  },
+  {
+   "name": "B16-B",
+   "code": "B16-B",
+   "hex": "#F8E4C6",
+   "family": "Bej",
+   "slug": "b-16-b"
+  },
+  {
+   "name": "B16-C",
+   "code": "B16-C",
+   "hex": "#F8D9AD",
+   "family": "Bej",
+   "slug": "b-16-c"
+  },
+  {
+   "name": "PR5-M",
+   "code": "PR5-M",
+   "hex": "#BDA491",
+   "family": "Bej",
+   "slug": "pr-5-m"
+  },
+  {
+   "name": "D13-E",
+   "code": "D13-E",
+   "hex": "#8F7865",
+   "family": "Kahverengi",
+   "slug": "d-13-e"
+  },
+  {
+   "name": "D13-F",
+   "code": "D13-F",
+   "hex": "#7E6753",
+   "family": "Kahverengi",
+   "slug": "d-13-f"
+  },
+  {
+   "name": "B16-D",
+   "code": "B16-D",
+   "hex": "#EDB97C",
+   "family": "Turuncu",
+   "slug": "b-16-d"
+  },
+  {
+   "name": "B16-E",
+   "code": "B16-E",
+   "hex": "#DFA55D",
+   "family": "Turuncu",
+   "slug": "b-16-e"
+  },
+  {
+   "name": "B16-F",
+   "code": "B16-F",
+   "hex": "#C88F42",
+   "family": "Turuncu",
+   "slug": "b-16-f"
+  },
+  {
+   "name": "YENI LIMON",
+   "code": "1071",
+   "hex": "#FFDE6A",
+   "family": "Sarı",
+   "slug": "1071-yeni-limon"
+  },
+  {
+   "name": "A30-B",
+   "code": "A30-B",
+   "hex": "#B6E4DE",
+   "family": "Turkuaz",
+   "slug": "a-30-b"
+  },
+  {
+   "name": "A30-D",
+   "code": "A30-D",
+   "hex": "#65C7C0",
+   "family": "Turkuaz",
+   "slug": "a-30-d"
+  },
+  {
+   "name": "A31-E",
+   "code": "A31-E",
+   "hex": "#0B9FA9",
+   "family": "Turkuaz",
+   "slug": "a-31-e"
+  },
+  {
+   "name": "A33-B",
+   "code": "A33-B",
+   "hex": "#C0E3E7",
+   "family": "Turkuaz",
+   "slug": "a-33-b"
+  },
+  {
+   "name": "B32-B",
+   "code": "B32-B",
+   "hex": "#B2D9DC",
+   "family": "Turkuaz",
+   "slug": "b-32-b"
+  },
+  {
+   "name": "B32-C",
+   "code": "B32-C",
+   "hex": "#90C7D3",
+   "family": "Turkuaz",
+   "slug": "b-32-c"
+  },
+  {
+   "name": "B32-D",
+   "code": "B32-D",
+   "hex": "#69ADBC",
+   "family": "Turkuaz",
+   "slug": "b-32-d"
+  },
+  {
+   "name": "B32-E",
+   "code": "B32-E",
+   "hex": "#418E9F",
+   "family": "Turkuaz",
+   "slug": "b-32-e"
+  },
+  {
+   "name": "A33-C",
+   "code": "A33-C",
+   "hex": "#99D2E3",
+   "family": "Mavi",
+   "slug": "a-33-c"
+  },
+  {
+   "name": "A33-D",
+   "code": "A33-D",
+   "hex": "#64BCDF",
+   "family": "Mavi",
+   "slug": "a-33-d"
+  },
+  {
+   "name": "A33-E",
+   "code": "A33-E",
+   "hex": "#1694C4",
+   "family": "Mavi",
+   "slug": "a-33-e"
+  },
+  {
+   "name": "A33-F",
+   "code": "A33-F",
+   "hex": "#227CB0",
+   "family": "Mavi",
+   "slug": "a-33-f"
+  },
+  {
+   "name": "A38-D",
+   "code": "A38-D",
+   "hex": "#95A1CB",
+   "family": "Mavi",
+   "slug": "a-38-d"
+  },
+  {
+   "name": "A38-E",
+   "code": "A38-E",
+   "hex": "#6F7CAE",
+   "family": "Mavi",
+   "slug": "a-38-e"
+  },
+  {
+   "name": "A38-F",
+   "code": "A38-F",
+   "hex": "#575C8C",
+   "family": "Mavi",
+   "slug": "a-38-f"
+  },
+  {
+   "name": "B32-F",
+   "code": "B32-F",
+   "hex": "#327080",
+   "family": "Mavi",
+   "slug": "b-32-f"
+  },
+  {
+   "name": "D35-D",
+   "code": "D35-D",
+   "hex": "#7B91A4",
+   "family": "Mavi",
+   "slug": "d-35-d"
+  },
+  {
+   "name": "D7",
+   "code": "D7",
+   "hex": "#3B5087",
+   "family": "Mavi",
+   "slug": "d-7"
+  },
+  {
+   "name": "HC8-E",
+   "code": "HC8-E",
+   "hex": "#5E7283",
+   "family": "Mavi",
+   "slug": "hc-8-e"
+  },
+  {
+   "name": "PR4-C",
+   "code": "PR4-C",
+   "hex": "#8F6397",
+   "family": "Mor",
+   "slug": "pr-4-c"
+  },
+  {
+   "name": "BEBEK PEMBESI",
+   "code": "153",
+   "hex": "#FED6E1",
+   "family": "Pembe",
+   "slug": "153-bebek-pembesi"
+  },
+  {
+   "name": "B3-B",
+   "code": "B3-B",
+   "hex": "#E3C8D8",
+   "family": "Pembe",
+   "slug": "b-3-b"
+  },
+  {
+   "name": "B3-C",
+   "code": "B3-C",
+   "hex": "#D2ADC8",
+   "family": "Pembe",
+   "slug": "b-3-c"
+  },
+  {
+   "name": "B3-D",
+   "code": "B3-D",
+   "hex": "#BC8CAE",
+   "family": "Pembe",
+   "slug": "b-3-d"
+  }
+ ],
+ "exteriorWaterBased": [
+  {
+   "name": "KAR BEYAZI",
+   "code": "1076",
+   "hex": "#ECEAD2",
+   "family": "Beyaz",
+   "slug": "1076-kar-beyazi"
+  },
+  {
+   "name": "TRAVERTINE",
+   "code": "1881",
+   "hex": "#ECE5D4",
+   "family": "Beyaz",
+   "slug": "1881-travertine"
+  },
+  {
+   "name": "BODRUM BEYAZI",
+   "code": "2001",
+   "hex": "#F1F2E7",
+   "family": "Beyaz",
+   "slug": "2001-bodrum-beyazi"
+  },
+  {
+   "name": "SIS",
+   "code": "302",
+   "hex": "#EDEFE2",
+   "family": "Beyaz",
+   "slug": "302-sis"
+  },
+  {
+   "name": "MISIS",
+   "code": "8090",
+   "hex": "#F7DDCE",
+   "family": "Beyaz",
+   "slug": "8090-misis"
+  },
+  {
+   "name": "LFC 0471",
+   "code": "LFC 0471",
+   "hex": "#CDE5E3",
+   "family": "Beyaz",
+   "slug": "lfc-0471"
+  },
+  {
+   "name": "LFN 0771",
+   "code": "LFN 0771",
+   "hex": "#E5DEC9",
+   "family": "Beyaz",
+   "slug": "lfn-0771"
+  },
+  {
+   "name": "LFW 0023",
+   "code": "LFW 0023",
+   "hex": "#F1E6D2",
+   "family": "Beyaz",
+   "slug": "lfw-0023"
+  },
+  {
+   "name": "PRD-01",
+   "code": "PRD-01",
+   "hex": "#EFEADD",
+   "family": "Beyaz",
+   "slug": "prd-01"
+  },
+  {
+   "name": "PRD-03",
+   "code": "PRD-03",
+   "hex": "#F1E6D8",
+   "family": "Beyaz",
+   "slug": "prd-03"
+  },
+  {
+   "name": "PRD-18",
+   "code": "PRD-18",
+   "hex": "#EFE7C7",
+   "family": "Beyaz",
+   "slug": "prd-18"
+  },
+  {
+   "name": "AMAZON",
+   "code": "1205",
+   "hex": "#849492",
+   "family": "Gri",
+   "slug": "1205-amazon"
+  },
+  {
+   "name": "MOKKA",
+   "code": "1559",
+   "hex": "#7C6959",
+   "family": "Gri",
+   "slug": "1559-mokka"
+  },
+  {
+   "name": "KUZEY RUZGARI",
+   "code": "1603",
+   "hex": "#B1BDC7",
+   "family": "Gri",
+   "slug": "1603-kuzey-ruzgari"
+  },
+  {
+   "name": "SU YESILI",
+   "code": "1803",
+   "hex": "#D3DCC5",
+   "family": "Gri",
+   "slug": "1803-su-yesili"
+  },
+  {
+   "name": "GOKTASI",
+   "code": "1811",
+   "hex": "#9F988D",
+   "family": "Gri",
+   "slug": "1811-goktasi"
+  },
+  {
+   "name": "PATIKA YESILI",
+   "code": "1880",
+   "hex": "#8E9283",
+   "family": "Gri",
+   "slug": "1880-patika-yesili"
+  },
+  {
+   "name": "DUMAN",
+   "code": "2210",
+   "hex": "#8B9394",
+   "family": "Gri",
+   "slug": "2210-duman"
+  },
+  {
+   "name": "SAKLI BAHCE",
+   "code": "2304",
+   "hex": "#ADC6BB",
+   "family": "Gri",
+   "slug": "2304-sakli-bahce"
+  },
+  {
+   "name": "TATLI KREM",
+   "code": "2407",
+   "hex": "#DAD4C6",
+   "family": "Gri",
+   "slug": "2407-tatli-krem"
+  },
+  {
+   "name": "KAPICINO",
+   "code": "2503",
+   "hex": "#C4B0A7",
+   "family": "Gri",
+   "slug": "2503-kapicino"
+  },
+  {
+   "name": "GUL BEYAZI",
+   "code": "2504",
+   "hex": "#E4D5CB",
+   "family": "Gri",
+   "slug": "2504-gul-beyazi"
+  },
+  {
+   "name": "MERMER BEJI",
+   "code": "2784",
+   "hex": "#C6BEB4",
+   "family": "Gri",
+   "slug": "2784-mermer-beji"
+  },
+  {
+   "name": "GRI",
+   "code": "3203",
+   "hex": "#A9ADA7",
+   "family": "Gri",
+   "slug": "3203-gri"
+  },
+  {
+   "name": "ACIK GRI",
+   "code": "3204",
+   "hex": "#DDDFD8",
+   "family": "Gri",
+   "slug": "3204-acik-gri"
+  },
+  {
+   "name": "SONBAHAR MELTEM",
+   "code": "3402",
+   "hex": "#A38F8A",
+   "family": "Gri",
+   "slug": "3402-sonbahar-meltem"
+  },
+  {
+   "name": "KUM BEJI",
+   "code": "5434",
+   "hex": "#DACDBC",
+   "family": "Gri",
+   "slug": "5434-kum-beji"
+  },
+  {
+   "name": "ANTRASIT",
+   "code": "7016",
+   "hex": "#4A4D50",
+   "family": "Gri",
+   "slug": "7016-antrasit"
+  },
+  {
+   "name": "KAYA GRISI",
+   "code": "7683",
+   "hex": "#C4C6BD",
+   "family": "Gri",
+   "slug": "7683-kaya-grisi"
+  },
+  {
+   "name": "LFC 0362",
+   "code": "LFC 0362",
+   "hex": "#8C8692",
+   "family": "Gri",
+   "slug": "lfc-0362"
+  },
+  {
+   "name": "LFC 0371",
+   "code": "LFC 0371",
+   "hex": "#C3C4CD",
+   "family": "Gri",
+   "slug": "lfc-0371"
+  },
+  {
+   "name": "LFC 0372",
+   "code": "LFC 0372",
+   "hex": "#9894A0",
+   "family": "Gri",
+   "slug": "lfc-0372"
+  },
+  {
+   "name": "LFC 0391",
+   "code": "LFC 0391",
+   "hex": "#BED0DD",
+   "family": "Gri",
+   "slug": "lfc-0391"
+  },
+  {
+   "name": "LFN 0731",
+   "code": "LFN 0731",
+   "hex": "#BAC3BF",
+   "family": "Gri",
+   "slug": "lfn-0731"
+  },
+  {
+   "name": "LFN 0732",
+   "code": "LFN 0732",
+   "hex": "#9FB0AA",
+   "family": "Gri",
+   "slug": "lfn-0732"
+  },
+  {
+   "name": "LFN 0741",
+   "code": "LFN 0741",
+   "hex": "#CCCEB6",
+   "family": "Gri",
+   "slug": "lfn-0741"
+  },
+  {
+   "name": "LFN 0751",
+   "code": "LFN 0751",
+   "hex": "#DEDAC6",
+   "family": "Gri",
+   "slug": "lfn-0751"
+  },
+  {
+   "name": "LFN 0801",
+   "code": "LFN 0801",
+   "hex": "#C7C6BA",
+   "family": "Gri",
+   "slug": "lfn-0801"
+  },
+  {
+   "name": "LFN 0803",
+   "code": "LFN 0803",
+   "hex": "#7A7665",
+   "family": "Gri",
+   "slug": "lfn-0803"
+  },
+  {
+   "name": "LFN 0811",
+   "code": "LFN 0811",
+   "hex": "#C6C2B9",
+   "family": "Gri",
+   "slug": "lfn-0811"
+  },
+  {
+   "name": "LFN 0823",
+   "code": "LFN 0823",
+   "hex": "#918275",
+   "family": "Gri",
+   "slug": "lfn-0823"
+  },
+  {
+   "name": "LFN 0831",
+   "code": "LFN 0831",
+   "hex": "#C4C8C6",
+   "family": "Gri",
+   "slug": "lfn-0831"
+  },
+  {
+   "name": "LFN 0851",
+   "code": "LFN 0851",
+   "hex": "#D3D4D2",
+   "family": "Gri",
+   "slug": "lfn-0851"
+  },
+  {
+   "name": "LFN 0852",
+   "code": "LFN 0852",
+   "hex": "#C5C8C7",
+   "family": "Gri",
+   "slug": "lfn-0852"
+  },
+  {
+   "name": "LFN 0853",
+   "code": "LFN 0853",
+   "hex": "#9A9C9C",
+   "family": "Gri",
+   "slug": "lfn-0853"
+  },
+  {
+   "name": "LFN 0861",
+   "code": "LFN 0861",
+   "hex": "#D3D2CE",
+   "family": "Gri",
+   "slug": "lfn-0861"
+  },
+  {
+   "name": "LFN 0862",
+   "code": "LFN 0862",
+   "hex": "#9B9B9A",
+   "family": "Gri",
+   "slug": "lfn-0862"
+  },
+  {
+   "name": "LFN 0863",
+   "code": "LFN 0863",
+   "hex": "#80807E",
+   "family": "Gri",
+   "slug": "lfn-0863"
+  },
+  {
+   "name": "LFN 0871",
+   "code": "LFN 0871",
+   "hex": "#D3D2CE",
+   "family": "Gri",
+   "slug": "lfn-0871"
+  },
+  {
+   "name": "LFN 0873",
+   "code": "LFN 0873",
+   "hex": "#807E77",
+   "family": "Gri",
+   "slug": "lfn-0873"
+  },
+  {
+   "name": "LFW 0062",
+   "code": "LFW 0062",
+   "hex": "#EDE1DD",
+   "family": "Gri",
+   "slug": "lfw-0062"
+  },
+  {
+   "name": "LFW 0063",
+   "code": "LFW 0063",
+   "hex": "#E5E1E0",
+   "family": "Gri",
+   "slug": "lfw-0063"
+  },
+  {
+   "name": "LFW 0132",
+   "code": "LFW 0132",
+   "hex": "#EAE7DE",
+   "family": "Gri",
+   "slug": "lfw-0132"
+  },
+  {
+   "name": "PRD-02",
+   "code": "PRD-02",
+   "hex": "#D8CFC3",
+   "family": "Gri",
+   "slug": "prd-02"
+  },
+  {
+   "name": "PRD-04",
+   "code": "PRD-04",
+   "hex": "#DDCEC0",
+   "family": "Gri",
+   "slug": "prd-04"
+  },
+  {
+   "name": "PRD-05",
+   "code": "PRD-05",
+   "hex": "#D7C7B8",
+   "family": "Gri",
+   "slug": "prd-05"
+  },
+  {
+   "name": "PRD-06",
+   "code": "PRD-06",
+   "hex": "#CEC5B8",
+   "family": "Gri",
+   "slug": "prd-06"
+  },
+  {
+   "name": "PRD-07",
+   "code": "PRD-07",
+   "hex": "#DFD8CB",
+   "family": "Gri",
+   "slug": "prd-07"
+  },
+  {
+   "name": "PRD-08",
+   "code": "PRD-08",
+   "hex": "#D8D6CC",
+   "family": "Gri",
+   "slug": "prd-08"
+  },
+  {
+   "name": "PRD-09",
+   "code": "PRD-09",
+   "hex": "#DCDCD8",
+   "family": "Gri",
+   "slug": "prd-09"
+  },
+  {
+   "name": "PRD-10",
+   "code": "PRD-10",
+   "hex": "#C1C2BC",
+   "family": "Gri",
+   "slug": "prd-10"
+  },
+  {
+   "name": "PRD-11",
+   "code": "PRD-11",
+   "hex": "#E4DED7",
+   "family": "Gri",
+   "slug": "prd-11"
+  },
+  {
+   "name": "PRD-12",
+   "code": "PRD-12",
+   "hex": "#AFACAA",
+   "family": "Gri",
+   "slug": "prd-12"
+  },
+  {
+   "name": "PRD-13",
+   "code": "PRD-13",
+   "hex": "#A6A19D",
+   "family": "Gri",
+   "slug": "prd-13"
+  },
+  {
+   "name": "PRD-14",
+   "code": "PRD-14",
+   "hex": "#8E8987",
+   "family": "Gri",
+   "slug": "prd-14"
+  },
+  {
+   "name": "PRD-15",
+   "code": "PRD-15",
+   "hex": "#827771",
+   "family": "Gri",
+   "slug": "prd-15"
+  },
+  {
+   "name": "PRD-17",
+   "code": "PRD-17",
+   "hex": "#DDC9B7",
+   "family": "Gri",
+   "slug": "prd-17"
+  },
+  {
+   "name": "PRD-20",
+   "code": "PRD-20",
+   "hex": "#9D8C81",
+   "family": "Gri",
+   "slug": "prd-20"
+  },
+  {
+   "name": "PRD-22",
+   "code": "PRD-22",
+   "hex": "#67524C",
+   "family": "Gri",
+   "slug": "prd-22"
+  },
+  {
+   "name": "PRD-23",
+   "code": "PRD-23",
+   "hex": "#CEC0BC",
+   "family": "Gri",
+   "slug": "prd-23"
+  },
+  {
+   "name": "PRD-24",
+   "code": "PRD-24",
+   "hex": "#C6BAB2",
+   "family": "Gri",
+   "slug": "prd-24"
+  },
+  {
+   "name": "PRD-25",
+   "code": "PRD-25",
+   "hex": "#CBBDB5",
+   "family": "Gri",
+   "slug": "prd-25"
+  },
+  {
+   "name": "PRD-26",
+   "code": "PRD-26",
+   "hex": "#BEC2C4",
+   "family": "Gri",
+   "slug": "prd-26"
+  },
+  {
+   "name": "PRD-27",
+   "code": "PRD-27",
+   "hex": "#979B9A",
+   "family": "Gri",
+   "slug": "prd-27"
+  },
+  {
+   "name": "PRD-28",
+   "code": "PRD-28",
+   "hex": "#787A7A",
+   "family": "Gri",
+   "slug": "prd-28"
+  },
+  {
+   "name": "PRD-29",
+   "code": "PRD-29",
+   "hex": "#777570",
+   "family": "Gri",
+   "slug": "prd-29"
+  },
+  {
+   "name": "PRD-30",
+   "code": "PRD-30",
+   "hex": "#BCBFB9",
+   "family": "Gri",
+   "slug": "prd-30"
+  },
+  {
+   "name": "PRD-31",
+   "code": "PRD-31",
+   "hex": "#99A4A5",
+   "family": "Gri",
+   "slug": "prd-31"
+  },
+  {
+   "name": "PRD-33",
+   "code": "PRD-33",
+   "hex": "#ABC0C5",
+   "family": "Gri",
+   "slug": "prd-33"
+  },
+  {
+   "name": "COL KUMU",
+   "code": "1011",
+   "hex": "#D1C3A3",
+   "family": "Bej",
+   "slug": "1011-col-kumu"
+  },
+  {
+   "name": "FILDISI",
+   "code": "1318",
+   "hex": "#F3EFCA",
+   "family": "Bej",
+   "slug": "1318-fildisi"
+  },
+  {
+   "name": "ACIK KREM",
+   "code": "2010",
+   "hex": "#FEEBC1",
+   "family": "Bej",
+   "slug": "2010-acik-krem"
+  },
+  {
+   "name": "SUDE",
+   "code": "2015",
+   "hex": "#F7D2A1",
+   "family": "Bej",
+   "slug": "2015-sude"
+  },
+  {
+   "name": "KOYU KREM",
+   "code": "2058",
+   "hex": "#E4C7A3",
+   "family": "Bej",
+   "slug": "2058-koyu-krem"
+  },
+  {
+   "name": "PEMBE KOSK",
+   "code": "3198",
+   "hex": "#DA987F",
+   "family": "Bej",
+   "slug": "3198-pembe-kosk"
+  },
+  {
+   "name": "DEVE TUYU",
+   "code": "321",
+   "hex": "#F8DAA8",
+   "family": "Bej",
+   "slug": "321-deve-tuyu"
+  },
+  {
+   "name": "SAMPANYA",
+   "code": "331",
+   "hex": "#FDEFCA",
+   "family": "Bej",
+   "slug": "331-sampanya"
+  },
+  {
+   "name": "SOMON",
+   "code": "360",
+   "hex": "#E7B490",
+   "family": "Bej",
+   "slug": "360-somon"
+  },
+  {
+   "name": "ACIK SOMON",
+   "code": "4060",
+   "hex": "#F5D1B4",
+   "family": "Bej",
+   "slug": "4060-acik-somon"
+  },
+  {
+   "name": "ZELVE",
+   "code": "5433",
+   "hex": "#BFAA91",
+   "family": "Bej",
+   "slug": "5433-zelve"
+  },
+  {
+   "name": "BEJ",
+   "code": "6301",
+   "hex": "#E1BA93",
+   "family": "Bej",
+   "slug": "6301-bej"
+  },
+  {
+   "name": "KREM KARAMEL",
+   "code": "7702",
+   "hex": "#BFAD92",
+   "family": "Bej",
+   "slug": "7702-krem-karamel"
+  },
+  {
+   "name": "LFC 0231",
+   "code": "LFC 0231",
+   "hex": "#FAD2A2",
+   "family": "Bej",
+   "slug": "lfc-0231"
+  },
+  {
+   "name": "LFC 0282",
+   "code": "LFC 0282",
+   "hex": "#E1A589",
+   "family": "Bej",
+   "slug": "lfc-0282"
+  },
+  {
+   "name": "LFN 0611",
+   "code": "LFN 0611",
+   "hex": "#DCC4AA",
+   "family": "Bej",
+   "slug": "lfn-0611"
+  },
+  {
+   "name": "LFN 0622",
+   "code": "LFN 0622",
+   "hex": "#D1A377",
+   "family": "Bej",
+   "slug": "lfn-0622"
+  },
+  {
+   "name": "LFN 0652",
+   "code": "LFN 0652",
+   "hex": "#CAA187",
+   "family": "Bej",
+   "slug": "lfn-0652"
+  },
+  {
+   "name": "LFN 0752",
+   "code": "LFN 0752",
+   "hex": "#ACA788",
+   "family": "Bej",
+   "slug": "lfn-0752"
+  },
+  {
+   "name": "LFN 0761",
+   "code": "LFN 0761",
+   "hex": "#CFCAB0",
+   "family": "Bej",
+   "slug": "lfn-0761"
+  },
+  {
+   "name": "LFN 0772",
+   "code": "LFN 0772",
+   "hex": "#BEAD89",
+   "family": "Bej",
+   "slug": "lfn-0772"
+  },
+  {
+   "name": "LFN 0791",
+   "code": "LFN 0791",
+   "hex": "#EBDAA6",
+   "family": "Bej",
+   "slug": "lfn-0791"
+  },
+  {
+   "name": "LFW 0032",
+   "code": "LFW 0032",
+   "hex": "#FBE4C4",
+   "family": "Bej",
+   "slug": "lfw-0032"
+  },
+  {
+   "name": "PRD-16",
+   "code": "PRD-16",
+   "hex": "#DDC6B0",
+   "family": "Bej",
+   "slug": "prd-16"
+  },
+  {
+   "name": "KIZIL KAHVE",
+   "code": "2502",
+   "hex": "#936C64",
+   "family": "Kahverengi",
+   "slug": "2502-kizil-kahve"
+  },
+  {
+   "name": "AKIK",
+   "code": "5312",
+   "hex": "#B66244",
+   "family": "Kahverengi",
+   "slug": "5312-akik"
+  },
+  {
+   "name": "TABA",
+   "code": "5328",
+   "hex": "#9D6355",
+   "family": "Kahverengi",
+   "slug": "5328-taba"
+  },
+  {
+   "name": "IHLARA",
+   "code": "5432",
+   "hex": "#86684D",
+   "family": "Kahverengi",
+   "slug": "5432-ihlara"
+  },
+  {
+   "name": "KOYU KIREMIT",
+   "code": "5700",
+   "hex": "#935B4C",
+   "family": "Kahverengi",
+   "slug": "5700-koyu-kiremit"
+  },
+  {
+   "name": "LFC 0292",
+   "code": "LFC 0292",
+   "hex": "#9D7069",
+   "family": "Kahverengi",
+   "slug": "lfc-0292"
+  },
+  {
+   "name": "LFC 0312",
+   "code": "LFC 0312",
+   "hex": "#B87061",
+   "family": "Kahverengi",
+   "slug": "lfc-0312"
+  },
+  {
+   "name": "LFC 0332",
+   "code": "LFC 0332",
+   "hex": "#B05C55",
+   "family": "Kahverengi",
+   "slug": "lfc-0332"
+  },
+  {
+   "name": "LFC 0333",
+   "code": "LFC 0333",
+   "hex": "#A24D44",
+   "family": "Kahverengi",
+   "slug": "lfc-0333"
+  },
+  {
+   "name": "LFN 0653",
+   "code": "LFN 0653",
+   "hex": "#8F6045",
+   "family": "Kahverengi",
+   "slug": "lfn-0653"
+  },
+  {
+   "name": "LFN 0663",
+   "code": "LFN 0663",
+   "hex": "#78503F",
+   "family": "Kahverengi",
+   "slug": "lfn-0663"
+  },
+  {
+   "name": "LFN 0672",
+   "code": "LFN 0672",
+   "hex": "#9A7F72",
+   "family": "Kahverengi",
+   "slug": "lfn-0672"
+  },
+  {
+   "name": "LFN 0673",
+   "code": "LFN 0673",
+   "hex": "#775D50",
+   "family": "Kahverengi",
+   "slug": "lfn-0673"
+  },
+  {
+   "name": "PRD-19",
+   "code": "PRD-19",
+   "hex": "#947B63",
+   "family": "Kahverengi",
+   "slug": "prd-19"
+  },
+  {
+   "name": "KOYU TUGLA TASI",
+   "code": "5207",
+   "hex": "#BB8878",
+   "family": "Kırmızı",
+   "slug": "5207-koyu-tugla-tasi"
+  },
+  {
+   "name": "LFC 0311",
+   "code": "LFC 0311",
+   "hex": "#DBA89E",
+   "family": "Kırmızı",
+   "slug": "lfc-0311"
+  },
+  {
+   "name": "SUTLU KAHVE",
+   "code": "1902",
+   "hex": "#A18369",
+   "family": "Turuncu",
+   "slug": "1902-sutlu-kahve"
+  },
+  {
+   "name": "TARCIN",
+   "code": "2895",
+   "hex": "#C17F4F",
+   "family": "Turuncu",
+   "slug": "2895-tarcin"
+  },
+  {
+   "name": "TUGLA TASI",
+   "code": "3032",
+   "hex": "#BD7358",
+   "family": "Turuncu",
+   "slug": "3032-tugla-tasi"
+  },
+  {
+   "name": "LFC 0232",
+   "code": "LFC 0232",
+   "hex": "#F1C086",
+   "family": "Turuncu",
+   "slug": "lfc-0232"
+  },
+  {
+   "name": "LFC 0243",
+   "code": "LFC 0243",
+   "hex": "#CE9156",
+   "family": "Turuncu",
+   "slug": "lfc-0243"
+  },
+  {
+   "name": "LFC 0283",
+   "code": "LFC 0283",
+   "hex": "#C87D5E",
+   "family": "Turuncu",
+   "slug": "lfc-0283"
+  },
+  {
+   "name": "LFN 0593",
+   "code": "LFN 0593",
+   "hex": "#BA8D53",
+   "family": "Turuncu",
+   "slug": "lfn-0593"
+  },
+  {
+   "name": "LFN 0662",
+   "code": "LFN 0662",
+   "hex": "#BC9889",
+   "family": "Turuncu",
+   "slug": "lfn-0662"
+  },
+  {
+   "name": "PRD-21",
+   "code": "PRD-21",
+   "hex": "#AA907D",
+   "family": "Turuncu",
+   "slug": "prd-21"
+  },
+  {
+   "name": "OKSIT SARI",
+   "code": "1309",
+   "hex": "#D29F53",
+   "family": "Sarı",
+   "slug": "1309-oksit-sari"
+  },
+  {
+   "name": "ARIZONA",
+   "code": "2009",
+   "hex": "#A6987F",
+   "family": "Sarı",
+   "slug": "2009-arizona"
+  },
+  {
+   "name": "LFC 0162",
+   "code": "LFC 0162",
+   "hex": "#E9C46E",
+   "family": "Sarı",
+   "slug": "lfc-0162"
+  },
+  {
+   "name": "LFC 0212",
+   "code": "LFC 0212",
+   "hex": "#DEB05F",
+   "family": "Sarı",
+   "slug": "lfc-0212"
+  },
+  {
+   "name": "LFN 0762",
+   "code": "LFN 0762",
+   "hex": "#A09673",
+   "family": "Sarı",
+   "slug": "lfn-0762"
+  },
+  {
+   "name": "LFN 0792",
+   "code": "LFN 0792",
+   "hex": "#D1B466",
+   "family": "Sarı",
+   "slug": "lfn-0792"
+  },
+  {
+   "name": "HAYAT AGACI",
+   "code": "3006",
+   "hex": "#8B9775",
+   "family": "Yeşil",
+   "slug": "3006-hayat-agaci"
+  },
+  {
+   "name": "ULUDAG CAMI",
+   "code": "370",
+   "hex": "#6A7E5C",
+   "family": "Yeşil",
+   "slug": "370-uludag-cami"
+  },
+  {
+   "name": "LFC 0511",
+   "code": "LFC 0511",
+   "hex": "#D1E0C2",
+   "family": "Yeşil",
+   "slug": "lfc-0511"
+  },
+  {
+   "name": "LFC 0522",
+   "code": "LFC 0522",
+   "hex": "#C4DDA6",
+   "family": "Yeşil",
+   "slug": "lfc-0522"
+  },
+  {
+   "name": "LFC 0533",
+   "code": "LFC 0533",
+   "hex": "#7F8054",
+   "family": "Yeşil",
+   "slug": "lfc-0533"
+  },
+  {
+   "name": "LFN 0743",
+   "code": "LFN 0743",
+   "hex": "#696A4A",
+   "family": "Yeşil",
+   "slug": "lfn-0743"
+  },
+  {
+   "name": "LFN 0763",
+   "code": "LFN 0763",
+   "hex": "#817856",
+   "family": "Yeşil",
+   "slug": "lfn-0763"
+  },
+  {
+   "name": "SERIN DENIZ",
+   "code": "205",
+   "hex": "#7997A6",
+   "family": "Mavi",
+   "slug": "205-serin-deniz"
+  },
+  {
+   "name": "OKYANUS",
+   "code": "2124",
+   "hex": "#5B8FC7",
+   "family": "Mavi",
+   "slug": "2124-okyanus"
+  },
+  {
+   "name": "PASIFIK MAVISI",
+   "code": "2202",
+   "hex": "#446B7B",
+   "family": "Mavi",
+   "slug": "2202-pasifik-mavisi"
+  },
+  {
+   "name": "PARLAMENT MAVI",
+   "code": "5040",
+   "hex": "#245886",
+   "family": "Mavi",
+   "slug": "5040-parlament-mavi"
+  },
+  {
+   "name": "A33-B",
+   "code": "A33-B",
+   "hex": "#BEE1EA",
+   "family": "Mavi",
+   "slug": "a-33-b"
+  },
+  {
+   "name": "LFC 0403",
+   "code": "LFC 0403",
+   "hex": "#6280A3",
+   "family": "Mavi",
+   "slug": "lfc-0403"
+  },
+  {
+   "name": "LFC 0412",
+   "code": "LFC 0412",
+   "hex": "#52A4D4",
+   "family": "Mavi",
+   "slug": "lfc-0412"
+  },
+  {
+   "name": "LFC 0431",
+   "code": "LFC 0431",
+   "hex": "#A1CCDB",
+   "family": "Mavi",
+   "slug": "lfc-0431"
+  },
+  {
+   "name": "LFC 0441",
+   "code": "LFC 0441",
+   "hex": "#BDDDF3",
+   "family": "Mavi",
+   "slug": "lfc-0441"
+  },
+  {
+   "name": "LFC 0442",
+   "code": "LFC 0442",
+   "hex": "#78B7E5",
+   "family": "Mavi",
+   "slug": "lfc-0442"
+  },
+  {
+   "name": "LFC 0443",
+   "code": "LFC 0443",
+   "hex": "#2B86C5",
+   "family": "Mavi",
+   "slug": "lfc-0443"
+  },
+  {
+   "name": "LFC 0453",
+   "code": "LFC 0453",
+   "hex": "#4B95AC",
+   "family": "Mavi",
+   "slug": "lfc-0453"
+  },
+  {
+   "name": "LFN 0722",
+   "code": "LFN 0722",
+   "hex": "#98AFC0",
+   "family": "Mavi",
+   "slug": "lfn-0722"
+  },
+  {
+   "name": "PRD-32",
+   "code": "PRD-32",
+   "hex": "#5D7C88",
+   "family": "Mavi",
+   "slug": "prd-32"
+  },
+  {
+   "name": "PARIS PEMBESI",
+   "code": "7100",
+   "hex": "#F3AF9A",
+   "family": "Pembe",
+   "slug": "7100-paris-pembesi"
+  }
+ ]
+}

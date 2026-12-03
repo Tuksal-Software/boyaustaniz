@@ -1,0 +1,1472 @@
+{
+ "source": [
+  "https://en.wikipedia.org/wiki/List_of_RAL_colours"
+ ],
+ "fetchedAt": "2026-12-03",
+ "notes": "RAL Classic. Hex değerleri ekranda gösterim için yaklaşık sRGB karşılıklarıdır; resmi RAL kartelası esastır. Fosforlu (luminous) renkler (1026, 2005, 2007, 3024, 3026, 6038) ekranda gösterilemediği için çıkarıldı. Türkçe adlar çeviridir.",
+ "colors": [
+  {
+   "code": "1000",
+   "name": "RAL 1000 Yeşil bej",
+   "nameEn": "Green beige",
+   "hex": "CDBA88",
+   "family": "Sarı ve bej"
+  },
+  {
+   "code": "1001",
+   "name": "RAL 1001 Bej",
+   "nameEn": "Beige",
+   "hex": "D0B084",
+   "family": "Sarı ve bej"
+  },
+  {
+   "code": "1002",
+   "name": "RAL 1002 Kum sarısı",
+   "nameEn": "Sand yellow",
+   "hex": "D2AA6D",
+   "family": "Sarı ve bej"
+  },
+  {
+   "code": "1003",
+   "name": "RAL 1003 Sinyal sarısı",
+   "nameEn": "Signal yellow",
+   "hex": "F9A800",
+   "family": "Sarı ve bej"
+  },
+  {
+   "code": "1004",
+   "name": "RAL 1004 Altın sarısı",
+   "nameEn": "Golden yellow",
+   "hex": "E49E00",
+   "family": "Sarı ve bej"
+  },
+  {
+   "code": "1005",
+   "name": "RAL 1005 Bal sarısı",
+   "nameEn": "Honey yellow",
+   "hex": "CB8E00",
+   "family": "Sarı ve bej"
+  },
+  {
+   "code": "1006",
+   "name": "RAL 1006 Mısır sarısı",
+   "nameEn": "Maize yellow",
+   "hex": "E29000",
+   "family": "Sarı ve bej"
+  },
+  {
+   "code": "1007",
+   "name": "RAL 1007 Nergis sarısı",
+   "nameEn": "Daffodil yellow",
+   "hex": "E88C00",
+   "family": "Sarı ve bej"
+  },
+  {
+   "code": "1011",
+   "name": "RAL 1011 Kahverengi bej",
+   "nameEn": "Brown beige",
+   "hex": "AF804F",
+   "family": "Sarı ve bej"
+  },
+  {
+   "code": "1012",
+   "name": "RAL 1012 Limon sarısı",
+   "nameEn": "Lemon yellow",
+   "hex": "DDAF27",
+   "family": "Sarı ve bej"
+  },
+  {
+   "code": "1013",
+   "name": "RAL 1013 İstiridye beyazı",
+   "nameEn": "Oyster white",
+   "hex": "E3D9C6",
+   "family": "Sarı ve bej"
+  },
+  {
+   "code": "1014",
+   "name": "RAL 1014 Fildişi",
+   "nameEn": "Ivory",
+   "hex": "DDC49A",
+   "family": "Sarı ve bej"
+  },
+  {
+   "code": "1015",
+   "name": "RAL 1015 Açık fildişi",
+   "nameEn": "Light ivory",
+   "hex": "E6D2B5",
+   "family": "Sarı ve bej"
+  },
+  {
+   "code": "1016",
+   "name": "RAL 1016 Kükürt sarısı",
+   "nameEn": "Sulfur yellow",
+   "hex": "F1DD38",
+   "family": "Sarı ve bej"
+  },
+  {
+   "code": "1017",
+   "name": "RAL 1017 Safran sarısı",
+   "nameEn": "Saffron yellow",
+   "hex": "F6A950",
+   "family": "Sarı ve bej"
+  },
+  {
+   "code": "1018",
+   "name": "RAL 1018 Çinko sarısı",
+   "nameEn": "Zinc yellow",
+   "hex": "FACA30",
+   "family": "Sarı ve bej"
+  },
+  {
+   "code": "1019",
+   "name": "RAL 1019 Gri bej",
+   "nameEn": "Grey beige",
+   "hex": "A48F7A",
+   "family": "Sarı ve bej"
+  },
+  {
+   "code": "1020",
+   "name": "RAL 1020 Zeytin sarısı",
+   "nameEn": "Olive yellow",
+   "hex": "A08F65",
+   "family": "Sarı ve bej"
+  },
+  {
+   "code": "1021",
+   "name": "RAL 1021 Kolza sarısı",
+   "nameEn": "Colza yellow",
+   "hex": "F6B600",
+   "family": "Sarı ve bej"
+  },
+  {
+   "code": "1023",
+   "name": "RAL 1023 Trafik sarısı",
+   "nameEn": "Traffic yellow",
+   "hex": "F7B500",
+   "family": "Sarı ve bej"
+  },
+  {
+   "code": "1024",
+   "name": "RAL 1024 Okr sarısı",
+   "nameEn": "Ochre yellow",
+   "hex": "BA8F4C",
+   "family": "Sarı ve bej"
+  },
+  {
+   "code": "1027",
+   "name": "RAL 1027 Köri sarısı",
+   "nameEn": "Curry",
+   "hex": "A77F0E",
+   "family": "Sarı ve bej"
+  },
+  {
+   "code": "1028",
+   "name": "RAL 1028 Kavun sarısı",
+   "nameEn": "Melon yellow",
+   "hex": "FF9B00",
+   "family": "Sarı ve bej"
+  },
+  {
+   "code": "1032",
+   "name": "RAL 1032 Katırtırnağı sarısı",
+   "nameEn": "Broom yellow",
+   "hex": "E2A300",
+   "family": "Sarı ve bej"
+  },
+  {
+   "code": "1033",
+   "name": "RAL 1033 Dalya sarısı",
+   "nameEn": "Dahlia yellow",
+   "hex": "F99A1C",
+   "family": "Sarı ve bej"
+  },
+  {
+   "code": "1034",
+   "name": "RAL 1034 Pastel sarı",
+   "nameEn": "Pastel yellow",
+   "hex": "EB9C52",
+   "family": "Sarı ve bej"
+  },
+  {
+   "code": "1035",
+   "name": "RAL 1035 İnci bej",
+   "nameEn": "Pearl beige",
+   "hex": "908370",
+   "family": "Sarı ve bej"
+  },
+  {
+   "code": "1036",
+   "name": "RAL 1036 İnci altın",
+   "nameEn": "Pearl gold",
+   "hex": "80643F",
+   "family": "Sarı ve bej"
+  },
+  {
+   "code": "1037",
+   "name": "RAL 1037 Güneş sarısı",
+   "nameEn": "Sun yellow",
+   "hex": "F09200",
+   "family": "Sarı ve bej"
+  },
+  {
+   "code": "2000",
+   "name": "RAL 2000 Sarı turuncu",
+   "nameEn": "Yellow orange",
+   "hex": "DD7907",
+   "family": "Turuncu"
+  },
+  {
+   "code": "2001",
+   "name": "RAL 2001 Kırmızı turuncu",
+   "nameEn": "Red orange",
+   "hex": "BE4E20",
+   "family": "Turuncu"
+  },
+  {
+   "code": "2002",
+   "name": "RAL 2002 Vermilyon",
+   "nameEn": "Vermilion",
+   "hex": "C63927",
+   "family": "Turuncu"
+  },
+  {
+   "code": "2003",
+   "name": "RAL 2003 Pastel turuncu",
+   "nameEn": "Pastel orange",
+   "hex": "FA842B",
+   "family": "Turuncu"
+  },
+  {
+   "code": "2004",
+   "name": "RAL 2004 Saf turuncu",
+   "nameEn": "Pure orange",
+   "hex": "E75B12",
+   "family": "Turuncu"
+  },
+  {
+   "code": "2008",
+   "name": "RAL 2008 Parlak kırmızı turuncu",
+   "nameEn": "Bright red orange",
+   "hex": "F3752C",
+   "family": "Turuncu"
+  },
+  {
+   "code": "2009",
+   "name": "RAL 2009 Trafik turuncusu",
+   "nameEn": "Traffic orange",
+   "hex": "E15501",
+   "family": "Turuncu"
+  },
+  {
+   "code": "2010",
+   "name": "RAL 2010 Sinyal turuncusu",
+   "nameEn": "Signal orange",
+   "hex": "D4652F",
+   "family": "Turuncu"
+  },
+  {
+   "code": "2011",
+   "name": "RAL 2011 Koyu turuncu",
+   "nameEn": "Deep orange",
+   "hex": "EC7C25",
+   "family": "Turuncu"
+  },
+  {
+   "code": "2012",
+   "name": "RAL 2012 Somon turuncusu",
+   "nameEn": "Salmon orange",
+   "hex": "DB6A50",
+   "family": "Turuncu"
+  },
+  {
+   "code": "2013",
+   "name": "RAL 2013 İnci turuncu",
+   "nameEn": "Pearl orange",
+   "hex": "954527",
+   "family": "Turuncu"
+  },
+  {
+   "code": "2017",
+   "name": "RAL 2017 RAL turuncusu",
+   "nameEn": "RAL orange",
+   "hex": "FA4402",
+   "family": "Turuncu"
+  },
+  {
+   "code": "3000",
+   "name": "RAL 3000 Alev kırmızısı",
+   "nameEn": "Flame red",
+   "hex": "AB2524",
+   "family": "Kırmızı"
+  },
+  {
+   "code": "3001",
+   "name": "RAL 3001 Sinyal kırmızısı",
+   "nameEn": "Signal red",
+   "hex": "A02128",
+   "family": "Kırmızı"
+  },
+  {
+   "code": "3002",
+   "name": "RAL 3002 Karmin kırmızısı",
+   "nameEn": "Carmine red",
+   "hex": "A1232B",
+   "family": "Kırmızı"
+  },
+  {
+   "code": "3003",
+   "name": "RAL 3003 Yakut kırmızısı",
+   "nameEn": "Ruby red",
+   "hex": "8D1D2C",
+   "family": "Kırmızı"
+  },
+  {
+   "code": "3004",
+   "name": "RAL 3004 Mor kırmızı",
+   "nameEn": "Purple red",
+   "hex": "701F29",
+   "family": "Kırmızı"
+  },
+  {
+   "code": "3005",
+   "name": "RAL 3005 Şarap kırmızısı",
+   "nameEn": "Wine red",
+   "hex": "5E2028",
+   "family": "Kırmızı"
+  },
+  {
+   "code": "3007",
+   "name": "RAL 3007 Siyah kırmızı",
+   "nameEn": "Black red",
+   "hex": "402225",
+   "family": "Kırmızı"
+  },
+  {
+   "code": "3009",
+   "name": "RAL 3009 Oksit kırmızısı",
+   "nameEn": "Oxide red",
+   "hex": "703731",
+   "family": "Kırmızı"
+  },
+  {
+   "code": "3011",
+   "name": "RAL 3011 Kahverengi kırmızı",
+   "nameEn": "Brown red",
+   "hex": "7E292C",
+   "family": "Kırmızı"
+  },
+  {
+   "code": "3012",
+   "name": "RAL 3012 Bej kırmızı",
+   "nameEn": "Beige red",
+   "hex": "CB8D73",
+   "family": "Kırmızı"
+  },
+  {
+   "code": "3013",
+   "name": "RAL 3013 Domates kırmızısı",
+   "nameEn": "Tomato red",
+   "hex": "9C322E",
+   "family": "Kırmızı"
+  },
+  {
+   "code": "3014",
+   "name": "RAL 3014 Antik pembe",
+   "nameEn": "Antique pink",
+   "hex": "D47479",
+   "family": "Kırmızı"
+  },
+  {
+   "code": "3015",
+   "name": "RAL 3015 Açık pembe",
+   "nameEn": "Light pink",
+   "hex": "E1A6AD",
+   "family": "Kırmızı"
+  },
+  {
+   "code": "3016",
+   "name": "RAL 3016 Mercan kırmızısı",
+   "nameEn": "Coral red",
+   "hex": "AC4034",
+   "family": "Kırmızı"
+  },
+  {
+   "code": "3017",
+   "name": "RAL 3017 Gül kırmızısı",
+   "nameEn": "Rose",
+   "hex": "D3545F",
+   "family": "Kırmızı"
+  },
+  {
+   "code": "3018",
+   "name": "RAL 3018 Çilek kırmızısı",
+   "nameEn": "Strawberry red",
+   "hex": "D14152",
+   "family": "Kırmızı"
+  },
+  {
+   "code": "3020",
+   "name": "RAL 3020 Trafik kırmızısı",
+   "nameEn": "Traffic red",
+   "hex": "C1121C",
+   "family": "Kırmızı"
+  },
+  {
+   "code": "3022",
+   "name": "RAL 3022 Somon pembesi",
+   "nameEn": "Salmon pink",
+   "hex": "D56D56",
+   "family": "Kırmızı"
+  },
+  {
+   "code": "3027",
+   "name": "RAL 3027 Ahududu kırmızısı",
+   "nameEn": "Raspberry red",
+   "hex": "B42041",
+   "family": "Kırmızı"
+  },
+  {
+   "code": "3028",
+   "name": "RAL 3028 Saf kırmızı",
+   "nameEn": "Pure red",
+   "hex": "E72512",
+   "family": "Kırmızı"
+  },
+  {
+   "code": "3031",
+   "name": "RAL 3031 Doğu kırmızısı",
+   "nameEn": "Orient red",
+   "hex": "AC323B",
+   "family": "Kırmızı"
+  },
+  {
+   "code": "3032",
+   "name": "RAL 3032 İnci yakut kırmızısı",
+   "nameEn": "Pearl ruby red",
+   "hex": "711521",
+   "family": "Kırmızı"
+  },
+  {
+   "code": "3033",
+   "name": "RAL 3033 İnci pembe",
+   "nameEn": "Pearl pink",
+   "hex": "B24C43",
+   "family": "Kırmızı"
+  },
+  {
+   "code": "4001",
+   "name": "RAL 4001 Kırmızı leylak",
+   "nameEn": "Red lilac",
+   "hex": "8A5A83",
+   "family": "Mor"
+  },
+  {
+   "code": "4002",
+   "name": "RAL 4002 Kırmızı menekşe",
+   "nameEn": "Red violet",
+   "hex": "933D50",
+   "family": "Mor"
+  },
+  {
+   "code": "4003",
+   "name": "RAL 4003 Funda moru",
+   "nameEn": "Heather violet",
+   "hex": "D15B8F",
+   "family": "Mor"
+  },
+  {
+   "code": "4004",
+   "name": "RAL 4004 Bordo menekşe",
+   "nameEn": "Claret violet",
+   "hex": "691639",
+   "family": "Mor"
+  },
+  {
+   "code": "4005",
+   "name": "RAL 4005 Mavi leylak",
+   "nameEn": "Blue lilac",
+   "hex": "83639D",
+   "family": "Mor"
+  },
+  {
+   "code": "4006",
+   "name": "RAL 4006 Trafik moru",
+   "nameEn": "Traffic purple",
+   "hex": "992572",
+   "family": "Mor"
+  },
+  {
+   "code": "4007",
+   "name": "RAL 4007 Mor menekşe",
+   "nameEn": "Purple violet",
+   "hex": "4A203B",
+   "family": "Mor"
+  },
+  {
+   "code": "4008",
+   "name": "RAL 4008 Sinyal moru",
+   "nameEn": "Signal violet",
+   "hex": "904684",
+   "family": "Mor"
+  },
+  {
+   "code": "4009",
+   "name": "RAL 4009 Pastel menekşe",
+   "nameEn": "Pastel violet",
+   "hex": "A38995",
+   "family": "Mor"
+  },
+  {
+   "code": "4010",
+   "name": "RAL 4010 Tele magenta",
+   "nameEn": "Telemagenta",
+   "hex": "C63678",
+   "family": "Mor"
+  },
+  {
+   "code": "4011",
+   "name": "RAL 4011 İnci menekşe",
+   "nameEn": "Pearl violet",
+   "hex": "8773A1",
+   "family": "Mor"
+  },
+  {
+   "code": "4012",
+   "name": "RAL 4012 İnci böğürtlen",
+   "nameEn": "Pearl blackberry",
+   "hex": "6B6880",
+   "family": "Mor"
+  },
+  {
+   "code": "5000",
+   "name": "RAL 5000 Menekşe mavisi",
+   "nameEn": "Violet blue",
+   "hex": "384C70",
+   "family": "Mavi"
+  },
+  {
+   "code": "5001",
+   "name": "RAL 5001 Yeşil mavi",
+   "nameEn": "Green blue",
+   "hex": "1F4764",
+   "family": "Mavi"
+  },
+  {
+   "code": "5002",
+   "name": "RAL 5002 Ultramarin mavi",
+   "nameEn": "Ultramarine blue",
+   "hex": "2B2C7C",
+   "family": "Mavi"
+  },
+  {
+   "code": "5003",
+   "name": "RAL 5003 Safir mavisi",
+   "nameEn": "Sapphire blue",
+   "hex": "2A3756",
+   "family": "Mavi"
+  },
+  {
+   "code": "5004",
+   "name": "RAL 5004 Siyah mavi",
+   "nameEn": "Black blue",
+   "hex": "1D1F2A",
+   "family": "Mavi"
+  },
+  {
+   "code": "5005",
+   "name": "RAL 5005 Sinyal mavisi",
+   "nameEn": "Signal blue",
+   "hex": "154889",
+   "family": "Mavi"
+  },
+  {
+   "code": "5007",
+   "name": "RAL 5007 Parlak mavi",
+   "nameEn": "Brilliant blue",
+   "hex": "41678D",
+   "family": "Mavi"
+  },
+  {
+   "code": "5008",
+   "name": "RAL 5008 Gri mavi",
+   "nameEn": "Grey blue",
+   "hex": "313C48",
+   "family": "Mavi"
+  },
+  {
+   "code": "5009",
+   "name": "RAL 5009 Azur mavisi",
+   "nameEn": "Azure blue",
+   "hex": "2E5978",
+   "family": "Mavi"
+  },
+  {
+   "code": "5010",
+   "name": "RAL 5010 Centiyan mavisi",
+   "nameEn": "Gentian blue",
+   "hex": "13447C",
+   "family": "Mavi"
+  },
+  {
+   "code": "5011",
+   "name": "RAL 5011 Çelik mavisi",
+   "nameEn": "Steel blue",
+   "hex": "232C3F",
+   "family": "Mavi"
+  },
+  {
+   "code": "5012",
+   "name": "RAL 5012 Açık mavi",
+   "nameEn": "Light blue",
+   "hex": "3481B8",
+   "family": "Mavi"
+  },
+  {
+   "code": "5013",
+   "name": "RAL 5013 Kobalt mavisi",
+   "nameEn": "Cobalt blue",
+   "hex": "232D53",
+   "family": "Mavi"
+  },
+  {
+   "code": "5014",
+   "name": "RAL 5014 Güvercin mavisi",
+   "nameEn": "Pigeon blue",
+   "hex": "6C7C98",
+   "family": "Mavi"
+  },
+  {
+   "code": "5015",
+   "name": "RAL 5015 Gök mavisi",
+   "nameEn": "Sky blue",
+   "hex": "2874B2",
+   "family": "Mavi"
+  },
+  {
+   "code": "5017",
+   "name": "RAL 5017 Trafik mavisi",
+   "nameEn": "Traffic blue",
+   "hex": "0E518D",
+   "family": "Mavi"
+  },
+  {
+   "code": "5018",
+   "name": "RAL 5018 Turkuaz mavi",
+   "nameEn": "Turquoise blue",
+   "hex": "21888F",
+   "family": "Mavi"
+  },
+  {
+   "code": "5019",
+   "name": "RAL 5019 Kapri mavisi",
+   "nameEn": "Capri blue",
+   "hex": "1A5784",
+   "family": "Mavi"
+  },
+  {
+   "code": "5020",
+   "name": "RAL 5020 Okyanus mavisi",
+   "nameEn": "Ocean blue",
+   "hex": "0B4151",
+   "family": "Mavi"
+  },
+  {
+   "code": "5021",
+   "name": "RAL 5021 Su mavisi",
+   "nameEn": "Water blue",
+   "hex": "07737A",
+   "family": "Mavi"
+  },
+  {
+   "code": "5022",
+   "name": "RAL 5022 Gece mavisi",
+   "nameEn": "Night blue",
+   "hex": "2F2A5A",
+   "family": "Mavi"
+  },
+  {
+   "code": "5023",
+   "name": "RAL 5023 Uzak mavi",
+   "nameEn": "Distant blue",
+   "hex": "4D668E",
+   "family": "Mavi"
+  },
+  {
+   "code": "5024",
+   "name": "RAL 5024 Pastel mavi",
+   "nameEn": "Pastel blue",
+   "hex": "6A93B0",
+   "family": "Mavi"
+  },
+  {
+   "code": "5025",
+   "name": "RAL 5025 İnci centiyan mavisi",
+   "nameEn": "Pearl Gentian blue",
+   "hex": "296478",
+   "family": "Mavi"
+  },
+  {
+   "code": "5026",
+   "name": "RAL 5026 İnci gece mavisi",
+   "nameEn": "Pearl night blue",
+   "hex": "102C54",
+   "family": "Mavi"
+  },
+  {
+   "code": "6000",
+   "name": "RAL 6000 Patina yeşili",
+   "nameEn": "Patina green",
+   "hex": "327662",
+   "family": "Yeşil"
+  },
+  {
+   "code": "6001",
+   "name": "RAL 6001 Zümrüt yeşili",
+   "nameEn": "Emerald green",
+   "hex": "28713E",
+   "family": "Yeşil"
+  },
+  {
+   "code": "6002",
+   "name": "RAL 6002 Yaprak yeşili",
+   "nameEn": "Leaf green",
+   "hex": "276235",
+   "family": "Yeşil"
+  },
+  {
+   "code": "6003",
+   "name": "RAL 6003 Zeytin yeşili",
+   "nameEn": "Olive green",
+   "hex": "4B573E",
+   "family": "Yeşil"
+  },
+  {
+   "code": "6004",
+   "name": "RAL 6004 Mavi yeşil",
+   "nameEn": "Blue green",
+   "hex": "0E4243",
+   "family": "Yeşil"
+  },
+  {
+   "code": "6005",
+   "name": "RAL 6005 Yosun yeşili",
+   "nameEn": "Moss green",
+   "hex": "0F4336",
+   "family": "Yeşil"
+  },
+  {
+   "code": "6006",
+   "name": "RAL 6006 Gri zeytin",
+   "nameEn": "Grey olive",
+   "hex": "40433B",
+   "family": "Yeşil"
+  },
+  {
+   "code": "6007",
+   "name": "RAL 6007 Şişe yeşili",
+   "nameEn": "Bottle green",
+   "hex": "283424",
+   "family": "Yeşil"
+  },
+  {
+   "code": "6008",
+   "name": "RAL 6008 Kahverengi yeşil",
+   "nameEn": "Brown green",
+   "hex": "35382E",
+   "family": "Yeşil"
+  },
+  {
+   "code": "6009",
+   "name": "RAL 6009 Köknar yeşili",
+   "nameEn": "Fir green",
+   "hex": "26392F",
+   "family": "Yeşil"
+  },
+  {
+   "code": "6010",
+   "name": "RAL 6010 Çimen yeşili",
+   "nameEn": "Grass green",
+   "hex": "3E753B",
+   "family": "Yeşil"
+  },
+  {
+   "code": "6011",
+   "name": "RAL 6011 Reseda yeşili",
+   "nameEn": "Reseda green",
+   "hex": "68825B",
+   "family": "Yeşil"
+  },
+  {
+   "code": "6012",
+   "name": "RAL 6012 Siyah yeşil",
+   "nameEn": "Black green",
+   "hex": "31403D",
+   "family": "Yeşil"
+  },
+  {
+   "code": "6013",
+   "name": "RAL 6013 Kamış yeşili",
+   "nameEn": "Reed green",
+   "hex": "797C5A",
+   "family": "Yeşil"
+  },
+  {
+   "code": "6014",
+   "name": "RAL 6014 Sarı zeytin",
+   "nameEn": "Yellow olive",
+   "hex": "444337",
+   "family": "Yeşil"
+  },
+  {
+   "code": "6015",
+   "name": "RAL 6015 Siyah zeytin",
+   "nameEn": "Black olive",
+   "hex": "3D403A",
+   "family": "Yeşil"
+  },
+  {
+   "code": "6016",
+   "name": "RAL 6016 Turkuaz yeşil",
+   "nameEn": "Turquoise green",
+   "hex": "026A52",
+   "family": "Yeşil"
+  },
+  {
+   "code": "6017",
+   "name": "RAL 6017 Mayıs yeşili",
+   "nameEn": "May green",
+   "hex": "468641",
+   "family": "Yeşil"
+  },
+  {
+   "code": "6018",
+   "name": "RAL 6018 Sarı yeşil",
+   "nameEn": "Yellow green",
+   "hex": "48A43F",
+   "family": "Yeşil"
+  },
+  {
+   "code": "6019",
+   "name": "RAL 6019 Pastel yeşil",
+   "nameEn": "Pastel green",
+   "hex": "B7D9B1",
+   "family": "Yeşil"
+  },
+  {
+   "code": "6020",
+   "name": "RAL 6020 Krom yeşili",
+   "nameEn": "Chrome green",
+   "hex": "354733",
+   "family": "Yeşil"
+  },
+  {
+   "code": "6021",
+   "name": "RAL 6021 Soluk yeşil",
+   "nameEn": "Pale green",
+   "hex": "86A47C",
+   "family": "Yeşil"
+  },
+  {
+   "code": "6022",
+   "name": "RAL 6022 Kahverengi zeytin",
+   "nameEn": "Olive-drab/brown olive",
+   "hex": "3E3C32",
+   "family": "Yeşil"
+  },
+  {
+   "code": "6024",
+   "name": "RAL 6024 Trafik yeşili",
+   "nameEn": "Traffic green",
+   "hex": "008754",
+   "family": "Yeşil"
+  },
+  {
+   "code": "6025",
+   "name": "RAL 6025 Eğrelti yeşili",
+   "nameEn": "Fern green",
+   "hex": "53753C",
+   "family": "Yeşil"
+  },
+  {
+   "code": "6026",
+   "name": "RAL 6026 Opal yeşili",
+   "nameEn": "Opal green",
+   "hex": "005D52",
+   "family": "Yeşil"
+  },
+  {
+   "code": "6027",
+   "name": "RAL 6027 Açık yeşil",
+   "nameEn": "Light green",
+   "hex": "81C0BB",
+   "family": "Yeşil"
+  },
+  {
+   "code": "6028",
+   "name": "RAL 6028 Çam yeşili",
+   "nameEn": "Pine green",
+   "hex": "2D5546",
+   "family": "Yeşil"
+  },
+  {
+   "code": "6029",
+   "name": "RAL 6029 Nane yeşili",
+   "nameEn": "Mint green",
+   "hex": "007243",
+   "family": "Yeşil"
+  },
+  {
+   "code": "6032",
+   "name": "RAL 6032 Sinyal yeşili",
+   "nameEn": "Signal green",
+   "hex": "0F8558",
+   "family": "Yeşil"
+  },
+  {
+   "code": "6033",
+   "name": "RAL 6033 Nane turkuazı",
+   "nameEn": "Mint turquoise",
+   "hex": "478A84",
+   "family": "Yeşil"
+  },
+  {
+   "code": "6034",
+   "name": "RAL 6034 Pastel turkuaz",
+   "nameEn": "Pastel turquoise",
+   "hex": "7FB0B2",
+   "family": "Yeşil"
+  },
+  {
+   "code": "6035",
+   "name": "RAL 6035 İnci yeşil",
+   "nameEn": "Pearl green",
+   "hex": "1B542C",
+   "family": "Yeşil"
+  },
+  {
+   "code": "6036",
+   "name": "RAL 6036 İnci opal yeşili",
+   "nameEn": "Pearl opal green",
+   "hex": "005D4C",
+   "family": "Yeşil"
+  },
+  {
+   "code": "6037",
+   "name": "RAL 6037 Saf yeşil",
+   "nameEn": "Pure green",
+   "hex": "25E712",
+   "family": "Yeşil"
+  },
+  {
+   "code": "7000",
+   "name": "RAL 7000 Sincap grisi",
+   "nameEn": "Squirrel grey",
+   "hex": "7E8B92",
+   "family": "Gri"
+  },
+  {
+   "code": "7001",
+   "name": "RAL 7001 Gümüş grisi",
+   "nameEn": "Silver grey",
+   "hex": "8F999F",
+   "family": "Gri"
+  },
+  {
+   "code": "7002",
+   "name": "RAL 7002 Zeytin grisi",
+   "nameEn": "Olive grey",
+   "hex": "817F68",
+   "family": "Gri"
+  },
+  {
+   "code": "7003",
+   "name": "RAL 7003 Yosun grisi",
+   "nameEn": "Moss grey",
+   "hex": "7A7B6D",
+   "family": "Gri"
+  },
+  {
+   "code": "7004",
+   "name": "RAL 7004 Sinyal grisi",
+   "nameEn": "Signal grey",
+   "hex": "9EA0A1",
+   "family": "Gri"
+  },
+  {
+   "code": "7005",
+   "name": "RAL 7005 Fare grisi",
+   "nameEn": "Mouse grey",
+   "hex": "6B716F",
+   "family": "Gri"
+  },
+  {
+   "code": "7006",
+   "name": "RAL 7006 Bej gri",
+   "nameEn": "Beige grey",
+   "hex": "756F61",
+   "family": "Gri"
+  },
+  {
+   "code": "7008",
+   "name": "RAL 7008 Haki gri",
+   "nameEn": "Khaki grey",
+   "hex": "746643",
+   "family": "Gri"
+  },
+  {
+   "code": "7009",
+   "name": "RAL 7009 Yeşil gri",
+   "nameEn": "Green grey",
+   "hex": "5B6259",
+   "family": "Gri"
+  },
+  {
+   "code": "7010",
+   "name": "RAL 7010 Branda grisi",
+   "nameEn": "Tarpaulin grey",
+   "hex": "575D57",
+   "family": "Gri"
+  },
+  {
+   "code": "7011",
+   "name": "RAL 7011 Demir grisi",
+   "nameEn": "Iron grey",
+   "hex": "555D61",
+   "family": "Gri"
+  },
+  {
+   "code": "7012",
+   "name": "RAL 7012 Bazalt grisi",
+   "nameEn": "Basalt grey",
+   "hex": "596163",
+   "family": "Gri"
+  },
+  {
+   "code": "7013",
+   "name": "RAL 7013 Kahverengi gri",
+   "nameEn": "Brown grey",
+   "hex": "555548",
+   "family": "Gri"
+  },
+  {
+   "code": "7015",
+   "name": "RAL 7015 Arduvaz grisi",
+   "nameEn": "Slate grey",
+   "hex": "51565C",
+   "family": "Gri"
+  },
+  {
+   "code": "7016",
+   "name": "RAL 7016 Antrasit gri",
+   "nameEn": "Anthracite grey",
+   "hex": "373F43",
+   "family": "Gri"
+  },
+  {
+   "code": "7021",
+   "name": "RAL 7021 Siyah gri",
+   "nameEn": "Black grey",
+   "hex": "2E3234",
+   "family": "Gri"
+  },
+  {
+   "code": "7022",
+   "name": "RAL 7022 Umbra grisi",
+   "nameEn": "Umbra grey",
+   "hex": "4B4D46",
+   "family": "Gri"
+  },
+  {
+   "code": "7023",
+   "name": "RAL 7023 Beton grisi",
+   "nameEn": "Concrete grey",
+   "hex": "818479",
+   "family": "Gri"
+  },
+  {
+   "code": "7024",
+   "name": "RAL 7024 Grafit grisi",
+   "nameEn": "Graphite grey",
+   "hex": "474A50",
+   "family": "Gri"
+  },
+  {
+   "code": "7026",
+   "name": "RAL 7026 Granit grisi",
+   "nameEn": "Granite grey",
+   "hex": "374447",
+   "family": "Gri"
+  },
+  {
+   "code": "7030",
+   "name": "RAL 7030 Taş grisi",
+   "nameEn": "Stone grey",
+   "hex": "939388",
+   "family": "Gri"
+  },
+  {
+   "code": "7031",
+   "name": "RAL 7031 Mavi gri",
+   "nameEn": "Blue grey",
+   "hex": "5D6970",
+   "family": "Gri"
+  },
+  {
+   "code": "7032",
+   "name": "RAL 7032 Çakıl grisi",
+   "nameEn": "Pebble grey",
+   "hex": "B9B9A8",
+   "family": "Gri"
+  },
+  {
+   "code": "7033",
+   "name": "RAL 7033 Çimento grisi",
+   "nameEn": "Cement grey",
+   "hex": "818979",
+   "family": "Gri"
+  },
+  {
+   "code": "7034",
+   "name": "RAL 7034 Sarı gri",
+   "nameEn": "Yellow grey",
+   "hex": "939176",
+   "family": "Gri"
+  },
+  {
+   "code": "7035",
+   "name": "RAL 7035 Açık gri",
+   "nameEn": "Light grey",
+   "hex": "CBD0CC",
+   "family": "Gri"
+  },
+  {
+   "code": "7036",
+   "name": "RAL 7036 Platin grisi",
+   "nameEn": "Platinum grey",
+   "hex": "9A9697",
+   "family": "Gri"
+  },
+  {
+   "code": "7037",
+   "name": "RAL 7037 Toz grisi",
+   "nameEn": "Dusty grey",
+   "hex": "7C7F7E",
+   "family": "Gri"
+  },
+  {
+   "code": "7038",
+   "name": "RAL 7038 Akik grisi",
+   "nameEn": "Agate grey",
+   "hex": "B4B8B0",
+   "family": "Gri"
+  },
+  {
+   "code": "7039",
+   "name": "RAL 7039 Kuvars grisi",
+   "nameEn": "Quartz grey",
+   "hex": "6B695F",
+   "family": "Gri"
+  },
+  {
+   "code": "7040",
+   "name": "RAL 7040 Pencere grisi",
+   "nameEn": "Window grey",
+   "hex": "9DA3A6",
+   "family": "Gri"
+  },
+  {
+   "code": "7042",
+   "name": "RAL 7042 Trafik grisi A",
+   "nameEn": "Traffic grey A",
+   "hex": "8F9695",
+   "family": "Gri"
+  },
+  {
+   "code": "7043",
+   "name": "RAL 7043 Trafik grisi B",
+   "nameEn": "Traffic grey B",
+   "hex": "4E5451",
+   "family": "Gri"
+  },
+  {
+   "code": "7044",
+   "name": "RAL 7044 İpek grisi",
+   "nameEn": "Silk grey",
+   "hex": "BDBDB2",
+   "family": "Gri"
+  },
+  {
+   "code": "7045",
+   "name": "RAL 7045 Telegri 1",
+   "nameEn": "Telegrey 1",
+   "hex": "91969A",
+   "family": "Gri"
+  },
+  {
+   "code": "7046",
+   "name": "RAL 7046 Telegri 2",
+   "nameEn": "Telegrey 2",
+   "hex": "82898E",
+   "family": "Gri"
+  },
+  {
+   "code": "7047",
+   "name": "RAL 7047 Telegri 4",
+   "nameEn": "Telegrey 4",
+   "hex": "CFD0CF",
+   "family": "Gri"
+  },
+  {
+   "code": "7048",
+   "name": "RAL 7048 İnci fare grisi",
+   "nameEn": "Pearl mouse grey",
+   "hex": "888175",
+   "family": "Gri"
+  },
+  {
+   "code": "8000",
+   "name": "RAL 8000 Yeşil kahverengi",
+   "nameEn": "Green brown",
+   "hex": "887142",
+   "family": "Kahverengi"
+  },
+  {
+   "code": "8001",
+   "name": "RAL 8001 Okr kahverengisi",
+   "nameEn": "Ochre brown",
+   "hex": "9C6B30",
+   "family": "Kahverengi"
+  },
+  {
+   "code": "8002",
+   "name": "RAL 8002 Sinyal kahverengisi",
+   "nameEn": "Signal brown",
+   "hex": "7B5141",
+   "family": "Kahverengi"
+  },
+  {
+   "code": "8003",
+   "name": "RAL 8003 Kil kahverengisi",
+   "nameEn": "Clay brown",
+   "hex": "80542F",
+   "family": "Kahverengi"
+  },
+  {
+   "code": "8004",
+   "name": "RAL 8004 Bakır kahverengisi",
+   "nameEn": "Copper brown",
+   "hex": "8F4E35",
+   "family": "Kahverengi"
+  },
+  {
+   "code": "8007",
+   "name": "RAL 8007 Geyik kahverengisi",
+   "nameEn": "Fawn brown",
+   "hex": "6F4A2F",
+   "family": "Kahverengi"
+  },
+  {
+   "code": "8008",
+   "name": "RAL 8008 Zeytin kahverengisi",
+   "nameEn": "Olive brown",
+   "hex": "6F4F28",
+   "family": "Kahverengi"
+  },
+  {
+   "code": "8011",
+   "name": "RAL 8011 Fındık kahverengisi",
+   "nameEn": "Nut brown",
+   "hex": "5A3A29",
+   "family": "Kahverengi"
+  },
+  {
+   "code": "8012",
+   "name": "RAL 8012 Kırmızı kahverengi",
+   "nameEn": "Red brown",
+   "hex": "673831",
+   "family": "Kahverengi"
+  },
+  {
+   "code": "8014",
+   "name": "RAL 8014 Sepya kahverengisi",
+   "nameEn": "Sepia brown",
+   "hex": "49392D",
+   "family": "Kahverengi"
+  },
+  {
+   "code": "8015",
+   "name": "RAL 8015 Kestane kahverengisi",
+   "nameEn": "Chestnut brown",
+   "hex": "633A34",
+   "family": "Kahverengi"
+  },
+  {
+   "code": "8016",
+   "name": "RAL 8016 Maun kahverengisi",
+   "nameEn": "Mahogany brown",
+   "hex": "4C2F26",
+   "family": "Kahverengi"
+  },
+  {
+   "code": "8017",
+   "name": "RAL 8017 Çikolata kahverengisi",
+   "nameEn": "Chocolate brown",
+   "hex": "44322D",
+   "family": "Kahverengi"
+  },
+  {
+   "code": "8019",
+   "name": "RAL 8019 Gri kahverengi",
+   "nameEn": "Grey brown",
+   "hex": "3F3A3A",
+   "family": "Kahverengi"
+  },
+  {
+   "code": "8022",
+   "name": "RAL 8022 Siyah kahverengi",
+   "nameEn": "Black brown",
+   "hex": "211F20",
+   "family": "Kahverengi"
+  },
+  {
+   "code": "8023",
+   "name": "RAL 8023 Turuncu kahverengi",
+   "nameEn": "Orange brown",
+   "hex": "A65E2F",
+   "family": "Kahverengi"
+  },
+  {
+   "code": "8024",
+   "name": "RAL 8024 Bej kahverengi",
+   "nameEn": "Beige brown",
+   "hex": "79553C",
+   "family": "Kahverengi"
+  },
+  {
+   "code": "8025",
+   "name": "RAL 8025 Soluk kahverengi",
+   "nameEn": "Pale brown",
+   "hex": "755C49",
+   "family": "Kahverengi"
+  },
+  {
+   "code": "8028",
+   "name": "RAL 8028 Toprak kahverengisi",
+   "nameEn": "Terra brown",
+   "hex": "4E3B2B",
+   "family": "Kahverengi"
+  },
+  {
+   "code": "8029",
+   "name": "RAL 8029 İnci bakır",
+   "nameEn": "Pearl copper",
+   "hex": "773C27",
+   "family": "Kahverengi"
+  },
+  {
+   "code": "9001",
+   "name": "RAL 9001 Krem",
+   "nameEn": "Cream",
+   "hex": "EFEBDC",
+   "family": "Beyaz ve siyah"
+  },
+  {
+   "code": "9002",
+   "name": "RAL 9002 Gri beyaz",
+   "nameEn": "Grey white",
+   "hex": "DDDED4",
+   "family": "Beyaz ve siyah"
+  },
+  {
+   "code": "9003",
+   "name": "RAL 9003 Sinyal beyazı",
+   "nameEn": "Signal white",
+   "hex": "F4F8F4",
+   "family": "Beyaz ve siyah"
+  },
+  {
+   "code": "9004",
+   "name": "RAL 9004 Sinyal siyahı",
+   "nameEn": "Signal black",
+   "hex": "2E3032",
+   "family": "Beyaz ve siyah"
+  },
+  {
+   "code": "9005",
+   "name": "RAL 9005 Derin siyah",
+   "nameEn": "Jet black",
+   "hex": "0A0A0D",
+   "family": "Beyaz ve siyah"
+  },
+  {
+   "code": "9006",
+   "name": "RAL 9006 Beyaz alüminyum",
+   "nameEn": "White aluminium",
+   "hex": "A5A8A6",
+   "family": "Beyaz ve siyah"
+  },
+  {
+   "code": "9007",
+   "name": "RAL 9007 Gri alüminyum",
+   "nameEn": "Grey aluminium",
+   "hex": "8F8F8C",
+   "family": "Beyaz ve siyah"
+  },
+  {
+   "code": "9010",
+   "name": "RAL 9010 Saf beyaz",
+   "nameEn": "Pure white",
+   "hex": "F7F9EF",
+   "family": "Beyaz ve siyah"
+  },
+  {
+   "code": "9011",
+   "name": "RAL 9011 Grafit siyahı",
+   "nameEn": "Graphite black",
+   "hex": "1C1C1C",
+   "family": "Beyaz ve siyah"
+  },
+  {
+   "code": "9012",
+   "name": "RAL 9012 Temiz oda beyazı",
+   "nameEn": "Clean room white",
+   "hex": "FFFDE6",
+   "family": "Beyaz ve siyah"
+  },
+  {
+   "code": "9016",
+   "name": "RAL 9016 Trafik beyazı",
+   "nameEn": "Traffic white",
+   "hex": "F7FBF5",
+   "family": "Beyaz ve siyah"
+  },
+  {
+   "code": "9017",
+   "name": "RAL 9017 Trafik siyahı",
+   "nameEn": "Traffic black",
+   "hex": "2A2D2F",
+   "family": "Beyaz ve siyah"
+  },
+  {
+   "code": "9018",
+   "name": "RAL 9018 Papirüs beyazı",
+   "nameEn": "Papyrus white",
+   "hex": "CFD3CD",
+   "family": "Beyaz ve siyah"
+  },
+  {
+   "code": "9022",
+   "name": "RAL 9022 İnci açık gri",
+   "nameEn": "Pearl light grey",
+   "hex": "858583",
+   "family": "Beyaz ve siyah"
+  },
+  {
+   "code": "9023",
+   "name": "RAL 9023 İnci koyu gri",
+   "nameEn": "Pearl dark grey",
+   "hex": "7E8182",
+   "family": "Beyaz ve siyah"
+  }
+ ]
+}
