@@ -1,13 +1,12 @@
 "use client";
 
 import Link from "next/link";
-import { useSyncExternalStore, useState } from "react";
-
-const KEY = "bu-consent";
+import { useEffect, useSyncExternalStore, useState } from "react";
+import { CONSENT_KEY } from "@/lib/consent";
 
 function readConsent(): string | null {
   try {
-    return localStorage.getItem(KEY);
+    return localStorage.getItem(CONSENT_KEY);
   } catch {
     return "unavailable";
   }
@@ -15,15 +14,35 @@ function readConsent(): string | null {
 
 const subscribe = () => () => {};
 
-/** Çerez onayı — yalnızca analiz/reklam etiketleri etkinse gösterilir. */
+/** Bandı açan ilk kullanıcı etkileşimleri */
+const FIRST_INPUT = ["pointerdown", "keydown", "scroll", "touchstart"] as const;
+
+/**
+ * Çerez onayı — yalnızca analiz/reklam etiketleri etkinse gösterilir.
+ * Ziyaretçinin ilk etkileşiminde (kaydırma, dokunma, tuş) açılır: tarayıcı LCP ölçümünü ilk
+ * etkileşimde bitirdiği için bant hiçbir zaman LCP öğesi olmaz. Açılışta gösterilseydi ilk
+ * karede çizilmeyen en büyük öğe olarak LCP'yi ~3 sn'ye çekiyordu. Onay zaten etkileşim
+ * gerektirdiğinden ölçümde kayıp yoktur; o zamana kadar Consent Mode "reddedildi"dir.
+ */
 export function ConsentBanner() {
   const stored = useSyncExternalStore(subscribe, readConsent, () => "ssr");
+  const [interacted, setInteracted] = useState(false);
   const [dismissed, setDismissed] = useState(false);
-  if (dismissed || stored !== null) return null;
+
+  useEffect(() => {
+    if (stored !== null) return;
+    const open = () => setInteracted(true);
+    for (const e of FIRST_INPUT) window.addEventListener(e, open, { once: true, passive: true });
+    return () => {
+      for (const e of FIRST_INPUT) window.removeEventListener(e, open);
+    };
+  }, [stored]);
+
+  if (dismissed || stored !== null || !interacted) return null;
 
   function decide(granted: boolean) {
     try {
-      localStorage.setItem(KEY, granted ? "granted" : "denied");
+      localStorage.setItem(CONSENT_KEY, granted ? "granted" : "denied");
     } catch {}
     const w = window as unknown as { gtag?: (...args: unknown[]) => void };
     if (granted && typeof w.gtag === "function") {

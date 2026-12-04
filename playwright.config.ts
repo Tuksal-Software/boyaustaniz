@@ -17,6 +17,12 @@ export default defineConfig({
     baseURL,
     trace: "retain-on-failure",
     locale: "tr-TR",
+    // Çerez bandı tıklamaları kapatmasın: ziyaretçi daha önce "Reddet" demiş gibi başlar.
+    // Bandın kendisi consent.spec.ts'te boş depolamayla test edilir.
+    storageState: {
+      cookies: [],
+      origins: [{ origin: new URL(baseURL).origin, localStorage: [{ name: "bu-consent", value: "denied" }] }],
+    },
   },
   projects: [
     { name: "desktop", use: { ...devices["Desktop Chrome"], viewport: { width: 1440, height: 900 } } },

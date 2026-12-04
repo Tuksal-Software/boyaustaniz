@@ -22,7 +22,7 @@ test.describe("gezinme", () => {
     test.skip(!isMobile, "yalnızca mobil");
     await page.goto("/");
     await page.getByRole("button", { name: /Menü/ }).click();
-    const dialog = page.getByRole("dialog");
+    const dialog = page.getByRole("dialog", { name: "Site menüsü" });
     await expect(dialog).toBeVisible();
     await page.keyboard.press("Escape");
     await expect(dialog).toBeHidden();

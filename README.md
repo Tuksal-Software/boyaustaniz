@@ -91,7 +91,7 @@ Bilinmeyen adresler `src/proxy.ts` ile gerçek **404** durum koduyla döner.
 
 ## Ölçümleme
 
-`NEXT_PUBLIC_GTM_ID` tanımlıysa Google Tag Manager yüklenir (Consent Mode v2, varsayılan reddedildi). `dataLayer`'a gönderilen olaylar:
+Google Tag Manager kapsayıcısı `GTM-TMTV6249` tüm sayfalarda yüklenir (`src/components/analytics.tsx`; `NEXT_PUBLIC_GTM_ID` ile değiştirilebilir). Consent Mode v2 açıktır: varsayılan "reddedildi", ziyaretçi çerez bandında "Kabul et" derse güncellenir. Bant LCP'yi bozmasın diye ilk etkileşimde (kaydırma/dokunma/tuş) açılır. `dataLayer`'a gönderilen olaylar:
 
 `phone_click`, `whatsapp_click` (her ikisinde `placement`: dock, header, hero, color-panel…), `calculator_start`, `calculator_estimate`, `color_whatsapp` (renk deneme aracında `placement: visualizer`), `visualizer_photo` (`source`: upload/sample), `visualizer_select`, `visualizer_download`, `visualizer_share`, `lead_submit`.
 
