@@ -16,7 +16,19 @@ export default function Page() {
   const cards = [
     { icon: IconPhone, title: "Hemen arayın", value: site.phone.display, href: telHref, note: "En hızlı yol: ücretsiz keşif ve danışma", placement: "contact-phone" },
     { icon: IconWhatsApp, title: "WhatsApp", value: "Mesaj ve fotoğraf gönderin", href: whatsappHref(), note: "Fotoğrafla fiyat aralığı", placement: "contact-wa", external: true },
-    { icon: IconMail, title: "E-posta", value: site.email, href: `mailto:${site.email}`, note: "Kurumsal teklif talepleri" },
+    {
+      icon: IconMail,
+      title: "E-posta",
+      // Dar ekranda adres "@" işaretinden kırılsın; kesilmesin (… ile) ve sayfayı yana kaydırmasın
+      value: (
+        <>
+          {site.email.split("@")[0]}@<wbr />
+          {site.email.split("@")[1]}
+        </>
+      ),
+      href: `mailto:${site.email}`,
+      note: "Kurumsal teklif talepleri",
+    },
   ];
   return (
     <>
@@ -27,7 +39,7 @@ export default function Page() {
         size="md"
       />
       <Section tone="white" labelledBy="contact-title" className="pt-12! sm:pt-16!">
-        <div className="container-x grid gap-12 lg:grid-cols-12">
+        <div className="container-x grid grid-cols-1 gap-12 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <h2 id="contact-title" className="sr-only">
               İletişim bilgileri
@@ -39,14 +51,14 @@ export default function Page() {
                     href={href}
                     data-placement={placement}
                     {...(external ? { target: "_blank", rel: "noopener" } : {})}
-                    className="group flex items-center gap-4 rounded-2xl bg-paper p-5 transition-colors hover:bg-paper-2"
+                    className="group flex items-center gap-3 rounded-2xl bg-paper p-4 transition-colors hover:bg-paper-2 sm:gap-4 sm:p-5"
                   >
                     <span className="grid size-12 flex-none place-items-center rounded-xl bg-ink text-tape">
                       <Icon size={24} />
                     </span>
                     <span className="min-w-0">
                       <span className="block text-[0.8125rem] font-semibold tracking-[0.12em] text-ink-40 uppercase">{title}</span>
-                      <span className="tabular block truncate text-[1.1875rem] font-semibold group-hover:text-brand">{value}</span>
+                      <span className="tabular block text-[1.1875rem] font-semibold break-words group-hover:text-brand">{value}</span>
                       <span className="block text-[0.875rem] text-ink-60">{note}</span>
                     </span>
                   </a>

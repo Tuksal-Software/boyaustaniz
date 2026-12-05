@@ -32,7 +32,7 @@ export const servicePhotos: Record<ServiceSlug, Photo> = {
   "daire-boyama": { src: daire, alt: "Uzun saplı ruloyla daire duvarını boyayan boya ustası" },
   "tek-oda-ve-vurgu-duvari": { src: tekOda, alt: "Duvarları maviye boyanmış, balkon kapılı boş oda" },
   "kapi-kasa-supurgelik-boyama": { src: kapi, alt: "Ahşap yüzeye fırçayla beyaz boya sürülüyor" },
-  "mutfak-dolabi-boyama": { src: mutfak, alt: "Yeşile boyanmış ahşap mutfak dolabı çekmeceleri" },
+  "mutfak-dolabi-boyama": { src: mutfak, alt: "Petrol yeşiline boyanmış mutfak dolapları ve ada" },
   "dis-cephe-boyama": { src: disCephe, alt: "İple asılı usta, sarı bina cephesini boyuyor" },
   "apartman-merdiven-boyama": { src: merdiven, alt: "Duvarları beyaz boyalı apartman merdiven boşluğu" },
   "ofis-boyama": { src: ofis, alt: "Bir duvarı koyu maviye boyanmış ofis odası" },
@@ -48,7 +48,7 @@ export const categoryPhotos: Record<CategorySlug, Photo> = {
 
 /** "Önce koruma. Sonra boya." adımları (sırası content/home protectionSteps ile aynı) */
 export const protectionPhotos: Photo[] = [
-  { src: ortme, alt: "Eşyaları toplanmış, zemini örtülmüş, boyaya hazır oda" },
+  { src: ortme, alt: "Eşyaları boşaltılmış, zemini örtülüp kenarı bantlanmış, boyaya hazır oda" },
   { src: zemin, alt: "Parke üzerine serilmiş koruma örtüsü ve boya malzemeleri" },
   { src: maskeleme, alt: "Süpürgelik kenarına maskeleme bandı yapıştırılıyor" },
   { src: teslim, alt: "Boyası bitmiş, temizlenmiş aydınlık oda" },

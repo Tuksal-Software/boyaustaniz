@@ -100,7 +100,14 @@ export function encodeState(service: ServiceSlug, input: JobInput, district?: st
   return p.toString();
 }
 
-export function decodeState(params: URLSearchParams): {
+/**
+ * `fallback`: adreste `hizmet` yoksa parametreler bu hizmete göre okunur
+ * (hizmet sayfasında ör. /ev-boyama/daire-boyama?furnished=0).
+ */
+export function decodeState(
+  params: URLSearchParams,
+  fallback?: ServiceSlug,
+): {
   service?: ServiceSlug;
   input?: JobInput;
   district?: string;
@@ -122,7 +129,7 @@ export function decodeState(params: URLSearchParams): {
       ? legacy.slug
       : preset
         ? "daire-boyama"
-        : undefined;
+        : fallback;
   if (!service) return out;
   out.service = service;
 

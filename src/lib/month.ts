@@ -53,8 +53,3 @@ export function istanbulMonthIso(date: Date): string {
 export function buildMonthLabel(): string | null {
   return labelFromIso(process.env.NEXT_PUBLIC_BUILD_MONTH);
 }
-
-/** Derleme yılı (sayfa başlıkları gibi sunucuda sabit kalan metinler için) */
-export function buildYear(): string {
-  return (process.env.NEXT_PUBLIC_BUILD_MONTH ?? "").slice(0, 4) || "2026";
-}

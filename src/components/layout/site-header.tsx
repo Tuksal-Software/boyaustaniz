@@ -33,13 +33,13 @@ export function SiteHeader() {
             <a
               href={telHref}
               data-placement="header"
-              className="group inline-flex h-12 items-center gap-2.5 rounded-xl px-1.5 text-ink transition-colors hover:bg-tape-100 xl:pr-3"
+              className="group inline-flex h-12 items-center gap-2.5 rounded-xl px-1.5 text-ink transition-colors hover:bg-tape-100 min-[1140px]:pr-3"
             >
               <span className="grid size-9 flex-none place-items-center rounded-full bg-tape transition-transform group-hover:scale-105">
                 <IconPhone size={18} />
               </span>
-              {/* Dar masaüstünde menü sığsın diye yalnızca simge; çağrı + numara xl'den itibaren görünür */}
-              <span className="sr-only text-left leading-tight xl:not-sr-only xl:block">
+              {/* Dar masaüstünde menü sığsın diye yalnızca simge; çağrı + numara 1140 px'ten itibaren görünür */}
+              <span className="sr-only text-left leading-tight min-[1140px]:not-sr-only min-[1140px]:block">
                 <span className="block text-[0.8125rem] font-semibold text-brand">{callCta.short}</span>
                 <span className="tabular block text-[0.9375rem] font-bold">{site.phone.display}</span>
               </span>

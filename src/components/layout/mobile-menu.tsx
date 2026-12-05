@@ -37,7 +37,8 @@ export function MobileMenu() {
         className="inline-flex h-11 items-center gap-2 rounded-lg bg-ink px-3.5 text-[0.9375rem] font-medium text-white"
       >
         <IconMenu size={20} />
-        Menü
+        {/* 360 px'ten dar ekranda logo ile sığsın diye yalnızca simge (ad ekran okuyucuda kalır) */}
+        <span className="max-[359px]:sr-only">Menü</span>
       </button>
 
       <dialog
@@ -131,7 +132,7 @@ export function MobileMenu() {
               <p className="mt-1 text-sm text-white/70">{site.hours.label}</p>
               <div className="mt-4 grid grid-cols-2 gap-2.5">
                 <a href={telHref} data-placement="menu" className="btn btn-tape btn-sm">
-                  <IconPhone size={18} /> Hemen ara
+                  <IconPhone size={18} /> Hemen arayın
                 </a>
                 <a
                   href={whatsappHref()}

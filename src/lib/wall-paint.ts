@@ -386,6 +386,15 @@ export type Seed = { x: number; y: number; include: boolean };
  * `keepUnreached`: hiçbir tohumun ulaşamadığı (ayrık) parçalar atılmaz, olduğu gibi kalır.
  */
 export function geodesicSplit(an: Analysis, region: Uint8Array, seeds: Seed[], keepUnreached = false): Uint8Array {
+  const owner = geodesicOwners(an, region, seeds);
+  const n = an.w * an.h;
+  const out = new Uint8Array(n);
+  for (let i = 0; i < n; i++) out[i] = owner[i] === 1 || (keepUnreached && region[i] && !owner[i]) ? 1 : 0;
+  return cleanMask(out, an.w, an.h);
+}
+
+/** Bölge pikselleri en yakın (kenar ağırlıklı) tohuma göre: 0 ulaşılmadı, 1 dahil, 2 hariç */
+function geodesicOwners(an: Analysis, region: Uint8Array, seeds: Seed[]): Uint8Array {
   const { w, h, grad } = an;
   const n = w * h;
   const owner = new Uint8Array(n); // 0: yok, 1: dahil, 2: hariç
@@ -447,10 +456,86 @@ export function geodesicSplit(an: Analysis, region: Uint8Array, seeds: Seed[], k
     if (p >= w && region[p - w] && !owner[p - w]) push(p - w, d + cost(p - w), o);
     if (p < n - w && region[p + w] && !owner[p + w]) push(p + w, d + cost(p + w), o);
   }
+  return owner;
+}
 
-  const out = new Uint8Array(n);
-  for (let i = 0; i < n; i++) out[i] = owner[i] === 1 || (keepUnreached && region[i] && !owner[i]) ? 1 : 0;
-  return cleanMask(out, w, h);
+/** Bölgede (x, y) noktasını içeren 4-bağlı parça */
+export function connectedComponent(region: Uint8Array, w: number, h: number, x: number, y: number): Uint8Array {
+  const out = new Uint8Array(w * h);
+  const start = Math.round(y) * w + Math.round(x);
+  if (start < 0 || start >= w * h || !region[start]) return out;
+  const stack = [start];
+  out[start] = 1;
+  while (stack.length) {
+    const p = stack.pop()!;
+    const px = p % w;
+    for (const q of [px > 0 ? p - 1 : -1, px < w - 1 ? p + 1 : -1, p >= w ? p - w : -1, p < w * h - w ? p + w : -1]) {
+      if (q >= 0 && region[q] && !out[q]) {
+        out[q] = 1;
+        stack.push(q);
+      }
+    }
+  }
+  return out;
+}
+
+/**
+ * Dahil/hariç sınırının bir kenara (köşe, tavan çizgisi, pervaz) oturup oturmadığı:
+ * sınır boyunca gradyanın medyanı, bölgenin kendi dokusunun (gürültü) belirgin üstündeyse kenardır.
+ * Sınır yoksa (hariç dokunuşu ayrı bir parçadaysa) bölme zaten temizdir: true.
+ */
+export function splitFollowsEdge(an: Analysis, region: Uint8Array, owner: Uint8Array): boolean {
+  const { w, h, grad } = an;
+  const n = w * h;
+  const boundary: number[] = [];
+  const inside: number[] = [];
+  for (let i = 0; i < n; i++) {
+    if (!region[i]) continue;
+    if ((i & 7) === 0) inside.push(grad[i]);
+    if (owner[i] !== 2) continue;
+    const x = i % w;
+    for (const q of [x > 0 ? i - 1 : -1, x < w - 1 ? i + 1 : -1, i >= w ? i - w : -1, i < n - w ? i + w : -1]) {
+      if (q >= 0 && owner[q] === 1) boundary.push(Math.max(grad[i], grad[q]));
+    }
+  }
+  if (!boundary.length) return true;
+  const median = (a: number[]) => a.sort((x, y) => x - y)[a.length >> 1] ?? 0;
+  return median(boundary) >= Math.max(EDGE_MIN, 2 * median(inside));
+}
+
+/** Kenar sayılacak en düşük gradyan (Lab birim/piksel): düz duvar gürültüsü ~0,3–0,4, zayıf köşe çizgisi ~0,8+ */
+const EDGE_MIN = 0.6;
+
+/** Boyama dokunuşuna bu kadar yakın (görüntü köşegeninin oranı) bir dokunuş "aynı yere tekrar dokunma" sayılır */
+export const UNDO_RADIUS = 0.07;
+
+/**
+ * Boyalı bölgeden dokunulan yeri çıkarır.
+ * - Dokunuşla boyama dokunuşları arasında gerçek bir kenar varsa (taşma: tavan, kapı, komşu duvar)
+ *   yalnızca o tarafı çıkarır; sınır kenara oturur.
+ * - Kenar yoksa ve dokunuş bir boyama dokunuşunun hemen yanındaysa ("aynı yere tekrar dokundu")
+ *   dokunulan bağlı boyalı parçanın tamamını çıkarır (`whole`): düz bir duvarı ortadan ikiye bölen
+ *   bir kesik yerine boyama geri alınır. O parçadaki boyama dokunuşları artık geçersizdir.
+ * - Kenar yoksa ve dokunuş uzaktaysa en yakın dokunuşa göre böler (beyaz duvar–beyaz tavan gibi
+ *   köşenin fotoğrafta neredeyse görünmediği durumlar; kullanıcı taşan yere dokunarak düzeltir).
+ */
+export function removeAt(an: Analysis, region: Uint8Array, includes: Seed[], at: Seed): { labels: Uint8Array; whole: Uint8Array | null } {
+  const { w, h } = an;
+  const owner = geodesicOwners(an, region, [...includes, { ...at, include: false }]);
+  const radius = UNDO_RADIUS * Math.hypot(w, h);
+  const nearPaintTap = includes.some((s) => Math.hypot(s.x - at.x, s.y - at.y) <= radius);
+  // Tam aynı noktaya dokunulduysa hariç tarafına hiç piksel düşmez (boyama tohumu orayı önce almıştır):
+  // bu da "aynı yere tekrar dokunma"dır, bölünecek bir şey yok
+  const excludeReached = owner.includes(2);
+  if (!nearPaintTap || (excludeReached && splitFollowsEdge(an, region, owner))) {
+    const out = new Uint8Array(w * h);
+    for (let i = 0; i < out.length; i++) out[i] = owner[i] === 1 || (region[i] && !owner[i]) ? 1 : 0;
+    return { labels: cleanMask(out, w, h), whole: null };
+  }
+  const part = connectedComponent(region, w, h, at.x, at.y);
+  const labels = region.slice();
+  for (let i = 0; i < labels.length; i++) if (part[i]) labels[i] = 0;
+  return { labels, whole: part };
 }
 
 // ---------------------------------------------------------------------------

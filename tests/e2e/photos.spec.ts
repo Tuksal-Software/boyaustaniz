@@ -56,7 +56,7 @@ test("ana sayfa: her hizmet kartında ve koruma adımında konuya özel fotoğra
 
 const PAGES: { path: string; file: string; alt: RegExp }[] = [
   { path: "/ev-boyama/daire-boyama", file: "daire-boyama", alt: /boya ustası/i },
-  { path: "/ev-boyama/mutfak-dolabi-boyama", file: "mutfak-dolabi-boyama", alt: /mutfak dolabı/i },
+  { path: "/ev-boyama/mutfak-dolabi-boyama", file: "mutfak-dolabi-boyama", alt: /mutfak dolap/i },
   { path: "/bina-boyama/dis-cephe-boyama", file: "dis-cephe-boyama", alt: /cephe/i },
   { path: "/is-yeri-boyama/kafe-restoran-boyama", file: "kafe-restoran-boyama", alt: /kafe/i },
   { path: "/bina-boyama", file: "bina-boyama", alt: /bina duvarını/i },

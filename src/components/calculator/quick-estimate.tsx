@@ -1,10 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { getCatalogService, type ServiceSlug } from "@/content/catalog";
 import { estimate, formatTL, homePresets, type JobInput } from "@/lib/pricing";
-import { encodeState, inputForService } from "@/lib/calculator-state";
+import { decodeState, encodeState, inputForService } from "@/lib/calculator-state";
 import { track } from "@/lib/track";
 import { IconArrowRight } from "@/components/icons";
 import { BrandField, ScheduleField, SizeFields } from "./job-fields";
@@ -18,13 +18,24 @@ export function QuickEstimate({
   service = "daire-boyama",
   district,
   className = "",
+  readUrl = false,
 }: {
   service?: ServiceSlug;
   /** İlçe slug'ı: ayrıntılı hesaplayıcıya taşınır */
   district?: string;
   className?: string;
+  /** Adresteki bu hizmete ait seçimleri oku (hizmet sayfası, ör. ?furnished=0) */
+  readUrl?: boolean;
 }) {
   const [input, setInput] = useState<JobInput>(() => inputForService(service));
+
+  useEffect(() => {
+    if (!readUrl) return;
+    const s = decodeState(new URLSearchParams(window.location.search), service);
+    // Adres çubuğu dış bir kaynaktır; yalnızca ilk yüklemede okunur (sayfadaki hesaplayıcıyla aynı başlangıç)
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    if (s.service === service && s.input) setInput(s.input);
+  }, [readUrl, service]);
   const [touched, setTouched] = useState(false);
   const est = useMemo(() => estimate(input), [input]);
   const svc = getCatalogService(service)!;
@@ -86,7 +97,7 @@ export function QuickEstimate({
       <Link href={href} className="btn btn-primary mt-4 w-full">
         Detaylı hesapla <IconArrowRight size={20} />
       </Link>
-      <p className="mt-2.5 text-center text-[0.8125rem] text-ink-60">Telefon numarası sormadan, anında.</p>
+      <p className="mt-2.5 text-center text-[0.8125rem] text-ink-60">Telefon numaranızı sormadan, anında.</p>
     </div>
   );
 }

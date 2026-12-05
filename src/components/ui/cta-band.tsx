@@ -27,7 +27,7 @@ export function CtaBand({
           </Link>
           <div className="grid grid-cols-2 gap-3">
             <a href={telHref} data-placement="cta-band" className="btn btn-ghost w-full">
-              <IconPhone size={20} /> Hemen ara
+              <IconPhone size={20} /> Hemen arayın
             </a>
             <a
               href={whatsappHref(whatsappMessage)}

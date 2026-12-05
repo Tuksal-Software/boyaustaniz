@@ -7,6 +7,7 @@ import logoStack from "../../../public/brand/logo-iki-satir-beyaz.png";
 type Props = {
   variant?: "light" | "dark" | "stack-white";
   className?: string;
+  /** Ekranın üstündeki logo: tembel yükleme kapalı (LCP öğesi olmadığı için önyükleme yok) */
   priority?: boolean;
   /** Görüntüleme yüksekliği (px). Genişlik orana göre hesaplanır. */
   height?: number;
@@ -22,8 +23,8 @@ export function Logo({ variant = "light", className, priority, height = 32, href
       alt="Boya Ustanız"
       width={width}
       height={height}
-      priority={priority}
-      sizes={`${width}px`}
+      // Sabit boyutlu: `sizes` verilmez, Next 1x/2x üretir (16 genişlikli gereksiz srcset yerine)
+      loading={priority ? "eager" : undefined}
       className="block h-auto max-w-full"
       style={{ width, height: "auto" }}
     />

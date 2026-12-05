@@ -37,12 +37,14 @@ npm run dev                   # http://localhost:3000
 | `npm run test:e2e` | Playwright: 20 ana sayfanın açılışı + konsol hatası + yatay taşma, sabit Ara/WhatsApp, hesaplayıcı, form, renk kartelası, renk deneme aracı (örnek odada renge dokun → duvar boyanır, eşyalar değişmez; kendi fotoğrafında dokun → boya / boyalıya dokun → çıkar → baştan başla → kaydet), menüler, 404, erişilebilirlik (axe, WCAG 2.2 AA) — masaüstü ve mobil |
 | `npm run test:seo` | Sitemap'teki tüm adresleri tarar: 200, tekil title/açıklama, kanonik, tek H1, JSON-LD, kırık iç bağlantı, görsel alt metni, og:image |
 | `npm run test:html` | 27 temsilî sayfanın HTML'ini html-validate ile denetler |
-| `npm run lighthouse` | 7 sayfa × mobil/masaüstü Lighthouse; eşikler: performans 90, diğerleri 95 |
+| `npm run lighthouse` | 9 sayfa × mobil/masaüstü Lighthouse (masaüstünde Lighthouse'un resmî masaüstü ön ayarı, PageSpeed Insights ile aynı); eşikler: performans 90, diğerleri 95 |
 | `npm run check` | Hepsi sırayla (typecheck → lint → birim → build → e2e → SEO + HTML) |
 | `npm run check:perf` | Production sunucusunu açıp Lighthouse çalıştırır |
 | `npm run build:colors` | `data/colors/*.json` kartela verisinden `public/data/colors/` ve `src/content/colors-summary.ts` üretir |
 
 `test:seo`, `test:html` ve `lighthouse` çalışan bir production sunucusu bekler (varsayılan `http://localhost:3200`); `scripts/with-server.mjs` bunu otomatik açıp kapatır.
+
+Uçtan uca testler form talebi gönderir; talepler gerçek e-postaya gitmesin diye Playwright sunucuyu kendisi `LEAD_DEV_LOG=1` ile başlatır (port doluysa hata verir). Açık bir sunucuyu kullanmak için `E2E_REUSE=1` verin; o sunucu da `LEAD_DEV_LOG=1` ile başlatılmış olmalı. `E2E_BASE_URL` ile dış bir adrese karşı çalıştırıldığında tam gönderim testi atlanır.
 
 Görsel QA yardımcıları: `scripts/shots.mjs` (tam sayfa ekran görüntüsü), `scripts/shot-el.mjs` (tek öğe), `scripts/find-overflow.mjs` (mobilde yatay taşmaya yol açan öğeyi bulur), `scripts/split.mjs` / `scripts/montage.mjs` (uzun görüntüleri bölme/birleştirme), `scripts/visualizer-tune.mjs` (renk deneme algoritmasını gerçek bir fotoğrafta dener: `NODE_NO_WARNINGS=1 node scripts/visualizer-tune.mjs oda.jpg cikti.jpg 6C7C98 0.5 0.3,0.4 -0.5,0.05` — `x,y` dokunuş oranı, `-` hariç tut).
 
@@ -52,7 +54,7 @@ Görsel QA yardımcıları: `scripts/shots.mjs` (tam sayfa ekran görüntüsü),
 |---|---|
 | `/` | Ana sayfa: hero (maskeleme/örtü/temiz teslim), söz, hizmetler, koruma düzeni, hızlı fiyat, süreç, kurumsal, kartela, Instagram, ilçeler, SSS |
 | `/ev-boyama`, `/bina-boyama`, `/is-yeri-boyama` | Kategori sayfaları |
-| `/{kategori}/{hizmet}` | 10 hizmet açılış sayfası (eşyalı, boş, tek oda, kapı-kasa-süpürgelik, mutfak dolabı, dış cephe, merdiven, ofis, mağaza, kafe-restoran). İş yeri sayfalarında **mesai dışı/hafta sonu** ve **faturalı/sözleşmeli** vurgusu |
+| `/{kategori}/{hizmet}` | 9 hizmet açılış sayfası (daire/ev — eşyalı ya da boş, tek oda, kapı-kasa-süpürgelik, mutfak dolabı, dış cephe, merdiven, ofis, mağaza, kafe-restoran). İş yeri sayfalarında **mesai dışı/hafta sonu** ve **faturalı/sözleşmeli** vurgusu |
 | `/fiyat-hesapla` | Ayrıntılı fiyat hesaplayıcı (kalem kalem, litre/usta/gün, paylaşılabilir bağlantı, WhatsApp'a gönder) + fiyat tablosu |
 | `/renk-kartelasi` | Filli Boya 1.284 iç / 522 dış, Permolit ve 209 RAL kodu — ana renge dokun, ara tonları gör, odada önizle, "Kendi odanızda deneyin", WhatsApp'tan gönder |
 | `/renk-dene` | **Renk deneme aracı**: oda fotoğrafı yükle, duvara dokun, kartela rengi ya da RAL kodu uygula (bkz. aşağıda) |
@@ -83,10 +85,10 @@ Bilinmeyen adresler `src/proxy.ts` ile gerçek **404** durum koduyla döner.
 
 - Fotoğraf **tarayıcıda** işlenir; sunucuya gönderilmez, depolanmaz (KVKK açısından veri işleme yok). Yapay zekâ modeli ya da dış servis kullanılmaz.
 - **Örnek oda** (varsayılan): sayfa açılınca örnek oda gelir; kullanıcı yalnızca renge dokunur, duvarlar anında boyanır. Duvarlar önceden elle ayıklanmış bir kapsama haritasından gelir (`public/visualizer/ornek-oda-duvar.png`, 0–255 gri, fotoğrafla aynı boyut); tavan, tablo, TV, lamba ve koltuk boyanmaz. Fotoğraf `public/visualizer/ornek-oda.jpg` (Pexels #7587735, Pexels lisansı: ücretsiz ticari kullanım, atıf gerekmez). Fotoğrafı değiştirirseniz maskeyi de aynı boyutta yeniden üretin.
-- **Kendi fotoğrafı**: "Kendi odanızla deneyin" → boş yere dokunmak o duvarı boyar (Lab renk uzayında bölge büyütme, kenar engeli), boyanmış yere dokunmak orayı çıkarır (kenar ağırlıklı jeodezik ayırma; sınır en belirgin köşeye oturur), "Baştan başla" sıfırlar. Araç çubuğu, fırça/silgi, seçim payı ve önce/sonra yoktur (müşteri revizesi: sade kullanım). Algoritma `src/lib/wall-paint.ts`; boyamada fotoğrafın ışık-gölge haritası korunur (doğrusal ışıkta çarpım). 1.100–1.400 px'te dokunuş başına ~0,1 sn.
+- **Kendi fotoğrafı**: "Kendi odanızla deneyin" → boş yere dokunmak o duvarı boyar (Lab renk uzayında bölge büyütme, kenar engeli), boyanmış yere dokunmak orayı çıkarır (kenar ağırlıklı jeodezik ayırma; sınır en belirgin köşeye oturur). Boyadığı noktaya (çapraz uzunluğun %7'si içinde) tekrar dokunmak o boyamayı tümden geri alır; yalnızca sınır gerçek bir kenara oturuyorsa (ör. taşan tavan) bölme yapılır. "Baştan başla" sıfırlar. Araç çubuğu, fırça/silgi, seçim payı ve önce/sonra yoktur (müşteri revizesi: sade kullanım). Algoritma `src/lib/wall-paint.ts`; boyamada fotoğrafın ışık-gölge haritası korunur (doğrusal ışıkta çarpım). 1.100–1.400 px'te dokunuş başına ~0,1 sn.
 - Çıktı: alt bandında renk adı/kodu, site ve telefon bulunan JPEG ("Görseli kaydet", destekleyen telefonlarda "Paylaş"); "Rengi WhatsApp'tan gönder" renk kodunu hazır mesaja yazar.
 - Kartelada seçilen renk `/renk-dene?set=ral-klasik&hex=6C7C98&ad=…` bağlantısıyla araca taşınır ve örnek odaya hemen uygulanır.
-- Sınırlar: kendi fotoğrafında beyaz duvar–beyaz tavan gibi neredeyse aynı renkteki yüzeyler tek dokunuşta birlikte seçilebilir (taşan yere dokunarak ayrılır); desenli duvar kâğıdı, çok karanlık ya da bulanık fotoğraflarda sonuç kusurlu olabilir. Ekrandaki RAL ve kartela renkleri yaklaşıktır.
+- Sınırlar: kendi fotoğrafında beyaz duvar–beyaz tavan gibi neredeyse aynı renkteki yüzeyler tek dokunuşta birlikte seçilebilir (taşan yere dokunarak ayrılır; tavan çok parçalıysa birkaç dokunuş gerekebilir, en kolayı "Baştan başla"); desenli duvar kâğıdı, çok karanlık ya da bulanık fotoğraflarda sonuç kusurlu olabilir. Ekrandaki RAL ve kartela renkleri yaklaşıktır.
 - RAL verisi: `data/colors/ral.json` (RAL Classic, fosforlu tonlar hariç 209 renk, Türkçe adlar).
 
 ## Ölçümleme
@@ -113,7 +115,7 @@ Her hizmet, kategori ve koruma adımının kendi fotoğrafı vardır; eşleme ve
 | `hizmet/daire-boyama.jpg` | Daire / Ev Boyama | 6474471 |
 | `hizmet/tek-oda-ve-vurgu-duvari.jpg` | Tek Oda ve Vurgu Duvarı | 7587859 |
 | `hizmet/kapi-kasa-supurgelik-boyama.jpg` | Kapı, Kasa ve Süpürgelik | 1566994 |
-| `hizmet/mutfak-dolabi-boyama.jpg` | Mutfak Dolabı | 4917101 |
+| `hizmet/mutfak-dolabi-boyama.jpg` | Mutfak Dolabı | 10117731 |
 | `hizmet/dis-cephe-boyama.jpg` | Dış Cephe | 32009173 |
 | `hizmet/apartman-merdiven-boyama.jpg` | Apartman Merdiven ve Ortak Alan | 11660580 |
 | `hizmet/ofis-boyama.jpg` | Ofis | 3958959 |

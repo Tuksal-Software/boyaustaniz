@@ -144,7 +144,7 @@ export function LeadForm({ service, lockService, district, furnished, estimate, 
             <IconWhatsApp size={20} /> Fotoğraf gönder
           </a>
           <a href={telHref} data-placement="lead-success" className="btn btn-ghost">
-            <IconPhone size={20} /> Hemen ara
+            <IconPhone size={20} /> Hemen arayın
           </a>
         </div>
       </div>
@@ -229,6 +229,8 @@ export function LeadForm({ service, lockService, district, furnished, estimate, 
               onChange={(e) => {
                 setSvc(e.target.value);
                 clear("service");
+                // Eşyalı/boş sorusu yalnızca daire boyamada var; başka hizmete geçince eski hatası kalmasın
+                if (e.target.value !== "daire-boyama") clear("furnished");
               }}
               aria-invalid={errors.service ? true : undefined}
               aria-describedby={describedBy("service")}
@@ -329,8 +331,14 @@ export function LeadForm({ service, lockService, district, furnished, estimate, 
           rows={3}
           maxLength={1000}
           placeholder="Örn. salon ve iki yatak odası, tavanlarda küçük çatlaklar var."
+          onChange={() => clear("note")}
+          aria-invalid={errors.note ? true : undefined}
+          aria-describedby={describedBy("note")}
           className={`${inputClass} py-3`}
         />
+        <FieldError id={id("note-err")} dark={dark}>
+          {errors.note}
+        </FieldError>
       </div>
 
       <div>
@@ -374,7 +382,7 @@ export function LeadForm({ service, lockService, district, furnished, estimate, 
               <IconWhatsApp size={18} /> WhatsApp&apos;tan gönder
             </a>
             <a href={telHref} data-placement="lead-fallback" className="btn btn-primary btn-sm">
-              <IconPhone size={18} /> Hemen ara: <span className="tabular">{site.phone.display}</span>
+              <IconPhone size={18} /> Hemen arayın: <span className="tabular">{site.phone.display}</span>
             </a>
           </div>
         </div>

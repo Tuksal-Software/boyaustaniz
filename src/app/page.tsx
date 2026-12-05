@@ -9,7 +9,7 @@ import { DistrictsSection } from "@/components/sections/districts-section";
 import { Section, SectionHeading } from "@/components/ui/section";
 import { FaqList } from "@/components/ui/faq-list";
 import { CtaBand } from "@/components/ui/cta-band";
-import { ServiceCard } from "@/components/service-card";
+import { ServiceCard, serviceCardSizes } from "@/components/service-card";
 import { QuickEstimate } from "@/components/calculator/quick-estimate";
 import { PaletteTeaser } from "@/components/palette/palette-teaser";
 import { InstagramFeed } from "@/components/instagram-feed";
@@ -66,7 +66,7 @@ export default function HomePage() {
                 <ul className="grid gap-4 sm:grid-cols-2 lg:col-span-9 lg:grid-cols-3">
                   {servicesIn(cat.slug).map((s) => (
                     <li key={s.slug} className="reveal">
-                      <ServiceCard service={s} description={menuDesc[s.slug]} />
+                      <ServiceCard service={s} description={menuDesc[s.slug]} sizes={serviceCardSizes(3, 3, 0.75)} />
                     </li>
                   ))}
                 </ul>

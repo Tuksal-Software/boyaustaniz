@@ -1,13 +1,29 @@
 import Image from "next/image";
 import Link from "next/link";
-import type { CatalogService } from "@/content/catalog";
+import { serviceHref, type CatalogService } from "@/content/catalog";
 import { servicePhotos } from "@/content/photos";
-import { serviceHref } from "@/content/catalog";
 import { ServiceIcon } from "./service-icon";
 import { IconArrowRight } from "./icons";
 
+/**
+ * Izgaradaki kartın görsel genişliği (`sizes`): ≥1280 px'te kapsayıcının içeriği 1200 px'tir.
+ * `lg`/`xl`: o kırılımdaki sütun sayısı, `span`: ızgaranın kapsayıcıdaki payı (ör. 9/12 sütun → 0,75).
+ */
+export function serviceCardSizes(lg: number, xl = lg, span = 1) {
+  return `(min-width: 1280px) ${Math.ceil((1200 * span) / xl)}px, (min-width: 1024px) ${Math.ceil((100 * span) / lg)}vw, (min-width: 640px) 50vw, 100vw`;
+}
+
 /** Hizmet kartı: konuya özel fotoğraf, altında kartela çipi gibi renk şeridi */
-export function ServiceCard({ service, description }: { service: CatalogService; description?: string }) {
+export function ServiceCard({
+  service,
+  description,
+  sizes = serviceCardSizes(3),
+}: {
+  service: CatalogService;
+  description?: string;
+  /** Kartın bulunduğu ızgaraya göre (bkz. serviceCardSizes) */
+  sizes?: string;
+}) {
   const photo = servicePhotos[service.slug];
   return (
     <Link
@@ -21,7 +37,7 @@ export function ServiceCard({ service, description }: { service: CatalogService;
             src={photo.src}
             alt=""
             fill
-            sizes="(min-width: 1280px) 22vw, (min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+            sizes={sizes}
             placeholder="blur"
             className="object-cover transition-transform duration-500 group-hover:scale-[1.04] motion-reduce:transition-none"
           />

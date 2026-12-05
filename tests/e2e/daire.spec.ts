@@ -6,10 +6,13 @@ const total = (page: Page) => receipt(page).locator("[aria-live]").first();
 /** Eşyalı ve boş daire boyama tek "Daire / Ev Boyama" çatısında */
 test.describe("daire / ev boyama", () => {
   test("eski eşyalı/boş daire adresleri kalıcı olarak yeni sayfaya yönleniyor", async ({ request }) => {
-    for (const old of ["/ev-boyama/esyali-daire-boyama", "/ev-boyama/bos-daire-boyama"]) {
+    for (const [old, to] of [
+      ["/ev-boyama/esyali-daire-boyama", /\/ev-boyama\/daire-boyama$/],
+      ["/ev-boyama/bos-daire-boyama", /\/ev-boyama\/daire-boyama\?furnished=0$/],
+    ] as const) {
       const res = await request.get(old, { maxRedirects: 0 });
       expect(res.status(), old).toBe(308);
-      expect(res.headers().location, old).toMatch(/\/ev-boyama\/daire-boyama$/);
+      expect(res.headers().location, old).toMatch(to);
     }
     const res = await request.get("/ev-boyama/daire-boyama");
     expect(res.status()).toBe(200);
@@ -40,6 +43,25 @@ test.describe("daire / ev boyama", () => {
     await page.goto("/fiyat-hesapla?hizmet=bos-daire-boyama");
     await expect(page.getByRole("switch", { name: /Daire eşyalı/ })).not.toBeChecked();
     await expect(receipt(page)).toContainText("boş daire");
+  });
+
+  test("eski boş daire sayfası, yeni sayfanın hesaplayıcısını boş daire olarak açıyor", async ({ page }) => {
+    await page.goto("/ev-boyama/bos-daire-boyama");
+    await expect(page).toHaveURL(/\/ev-boyama\/daire-boyama\?furnished=0$/);
+    // Hem üstteki hızlı fiyat kartı hem aşağıdaki hesaplayıcı "boş" açılır
+    const switches = page.getByRole("switch", { name: /Daire eşyalı/ });
+    await expect(switches).toHaveCount(2);
+    for (const sw of await switches.all()) await expect(sw).not.toBeChecked();
+    await expect(receipt(page)).toContainText("boş daire");
+    // Adresi parametresiz açan ziyaretçi eşyalı varsayılanı görür
+    await page.goto("/ev-boyama/daire-boyama");
+    for (const sw of await switches.all()) await expect(sw).toBeChecked();
+  });
+
+  test("hizmet sayfası adresteki başka bir hizmete geçmiyor", async ({ page }) => {
+    await page.goto("/is-yeri-boyama/ofis-boyama?hizmet=daire-boyama&area=200");
+    await expect(receipt(page)).not.toContainText("daire");
+    await expect(page.getByRole("switch", { name: /Daire eşyalı/ })).toHaveCount(0);
   });
 
   test("formda daire seçilince eşyalı/boş seçimi isteniyor", async ({ page }) => {

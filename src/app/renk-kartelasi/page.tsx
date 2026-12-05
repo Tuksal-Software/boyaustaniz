@@ -54,7 +54,7 @@ export default function Page() {
         lede="Beğendiğiniz rengi seçin, kendi odanızın fotoğrafında deneyin ve tek dokunuşla WhatsApp'tan bize gönderin. Fiyatı o renkle verelim."
         size="md"
       >
-        <Link href="/renk-dene" className="btn btn-ghost mt-6">
+        <Link href="/renk-dene" className="btn btn-ghost mt-6 max-w-full whitespace-normal">
           <IconCamera size={20} /> Odanızın fotoğrafında deneyin
         </Link>
       </PageHero>

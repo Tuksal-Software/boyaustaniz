@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { cacheLife } from "next/cache";
 import Link from "next/link";
 import { PageHero } from "@/components/ui/page-hero";
 import { Calculator } from "@/components/calculator/calculator";
@@ -9,16 +10,22 @@ import { TrustBadges } from "@/components/trust/trust-badges";
 import { IconArrowRight } from "@/components/icons";
 import { defaultInput, estimate, formatTL, homePresets, PRICING, type DaireInput } from "@/lib/pricing";
 import { CurrentMonth } from "@/components/ui/current-month";
-import { buildYear } from "@/lib/month";
+import { istanbulMonthIso } from "@/lib/month";
 import { pageMetadata } from "@/lib/seo";
 import type { QA } from "@/content/services";
 
-export const metadata: Metadata = pageMetadata({
-  title: `Boya Badana Fiyat Hesaplama ${buildYear()} | Anında Tahmini Fiyat`,
-  description:
-    "Daire, oda, dış cephe, merdiven ve iş yeri boyama fiyatını telefon numarası vermeden hesaplayın. İşçilik, boya ve hazırlık kalem kalem; keşifte yazılı sabit fiyat.",
-  path: "/fiyat-hesapla",
-});
+// Başlıktaki yıl derleme anına sabitlenmesin: günlük yenilenir (altbilgideki yıl gibi), yılbaşında kendiliğinden değişir
+export async function generateMetadata(): Promise<Metadata> {
+  "use cache";
+  cacheLife("days");
+  const year = istanbulMonthIso(new Date()).slice(0, 4);
+  return pageMetadata({
+    title: `Boya Badana Fiyat Hesaplama ${year} | Anında Tahmini Fiyat`,
+    description:
+      "Daire, oda, dış cephe, merdiven ve iş yeri boyama fiyatını telefon numaranızı vermeden hesaplayın. İşçilik, boya ve hazırlık kalem kalem; keşifte yazılı sabit fiyat.",
+    path: "/fiyat-hesapla",
+  });
+}
 
 const FAQS: QA[] = [
   {

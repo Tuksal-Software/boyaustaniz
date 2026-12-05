@@ -36,7 +36,7 @@ type Props = {
   servicePicker?: boolean;
   /** Adres çubuğunu hesapla senkron tut (yalnızca /fiyat-hesapla) */
   syncUrl?: boolean;
-  /** URL'deki parametreleri oku */
+  /** URL'deki parametreleri oku (hizmet seçici yoksa yalnızca bu hizmetinkileri) */
   readUrl?: boolean;
 };
 
@@ -59,20 +59,24 @@ export function Calculator({
   const formRef = useRef<HTMLDivElement>(null);
   const [pillVisible, setPillVisible] = useState(false);
 
-  // URL'den başlangıç durumu (paylaşılan bağlantılar ve ?oda=2+1 kısayolu)
+  // URL'den başlangıç durumu (paylaşılan bağlantılar ve ?oda=2+1 kısayolu).
+  // Adres ilk çalışmada bir kez okunup saklanır: aşağıdaki eşitleme efekti adresi hemen yeniden yazar;
+  // efekt ikinci kez çalışırsa (geliştirmede StrictMode) yazılmış adresi değil ilk adresi kullanmalı.
+  const urlState = useRef<ReturnType<typeof decodeState> | null>(null);
   useEffect(() => {
     if (!readUrl) return;
-    const s = decodeState(new URLSearchParams(window.location.search));
-    if (s.service && s.input) {
+    urlState.current ??= decodeState(new URLSearchParams(window.location.search), servicePicker ? undefined : initialService);
+    const s = urlState.current;
+    // Hizmet sayfasında başka bir hizmete geçilmez
+    if (s.service && s.input && (servicePicker || s.service === initialService)) {
       const svc = s.service;
       const inp = s.input;
       // Adres çubuğu dış bir kaynaktır; yalnızca ilk yüklemede bir kez okunur.
-      // eslint-disable-next-line react-hooks/set-state-in-effect
       setService(svc);
       setInputs((prev) => ({ ...prev, [svc]: inp }));
     }
     if (s.district) setDistrict(s.district);
-  }, [readUrl]);
+  }, [readUrl, servicePicker, initialService]);
 
   const input = inputs[service] ?? inputForService(service);
   const est = useMemo(() => estimate(input), [input]);
@@ -195,7 +199,7 @@ export function Calculator({
             </StepBlock>
           ) : null}
 
-          <StepBlock n={n()} title="Hangi ilçedesiniz?" hint="İsteğe bağlı. Keşif gününü planlamamıza yardımcı olur.">
+          <StepBlock n={n()} title="Hangi ilçedesiniz?" hint="Fiyatı değiştirmez; keşif gününü planlamamıza yardımcı olur.">
             <label className="sr-only" htmlFor="calc-district">
               İlçe
             </label>

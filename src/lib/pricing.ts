@@ -322,10 +322,14 @@ function brandSuffix(brand: Brand | undefined): string {
 }
 
 /** Malzeme dahil birim fiyatı işçilik + malzeme olarak ayırır; malzeme markaya göre ölçeklenir */
+/**
+ * İşçilik ve malzeme payı. `base`: markadan bağımsız (liste) tutar; eşya koruma, koyu renk, tamir ve
+ * mesai dışı gibi ek kalemler bunun üzerinden hesaplanır. Marka yalnızca malzeme kalemini değiştirir.
+ */
 function split(area: number, table: Record<Material, number>, material: Material, brand?: Brand) {
   const labour = area * table.iscilik;
   const total = area * table[material];
-  return { labour, material: (total - labour) * brandFactor(brand) };
+  return { labour, material: (total - labour) * brandFactor(brand), base: total };
 }
 
 function estimateDaire(i: DaireInput): Estimate {
@@ -334,7 +338,7 @@ function estimateDaire(i: DaireInput): Estimate {
   const ceiling = i.ceiling ? area : 0;
   const w = split(walls, PRICING.wall, i.material, i.brand);
   const c = split(ceiling, PRICING.ceiling, i.material, i.brand);
-  const base = w.labour + w.material + c.labour + c.material;
+  const base = w.base + c.base;
   const s = PRICING.surcharges;
   const mult = (i.furnished ? s.furnished : 0) + (i.darkColor ? s.darkColor : 0) + s.condition[i.condition];
   const painted = walls + ceiling;
@@ -390,7 +394,7 @@ function estimateOda(i: OdaInput): Estimate {
   const darkFactor = i.darkColor ? (i.mode === "vurgu" ? 0.5 : PRICING.surcharges.darkColor) : 0;
   const w = split(wallArea, PRICING.wall, i.material, i.brand);
   const c = split(ceiling, PRICING.ceiling, i.material, i.brand);
-  const base = w.labour + w.material + c.labour + c.material;
+  const base = w.base + c.base;
   const mult = darkFactor + (i.furnished ? PRICING.surcharges.furnished : 0) + PRICING.surcharges.condition[i.condition];
   const painted = wallArea + ceiling;
   const facts: EstimateFact[] =
@@ -544,7 +548,7 @@ function estimateIsyeri(i: IsyeriInput): Estimate {
   const ceiling = i.ceiling ? area : 0;
   const w = split(walls, PRICING.wall, i.material, i.brand);
   const c = split(ceiling, PRICING.ceiling, i.material, i.brand);
-  const base = w.labour + w.material + c.labour + c.material;
+  const base = w.base + c.base;
   const s = PRICING.surcharges;
   const prep = base * ((i.darkColor ? s.darkColor : 0) + s.condition[i.condition]);
   const schedule: Schedule = i.schedule in scheduleLabels ? i.schedule : "mesai";

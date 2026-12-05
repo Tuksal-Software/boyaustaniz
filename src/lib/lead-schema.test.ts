@@ -71,6 +71,18 @@ describe("leadSchema", () => {
     expect(leadSchema.safeParse({ ...valid, service: "ofis-boyama", furnished: "" }).success).toBe(true);
   });
 
+  it("not: tarayıcının satır sonları (\\r\\n) kutudaki gibi tek karakter sayılır; sınırı aşan not reddedilir", () => {
+    // Kutuda 1000 karakter (499 satır sonu dahil); gönderimde \r\n ile 1499 olur
+    const note = Array.from({ length: 500 }, () => "a").join("\r\n") + "b";
+    expect(note.replace(/\r\n/g, "\n").length).toBe(1000);
+    const ok = leadSchema.safeParse({ ...valid, note });
+    expect(ok.success).toBe(true);
+    if (ok.success) expect(ok.data.note).not.toContain("\r");
+    const long = leadSchema.safeParse({ ...valid, note: "x".repeat(1001) });
+    expect(long.success).toBe(false);
+    if (!long.success) expect(long.error.issues[0].path).toEqual(["note"]);
+  });
+
   it("bilinmeyen ilçe ve hizmeti reddeder", () => {
     expect(leadSchema.safeParse({ ...valid, district: "atlantis" }).success).toBe(false);
     expect(leadSchema.safeParse({ ...valid, service: "uzay" }).success).toBe(false);

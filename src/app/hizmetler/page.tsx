@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { PageHero } from "@/components/ui/page-hero";
 import { Section, SectionHeading } from "@/components/ui/section";
-import { ServiceCard } from "@/components/service-card";
+import { ServiceCard, serviceCardSizes } from "@/components/service-card";
 import { CtaBand } from "@/components/ui/cta-band";
 import { TrustBadges } from "@/components/trust/trust-badges";
 import { IconArrowRight } from "@/components/icons";
@@ -41,7 +41,11 @@ export default function Page() {
               <ul className={`mt-10 grid gap-4 sm:grid-cols-2 ${list.length === 4 ? "lg:grid-cols-4" : list.length > 4 ? "lg:grid-cols-3 xl:grid-cols-5" : "lg:grid-cols-3"}`}>
                 {list.map((s) => (
                   <li key={s.slug}>
-                    <ServiceCard service={s} description={getService(s.slug)?.menuDescription} />
+                    <ServiceCard
+                  service={s}
+                  description={getService(s.slug)?.menuDescription}
+                  sizes={list.length === 4 ? serviceCardSizes(4) : list.length > 4 ? serviceCardSizes(3, 5) : serviceCardSizes(3)}
+                />
                   </li>
                 ))}
               </ul>

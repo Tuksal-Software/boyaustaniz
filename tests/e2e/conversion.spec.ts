@@ -6,7 +6,8 @@ test.describe("sabit arama ve WhatsApp düğmeleri", () => {
   for (const path of PAGES) {
     test(`kaydırırken görünür kalıyor: ${path}`, async ({ page, isMobile }) => {
       await page.goto(path);
-      await page.mouse.wheel(0, 2500);
+      // İçeriğin ortası (masaüstünde yüzen ikili form ve alt bilgi üstünde bilerek gizlenir; ayrı testte)
+      await page.mouse.wheel(0, 1200);
       await page.waitForTimeout(200);
       const dock = page.getByRole("navigation", { name: "Hızlı iletişim" });
       await expect(dock).toBeVisible();
@@ -37,6 +38,26 @@ test.describe("sabit arama ve WhatsApp düğmeleri", () => {
     const events = await page.evaluate(() => ((window as unknown as { dataLayer?: { event: string }[] }).dataLayer ?? []).map((e) => e.event));
     expect(events).toContain("phone_click");
   });
+
+  test("masaüstünde yüzen düğmeler formun ve alt bilginin üstünü kapatmıyor", async ({ page, isMobile }) => {
+    test.skip(isMobile, "yüzen ikili yalnızca masaüstünde");
+    const floating = page.locator("nav[aria-label='Hızlı iletişim'][class*='lg:flex']");
+    await page.goto("/fiyat-hesapla");
+    await expect(floating).toBeVisible();
+    // Devam formunun KVKK satırı düğmelerin hizasına gelince gizlenir
+    await page.getByRole("button", { name: /Kesin fiyat için ücretsiz keşif/ }).first().click();
+    const kvkk = page.locator("form").getByText(/aydınlatma metnini/).first();
+    await kvkk.waitFor();
+    const box = (await floating.boundingBox())!;
+    await kvkk.evaluate((el, y) => window.scrollBy(0, el.getBoundingClientRect().top - y), box.y + box.height / 2);
+    await expect(floating).toBeHidden();
+    // Form ekrandan çıkınca geri gelir
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await expect(floating).toBeVisible();
+    // Sayfa sonunda alt bilgideki iletişim bağlantılarını kapatmaz
+    await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+    await expect(floating).toBeHidden();
+  });
 });
 
 test.describe("telefon düğmeleri eylem çağrısı içeriyor", () => {
@@ -52,7 +73,8 @@ test.describe("telefon düğmeleri eylem çağrısı içeriyor", () => {
         const a = links.nth(i);
         if (!(await a.isVisible())) continue;
         visible++;
-        const label = ((await a.getAttribute("aria-label")) ?? (await a.innerText())).replace(/\s+/g, " ");
+        // textContent: masaüstündeki yüzen ikili form üstünde gizlenebilir, innerText o an boş döner
+        const label = ((await a.getAttribute("aria-label")) ?? (await a.textContent()) ?? "").replace(/\s+/g, " ");
         const isBareNumber = /^\+?[\d\s()]+$/.test(label.trim());
         // Mobil menüdeki büyük numara, hemen üstündeki "hemen arayın" çağrısıyla birlikte gösterilir
         if (isBareNumber) continue;
@@ -71,11 +93,11 @@ test.describe("telefon düğmeleri eylem çağrısı içeriyor", () => {
     await expect(page.locator('header a[data-placement="header"][href^="tel:"]')).toContainText("Hemen arayın");
   });
 
-  test("mobil alt çubuk 'Hemen Ara · Ücretsiz keşif' gösteriyor", async ({ page, isMobile }) => {
+  test("mobil alt çubuk 'Hemen ara · Ücretsiz keşif' gösteriyor", async ({ page, isMobile }) => {
     test.skip(!isMobile, "mobil alt çubuk");
     await page.goto("/");
     const call = page.getByRole("navigation", { name: "Hızlı iletişim" }).locator('a[href^="tel:"]');
-    await expect(call).toContainText("Hemen Ara");
+    await expect(call).toContainText("Hemen ara");
     await expect(call).toContainText("Ücretsiz keşif");
   });
 });

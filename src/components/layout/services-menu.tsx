@@ -134,7 +134,7 @@ export function ServicesMenu() {
               <p className="mt-4 text-[1.375rem] leading-tight font-semibold tracking-tight">
                 Evinizin fiyatını bir dakikada görün.
               </p>
-              <p className="mt-2 text-sm text-white/75">Telefon numarası sormadan, anında tahmini fiyat.</p>
+              <p className="mt-2 text-sm text-white/75">Telefon numaranızı sormadan, anında tahmini fiyat.</p>
               <Link href="/fiyat-hesapla" className="btn btn-tape btn-sm mt-5">
                 Fiyat hesapla <IconArrowRight size={18} />
               </Link>

@@ -218,6 +218,21 @@ test("kendi fotoğrafı: dokun → boya, boyalı yere dokun → çıkar, baştan
     return r - g;
   }).toBeGreaterThan(60);
 
+  // Aynı yere tekrar dokunmak o boyamayı tümden geri alır (duvar ortadan bölünmez)
+  await tap(canvas, 0.2, 0.4);
+  await expect(page.getByRole("status").filter({ hasText: "Boya kaldırıldı" })).toBeVisible();
+  await expect.poll(async () => diff(await pixel(canvas, 0.1, 0.4), wall)).toBeLessThan(3);
+  await expect(page.getByRole("button", { name: "Baştan başla" })).toHaveCount(0);
+
+  // Yeniden boyanabilir; daha önce çıkarılan taşma düzeltmesi korunur
+  await tap(canvas, 0.2, 0.4);
+  await expect(page.getByRole("status").filter({ hasText: "Duvar boyandı" })).toBeVisible();
+  await expect.poll(async () => {
+    const [r, g] = await pixel(canvas, 0.1, 0.4);
+    return r - g;
+  }).toBeGreaterThan(60);
+  expect(diff(await pixel(canvas, 0.9, 0.3), far)).toBeLessThan(3);
+
   // Baştan başla: boya tümden kalkar
   const restart = page.getByRole("button", { name: "Baştan başla" });
   await reveal(page, restart);
@@ -252,6 +267,24 @@ test("kartela bağlantısı rengi örnek odaya uygular; fotoğraf olmayan dosya 
   await expect(page.getByRole("alert").filter({ hasText: "fotoğraf değil" })).toBeVisible();
   // Örnek oda yerinde kalır
   await expect(canvas).toBeVisible();
+});
+
+test("örnek oda yüklenirken açılamayan bir dosya seçilse de örnek oda boyanır", async ({ page }) => {
+  // Duvar haritası yavaş gelsin: hazırlık sürerken bozuk bir "fotoğraf" yüklenir
+  await page.route("**/visualizer/ornek-oda-duvar.png", async (route) => {
+    await new Promise((r) => setTimeout(r, 1500));
+    await route.continue();
+  });
+  await page.goto("/renk-dene?set=ral-klasik&hex=6C7C98&ad=RAL%205014%20G%C3%BCvercin%20mavisi&aile=Mavi");
+  await expect(page.locator("[data-ready]")).toHaveCount(1);
+  await page.locator('input[type="file"]').setInputFiles({ name: "bozuk.jpg", mimeType: "image/jpeg", buffer: Buffer.from("bu bir fotoğraf değil") });
+  await expect(page.getByRole("alert").filter({ hasText: "Fotoğraf açılamadı" })).toBeVisible();
+  const canvas = page.getByRole("img", { name: /Örnek oda fotoğrafı/ });
+  await expect(canvas).toHaveAttribute("data-drawn", "", { timeout: 10_000 });
+  await expect.poll(async () => {
+    const [r, , b] = await pixel(canvas, ...P.leftWall);
+    return b - r;
+  }).toBeGreaterThan(20);
 });
 
 test("kartelada seçilen renk 'Odanızda deneyin' ile araca geçer", async ({ page }) => {

@@ -76,7 +76,11 @@ export const leadSchema = z
   service: requiredEnum(SERVICE_SLUGS, LEAD_MESSAGES.service),
   when: requiredEnum(["hafta-ici", "hafta-sonu", "fark-etmez"] as const, LEAD_MESSAGES.when),
   furnished: optionalEnum(["esyali", "bos"] as const),
-  note: z.string().trim().max(1000, "Not en fazla 1000 karakter olabilir.").optional().default(""),
+  // Tarayıcı satır sonlarını gönderirken \r\n yapar (kutuda 1, gönderimde 2 karakter); sınır kutudakiyle aynı sayılsın
+  note: z
+    .preprocess((v) => (typeof v === "string" ? v.replace(/\r\n?/g, "\n") : v), z.string().trim().max(1000, "Not en fazla 1000 karakter olabilir."))
+    .optional()
+    .default(""),
   estimate: z.string().trim().max(600).optional().default(""),
   consent: z.literal("on", { error: LEAD_MESSAGES.consent }),
   /** Bal küpü: gerçek kullanıcılar bu alanı görmez */

@@ -21,7 +21,7 @@ export default function Error({ error, reset }: { error: Error & { digest?: stri
             Yeniden dene
           </button>
           <a href={telHref} className="btn btn-ghost">
-            Hemen ara
+            Hemen arayın
           </a>
           <Link href="/" className="btn btn-ghost">
             Ana sayfa

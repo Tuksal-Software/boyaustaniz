@@ -18,6 +18,7 @@ import {
   luminance,
   referenceLuminance,
   referenceLuminanceFromAlpha,
+  removeAt,
   render,
   type Analysis,
   type Seed,
@@ -42,9 +43,10 @@ const TOLERANCE = 0.5;
 
 const HINTS = {
   start: "Boyamak istediğiniz duvara dokunun.",
-  painted: "Duvar boyandı. Taşan yer olursa oraya dokunun; eksik kalan yere dokunarak ekleyin.",
+  painted: "Duvar boyandı. Taşan yere dokunun, çıkarılsın; eksik yere dokunun, eklensin. Vazgeçerseniz aynı yere tekrar dokunun.",
   added: "Eklendi.",
   removed: "Taşan yer çıkarıldı; sınır en yakın köşeye oturtuldu.",
+  removedWall: "Boya kaldırıldı. Boyamak istediğiniz duvara dokunun.",
   none: "Burada belirgin bir duvar bulunamadı. Duvarın geniş, düz bir yerine dokunun.",
   reset: "Boya kaldırıldı. Boyamak istediğiniz duvara dokunun.",
 } as const;
@@ -302,10 +304,13 @@ export function WallVisualizer({ summaries }: { summaries: PaletteSummary[] }) {
       } catch {
         if (id !== loadIdRef.current) return;
         setBusy(false);
+        // Bu yükleme, yarıda kalan örnek oda hazırlığını geçersiz kılmış olabilir: ekranda hiç fotoğraf
+        // yoksa örnek odayı yeniden göster (yoksa seçili renk örnek odaya uygulanmadan kalır)
+        if (!photoRef.current) void showSample();
         setError("Fotoğraf açılamadı. Telefonunuzun kamera ayarında biçim olarak JPG seçip tekrar deneyin.");
       }
     },
-    [],
+    [showSample],
   );
 
   // Seçim değişince kapsamayı yeniden hesapla ve çiz
@@ -339,10 +344,18 @@ export function WallVisualizer({ summaries }: { summaries: PaletteSummary[] }) {
     try {
       if (s.labels && s.labels[at]) {
         const seed = { x, y, include: false };
-        const labels = geodesicSplit(an, s.labels, [...includes, seed], true);
-        applySelection({ seeds: [...s.seeds, seed], labels });
-        setHint(HINTS.removed);
-        track("visualizer_select", { tool: "exclude" });
+        const { labels, whole } = removeAt(an, s.labels, includes, seed);
+        if (whole) {
+          // Duvarın tamamı çıkarıldı: içindeki boyama dokunuşları geçersiz; hariç dokunuşu da tutulmaz ki
+          // aynı duvar sonradan yeniden boyanabilsin (yarım kalmasın)
+          const idx = (v: Seed) => Math.round(v.y) * photo.w + Math.round(v.x);
+          applySelection({ seeds: s.seeds.filter((v) => !(v.include && whole[idx(v)])), labels });
+          setHint(HINTS.removedWall);
+        } else {
+          applySelection({ seeds: [...s.seeds, seed], labels });
+          setHint(HINTS.removed);
+        }
+        track("visualizer_select", { tool: "exclude", whole: !!whole });
         return;
       }
       const seed = { x, y, include: true };

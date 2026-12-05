@@ -162,6 +162,25 @@ describe("boya markası", () => {
     }
   });
 
+  it("marka yalnızca malzemeyi değiştirir: koruma/hazırlık ve gece-hafta sonu farkı aynı kalır", () => {
+    const cases: JobInput[] = [
+      { ...(defaultInput("daire") as JobInput & { kind: "daire" }), furnished: true, darkColor: true },
+      { ...(defaultInput("oda") as JobInput & { kind: "oda" }), furnished: true },
+      { ...(defaultInput("isyeri") as JobInput & { kind: "isyeri" }), schedule: "gece", darkColor: true },
+    ];
+    // Kalemler toplamı yuvarlanmış ortaya ölçeklenir; ölçek oranlarda sadeleşir: işçiliğe oranla karşılaştır
+    const ratio = (e: ReturnType<typeof estimate>, key: string) =>
+      (e.lines.find((l) => l.key === key)?.amount ?? 0) / e.lines.find((l) => l.key === "labour")!.amount;
+    for (const c of cases) {
+      const filli = estimate({ ...c, brand: "filli" } as JobInput);
+      const permolit = estimate({ ...c, brand: "permolit" } as JobInput);
+      expect(ratio(filli, "prep"), c.kind).toBeGreaterThan(0);
+      expect(Math.abs(ratio(filli, "prep") - ratio(permolit, "prep")), c.kind).toBeLessThan(0.002);
+      expect(Math.abs(ratio(filli, "extra") - ratio(permolit, "extra")), c.kind).toBeLessThan(0.002);
+      expect(ratio(permolit, "material"), c.kind).toBeLessThan(ratio(filli, "material"));
+    }
+  });
+
   it("sadece işçilikte marka fiyatı değiştirmez ve özette görünmez", () => {
     const a = estimate(daire({ material: "iscilik", brand: "filli" }));
     const b = estimate(daire({ material: "iscilik", brand: "permolit" }));

@@ -8,6 +8,7 @@ import {
   linearToSrgb,
   paintStroke,
   referenceLuminance,
+  removeAt,
   render,
   rgbToLab,
   srgbToLinear,
@@ -209,6 +210,35 @@ describe("hariç tutma (jeodezik ayırma)", () => {
       expect(at(out, w, x, 30)).toBe(0);
       expect(at(out, w, x, 46)).toBe(1);
       expect(at(out, w, x, 110)).toBe(1);
+    }
+  });
+
+  it("boyama dokunuşunun yanına tekrar dokunmak o boyamayı tümden kaldırır (düz duvar ortadan bölünmez)", () => {
+    // Çizginin altındaki düz duvar: boyalı bölge yalnızca duvar
+    const region = new Uint8Array(w * h);
+    for (let y = 46; y < h; y++) for (let x = 0; x < w; x++) region[y * w + x] = 1;
+    const paint = { x: 30, y: 90, include: true };
+    const near = removeAt(an, region, [paint], { x: 38, y: 95, include: false });
+    expect(near.whole).not.toBeNull();
+    expect(near.labels.includes(1)).toBe(false);
+    // Tam aynı noktaya dokunmak da geri alır (hariç tarafına piksel düşmese bile)
+    const same = removeAt(an, region, [paint], { x: 30, y: 90, include: false });
+    expect(same.whole).not.toBeNull();
+    expect(same.labels.includes(1)).toBe(false);
+    // Uzaktaki dokunuş eskisi gibi böler (taşma düzeltme davranışı korunur)
+    const far = removeAt(an, region, [paint], { x: 140, y: 90, include: false });
+    expect(far.whole).toBeNull();
+    expect(at(far.labels, w, 30, 90)).toBe(1);
+    expect(at(far.labels, w, 140, 90)).toBe(0);
+  });
+
+  it("dokunuş yakında olsa da arada gerçek kenar varsa yalnızca kenarın öte yanı çıkar", () => {
+    const region = new Uint8Array(w * h).fill(1); // duvar + taşan tavan
+    const out = removeAt(an, region, [{ x: 30, y: 47, include: true }], { x: 30, y: 36, include: false });
+    expect(out.whole).toBeNull();
+    for (const x of [5, 80, 155]) {
+      expect(at(out.labels, w, x, 10)).toBe(0);
+      expect(at(out.labels, w, x, 100)).toBe(1);
     }
   });
 

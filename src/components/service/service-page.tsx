@@ -10,7 +10,7 @@ import { B2B_POINTS } from "@/components/sections/b2b-section";
 import { Section, SectionHeading } from "@/components/ui/section";
 import { FaqList } from "@/components/ui/faq-list";
 import { CtaBand } from "@/components/ui/cta-band";
-import { ServiceCard } from "@/components/service-card";
+import { ServiceCard, serviceCardSizes } from "@/components/service-card";
 import { JsonLd } from "@/components/seo/json-ld";
 import { PhotoFrame } from "@/components/ui/photo-frame";
 import { servicePhotos } from "@/content/photos";
@@ -108,7 +108,7 @@ export function ServicePage({ service }: { service: Service }) {
             <TrustBadges dark className="mt-6 sm:mt-9" />
           </div>
           <div className="lg:col-span-5">
-            <QuickEstimate service={service.slug} className="lg:mt-10" />
+            <QuickEstimate service={service.slug} className="lg:mt-10" readUrl />
           </div>
         </div>
       </section>
@@ -232,7 +232,7 @@ export function ServicePage({ service }: { service: Service }) {
             lede="Ölçü ve tercihlerinizi girin; işçilik, boya ve hazırlık kalem kalem görünsün. Kesin fiyatı ücretsiz keşifte yazılı olarak veririz."
           />
           <div className="mt-12">
-            <Calculator initialService={service.slug} servicePicker={false} />
+            <Calculator initialService={service.slug} servicePicker={false} readUrl />
           </div>
         </div>
       </Section>
@@ -267,7 +267,7 @@ export function ServicePage({ service }: { service: Service }) {
           <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {[...related, ...others].slice(0, 4).map((s) => (
               <li key={s.slug}>
-                <ServiceCard service={s} description={getService(s.slug)?.menuDescription} />
+                <ServiceCard service={s} description={getService(s.slug)?.menuDescription} sizes={serviceCardSizes(4)} />
               </li>
             ))}
           </ul>

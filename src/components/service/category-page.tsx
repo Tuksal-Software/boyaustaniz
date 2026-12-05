@@ -5,7 +5,7 @@ import { ProtectionPoints } from "@/components/trust/protection-points";
 import { Section, SectionHeading } from "@/components/ui/section";
 import { FaqList } from "@/components/ui/faq-list";
 import { CtaBand } from "@/components/ui/cta-band";
-import { ServiceCard } from "@/components/service-card";
+import { ServiceCard, serviceCardSizes } from "@/components/service-card";
 import { ProtectionSection } from "@/components/sections/protection-section";
 import { B2BSection } from "@/components/sections/b2b-section";
 import { PhotoFrame } from "@/components/ui/photo-frame";
@@ -66,7 +66,11 @@ export function CategoryPage({ slug }: { slug: CategorySlug }) {
           <ul className={`mt-10 grid gap-4 sm:grid-cols-2 ${list.length === 4 ? "lg:grid-cols-4" : list.length > 4 ? "lg:grid-cols-3 xl:grid-cols-5" : "lg:grid-cols-3"}`}>
             {list.map((s) => (
               <li key={s.slug}>
-                <ServiceCard service={s} description={getService(s.slug)?.menuDescription} />
+                <ServiceCard
+                  service={s}
+                  description={getService(s.slug)?.menuDescription}
+                  sizes={list.length === 4 ? serviceCardSizes(4) : list.length > 4 ? serviceCardSizes(3, 5) : serviceCardSizes(3)}
+                />
               </li>
             ))}
           </ul>

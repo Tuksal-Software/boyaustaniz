@@ -33,7 +33,10 @@ export default defineConfig({
     : {
         command: `npx next start -p ${PORT}`,
         url: baseURL,
-        reuseExistingServer: true,
+        // Testler form talebi gönderir. Sunucuyu Playwright kendisi LEAD_DEV_LOG=1 ile başlatır ki talepler
+        // gerçek e-postaya gitmesin. Açık bir sunucuyu kullanmak için E2E_REUSE=1 verin: o sunucu da
+        // LEAD_DEV_LOG=1 ile başlatılmış olmalı (scripts/with-server.mjs öyle başlatır).
+        reuseExistingServer: process.env.E2E_REUSE === "1",
         timeout: 60_000,
         env: { LEAD_DEV_LOG: "1" },
       },

@@ -18,12 +18,18 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   env: { NEXT_PUBLIC_BUILD_MONTH: buildMonth },
   // Fotoğraflar destekleyen tarayıcıya AVIF (WebP'den ~%20 küçük), diğerlerine WebP olarak sunulur
-  images: { formats: ["image/avif", "image/webp"] },
+  // Genişlikler kaynaklara göre: fotoğraflar en çok 1600 px, en geniş yerleşim ~800 px (2x ekranda 1600)
+  images: {
+    formats: ["image/avif", "image/webp"],
+    deviceSizes: [640, 750, 828, 1080, 1280, 1600],
+    imageSizes: [128, 256, 384],
+  },
   redirects() {
     // Eşyalı ve boş daire boyama tek "Daire / Ev Boyama" sayfasında birleşti
     return [
       { source: "/ev-boyama/esyali-daire-boyama", destination: "/ev-boyama/daire-boyama", permanent: true },
-      { source: "/ev-boyama/bos-daire-boyama", destination: "/ev-boyama/daire-boyama", permanent: true },
+      // Boş daire bağlantısı hesaplayıcıyı "Boş" seçili açar
+      { source: "/ev-boyama/bos-daire-boyama", destination: "/ev-boyama/daire-boyama?furnished=0", permanent: true },
     ];
   },
   headers() {

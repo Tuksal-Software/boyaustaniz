@@ -61,6 +61,8 @@ test.describe("keşif formu", () => {
   });
 
   test("eksiksiz doldurulan talep gönderiliyor ve talep numarası veriliyor", async ({ page }) => {
+    // Canlı ya da dış bir sunucuda gerçek talep (işletmenin e-postasına) gönderilmez
+    test.skip(!!process.env.E2E_BASE_URL, "E2E_BASE_URL ile dış sunucuda tam gönderim yapılmaz");
     await page.goto("/ucretsiz-kesif");
     await fillAll(page);
     await form(page).getByLabel(/Notunuz/).fill("Toplantı odası ve koridor");

@@ -48,6 +48,12 @@ describe("URL durumu", () => {
     expect(esyali.input).toMatchObject({ kind: "daire", furnished: true });
     // açık furnished parametresi eski slug'ın varsayılanını ezer
     expect(decodeState(new URLSearchParams("hizmet=esyali-daire-boyama&furnished=0")).input).toMatchObject({ furnished: false });
+    // Hizmet sayfası: adreste hizmet yoksa sayfanın hizmetine göre okunur (eski boş daire yönlendirmesi)
+    const page = decodeState(new URLSearchParams("furnished=0"), "daire-boyama");
+    expect(page.service).toBe("daire-boyama");
+    expect(page.input).toMatchObject({ kind: "daire", furnished: false });
+    // fallback yoksa (fiyat-hesapla) adreste hizmet olmadan okunmaz
+    expect(decodeState(new URLSearchParams("furnished=0")).service).toBeUndefined();
   });
 
   it("oda=2+1 kısayolunu alan ön ayarına çevirir", () => {
