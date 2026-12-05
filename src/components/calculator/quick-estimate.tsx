@@ -7,7 +7,7 @@ import { estimate, formatTL, homePresets, type JobInput } from "@/lib/pricing";
 import { encodeState, inputForService } from "@/lib/calculator-state";
 import { track } from "@/lib/track";
 import { IconArrowRight } from "@/components/icons";
-import { SizeFields } from "./job-fields";
+import { BrandField, ScheduleField, SizeFields } from "./job-fields";
 import { Toggle } from "./controls";
 
 /**
@@ -15,7 +15,7 @@ import { Toggle } from "./controls";
  * Ayrıntılı hesaplayıcıya durumu URL ile taşır.
  */
 export function QuickEstimate({
-  service = "esyali-daire-boyama",
+  service = "daire-boyama",
   district,
   className = "",
 }: {
@@ -61,14 +61,18 @@ export function QuickEstimate({
                 </button>
               ))}
             </div>
-            <Toggle label="Ev eşyalı" hint="Örtme ve maskeleme dahil" checked={input.furnished} onChange={(furnished) => update({ furnished })} />
+            <Toggle
+              label="Daire eşyalı"
+              hint={input.furnished ? "Açık: eşyalı (örtme ve maskeleme dahil)" : "Kapalı: boş daire"}
+              checked={input.furnished}
+              onChange={(furnished) => update({ furnished })}
+            />
           </>
         ) : (
           <SizeFields input={input} update={update} />
         )}
-        {input.kind === "isyeri" ? (
-          <Toggle label="Mesai dışı / hafta sonu" checked={input.offHours} onChange={(offHours) => update({ offHours })} />
-        ) : null}
+        {input.kind === "isyeri" ? <ScheduleField value={input.schedule} onChange={(schedule) => update({ schedule })} /> : null}
+        <BrandField compact value={input.brand} onChange={(brand) => update({ brand })} />
       </div>
 
       <div className="mt-5 flex items-end justify-between gap-3 border-t border-dashed border-line pt-4">

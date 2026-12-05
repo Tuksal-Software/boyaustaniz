@@ -104,12 +104,28 @@ describe("tüm iş tipleri", () => {
     expect(dark.raw).toBeGreaterThan(light.raw);
   });
 
-  it("iş yerinde mesai dışı çalışma ek bedel getirir ve KDV notu düşer", () => {
+  it("iş yerinde gece / hafta sonu çalışma ek bedel getirir ve KDV notu düşer", () => {
     const base = defaultInput("isyeri") as Extract<JobInput, { kind: "isyeri" }>;
-    const day = estimate({ ...base, offHours: false });
-    const night = estimate({ ...base, offHours: true });
+    const day = estimate({ ...base, schedule: "mesai" });
+    const night = estimate({ ...base, schedule: "gece" });
+    const weekend = estimate({ ...base, schedule: "hafta-sonu" });
     expect(night.raw / day.raw).toBeCloseTo(1 + PRICING.surcharges.offHours, 5);
+    expect(weekend.raw).toBeCloseTo(night.raw, 5);
     expect(night.notes.join(" ")).toMatch(/KDV/);
+  });
+
+  it("iş yeri süresi 'vardiya' gibi kapalı bir ifade değil, çalışma zamanıyla açık yazılır", () => {
+    const base = defaultInput("isyeri") as Extract<JobInput, { kind: "isyeri" }>;
+    const fact = (e: ReturnType<typeof estimate>, label: string) => e.facts.find((f) => f.label === label)?.value ?? "";
+    for (const schedule of ["mesai", "gece", "hafta-sonu"] as const) {
+      const e = estimate({ ...base, schedule });
+      expect(JSON.stringify(e)).not.toMatch(/vardiya/i);
+      expect(e.notes.join(" ")).toMatch(/iş günlerinde ya da gece veya hafta sonu/);
+    }
+    expect(fact(estimate({ ...base, schedule: "mesai" }), "Süre")).toMatch(/^\d+ iş günü$/);
+    expect(fact(estimate({ ...base, schedule: "gece" }), "Süre")).toMatch(/^\d+ gece$/);
+    expect(fact(estimate({ ...base, schedule: "hafta-sonu" }), "Süre")).toMatch(/^\d+ gün \(\d+ hafta sonu\)$/);
+    expect(fact(estimate({ ...base, schedule: "hafta-sonu" }), "Çalışma zamanı")).toBe("Hafta sonları");
   });
 
   it("dış cephe kat sayısıyla ölçeklenir", () => {
@@ -124,6 +140,37 @@ describe("tüm iş tipleri", () => {
     const wood = estimate({ ...base, surface: "ahsap" });
     const membrane = estimate({ ...base, surface: "membran" });
     expect(membrane.raw).toBeGreaterThan(wood.raw);
+  });
+});
+
+describe("boya markası", () => {
+  const kinds: JobKind[] = ["daire", "oda", "dograma", "mutfak", "cephe", "merdiven", "isyeri"];
+
+  it("her iş tipinde Permolit, Filli Boya'dan daha ekonomik; fark yalnızca malzemede", () => {
+    for (const kind of kinds) {
+      const base = defaultInput(kind);
+      const filli = estimate({ ...base, brand: "filli" } as JobInput);
+      const permolit = estimate({ ...base, brand: "permolit" } as JobInput);
+      expect(permolit.raw, kind).toBeLessThan(filli.raw);
+      // fark "bir miktar": %3 ile %15 arası
+      const diff = 1 - permolit.raw / filli.raw;
+      expect(diff, kind).toBeGreaterThan(0.03);
+      expect(diff, kind).toBeLessThan(0.15);
+      expect(filli.summary).toContain("Filli Boya");
+      expect(permolit.summary).toContain("Permolit");
+      expect(filli.lines.find((l) => l.key === "material")?.label).toContain("Filli Boya");
+    }
+  });
+
+  it("sadece işçilikte marka fiyatı değiştirmez ve özette görünmez", () => {
+    const a = estimate(daire({ material: "iscilik", brand: "filli" }));
+    const b = estimate(daire({ material: "iscilik", brand: "permolit" }));
+    expect(a.raw).toBe(b.raw);
+    expect(a.summary).not.toMatch(/Filli|Permolit/);
+  });
+
+  it("varsayılan marka Filli Boya", () => {
+    for (const kind of kinds) expect((defaultInput(kind) as { brand: string }).brand).toBe("filli");
   });
 });
 

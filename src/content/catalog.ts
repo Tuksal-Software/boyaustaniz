@@ -6,8 +6,7 @@ export const CATEGORY_SLUGS = ["ev-boyama", "bina-boyama", "is-yeri-boyama"] as 
 export type CategorySlug = (typeof CATEGORY_SLUGS)[number];
 
 export const SERVICE_SLUGS = [
-  "esyali-daire-boyama",
-  "bos-daire-boyama",
+  "daire-boyama",
   "tek-oda-ve-vurgu-duvari",
   "kapi-kasa-supurgelik-boyama",
   "mutfak-dolabi-boyama",
@@ -63,7 +62,7 @@ export const categoriesCatalog: CatalogCategory[] = [
     name: "Ev Boyama",
     short: "Ev",
     icon: "home",
-    blurb: "Eşyalı ya da boş daire, tek oda, kapı-kasa ve mutfak dolabı.",
+    blurb: "Daire ve ev (eşyalı ya da boş), tek oda, kapı-kasa ve mutfak dolabı.",
   },
   {
     slug: "bina-boyama",
@@ -83,33 +82,22 @@ export const categoriesCatalog: CatalogCategory[] = [
 
 export const servicesCatalog: CatalogService[] = [
   {
-    slug: "esyali-daire-boyama",
+    slug: "daire-boyama",
     category: "ev-boyama",
-    name: "Eşyalı Daire Boyama",
-    shortName: "Eşyalı daire",
+    name: "Daire / Ev Boyama",
+    shortName: "Daire / ev",
     code: "EV-01",
-    icon: "sheet",
-    job: "daire",
-    b2b: false,
-    swatch: "#E9E2D3",
-  },
-  {
-    slug: "bos-daire-boyama",
-    category: "ev-boyama",
-    name: "Boş Daire Boyama",
-    shortName: "Boş daire",
-    code: "EV-02",
     icon: "home",
     job: "daire",
     b2b: false,
-    swatch: "#F3F0E7",
+    swatch: "#E9E2D3",
   },
   {
     slug: "tek-oda-ve-vurgu-duvari",
     category: "ev-boyama",
     name: "Tek Oda ve Vurgu Duvarı",
     shortName: "Tek oda & vurgu duvarı",
-    code: "EV-03",
+    code: "EV-02",
     icon: "wall",
     job: "oda",
     b2b: false,
@@ -120,7 +108,7 @@ export const servicesCatalog: CatalogService[] = [
     category: "ev-boyama",
     name: "Kapı, Kasa ve Süpürgelik Boyama",
     shortName: "Kapı, kasa, süpürgelik",
-    code: "EV-04",
+    code: "EV-03",
     icon: "door",
     job: "dograma",
     b2b: false,
@@ -131,7 +119,7 @@ export const servicesCatalog: CatalogService[] = [
     category: "ev-boyama",
     name: "Mutfak Dolabı Boyama",
     shortName: "Mutfak dolabı",
-    code: "EV-05",
+    code: "EV-04",
     icon: "kitchen",
     job: "mutfak",
     b2b: false,
@@ -201,6 +189,15 @@ export function serviceHref(s: Pick<CatalogService, "slug" | "category">): strin
 export function categoryHref(slug: CategorySlug): string {
   return `/${slug}`;
 }
+
+/**
+ * Eski hizmet adresleri: eşyalı ve boş daire tek "Daire / Ev Boyama" çatısında birleşti.
+ * Eski bağlantılar, paylaşılan hesaplar ve önbellekteki formlar bu eşlemeyle çalışmaya devam eder.
+ */
+export const LEGACY_SERVICE_SLUGS: Record<string, { slug: ServiceSlug; furnished: boolean }> = {
+  "esyali-daire-boyama": { slug: "daire-boyama", furnished: true },
+  "bos-daire-boyama": { slug: "daire-boyama", furnished: false },
+};
 
 export function getCatalogService(slug: string): CatalogService | undefined {
   return servicesCatalog.find((s) => s.slug === slug);

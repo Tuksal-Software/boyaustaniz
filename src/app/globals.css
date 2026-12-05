@@ -25,6 +25,9 @@
   --color-wa: #25d366;
   --color-wa-600: #1ebe5b;
   --color-danger: #c4321c;
+  /* Hata kutuları: açık kırmızı zemin + koyu kırmızı yazı (koyu formlarda da okunur) */
+  --color-danger-soft: #fdecea;
+  --color-danger-ink: #8a2010;
   --color-ok: #127a3a;
 
   --font-sans: var(--font-outfit), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;

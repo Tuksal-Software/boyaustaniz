@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Logo } from "@/components/brand/logo";
 import { IconPhone } from "@/components/icons";
-import { site, telHref } from "@/config/site";
+import { callCta, site, telHref } from "@/config/site";
 import { primaryNav } from "./nav-data";
 import { ServicesMenu } from "./services-menu";
 import { MobileMenu } from "./mobile-menu";
@@ -33,13 +33,16 @@ export function SiteHeader() {
             <a
               href={telHref}
               data-placement="header"
-              className="inline-flex h-11 items-center gap-2 rounded-lg px-2.5 font-semibold text-ink transition-colors hover:text-brand"
-              aria-label={`Telefon: ${site.phone.display}`}
+              className="group inline-flex h-12 items-center gap-2.5 rounded-xl px-1.5 text-ink transition-colors hover:bg-tape-100 xl:pr-3"
             >
-              <span className="grid size-8 place-items-center rounded-full bg-tape">
-                <IconPhone size={17} />
+              <span className="grid size-9 flex-none place-items-center rounded-full bg-tape transition-transform group-hover:scale-105">
+                <IconPhone size={18} />
               </span>
-              <span className="tabular hidden xl:inline">{site.phone.display}</span>
+              {/* Dar masaüstünde menü sığsın diye yalnızca simge; çağrı + numara xl'den itibaren görünür */}
+              <span className="sr-only text-left leading-tight xl:not-sr-only xl:block">
+                <span className="block text-[0.8125rem] font-semibold text-brand">{callCta.short}</span>
+                <span className="tabular block text-[0.9375rem] font-bold">{site.phone.display}</span>
+              </span>
             </a>
             <Link href="/ucretsiz-kesif" className="btn btn-primary btn-sm">
               Ücretsiz keşif

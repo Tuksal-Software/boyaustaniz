@@ -29,6 +29,13 @@ const optionalEnum = <T extends readonly [string, ...string[]]>(values: T) =>
     .union([z.enum(values), z.literal("")])
     .optional()
     .transform((v) => (v ? v : undefined));
+const requiredEnum = <T extends readonly [string, ...string[]]>(values: T, message: string) => z.enum(values, { error: message });
+
+/** Daire / ev boyamada evin durumu (eşyalı ya da boş) */
+export const FURNISHED_OPTIONS = [
+  { value: "esyali", label: "Eşyalı" },
+  { value: "bos", label: "Boş" },
+] as const;
 
 export const WHEN_OPTIONS = [
   { value: "hafta-ici", label: "Hafta içi" },
@@ -36,35 +43,55 @@ export const WHEN_OPTIONS = [
   { value: "fark-etmez", label: "Fark etmez" },
 ] as const;
 
-export const leadSchema = z.object({
+/** Alan hata metinleri (istemci ve sunucu aynı metni gösterir) */
+export const LEAD_MESSAGES = {
+  name: "Adınızı yazın.",
+  phone: "Geçerli bir telefon numarası yazın (05xx xxx xx xx).",
+  service: "Hangi işi yaptırmak istediğinizi seçin.",
+  district: "İlçenizi seçin.",
+  furnished: "Daireniz eşyalı mı, boş mu? Birini seçin.",
+  when: "Keşif için uygun zamanı seçin.",
+  consent: "Devam etmek için aydınlatma metnini onaylayın.",
+} as const;
+
+export const leadSchema = z
+  .object({
   name: z
-    .string({ error: "Adınızı yazın." })
+    .string({ error: LEAD_MESSAGES.name })
     .trim()
-    .min(2, "Adınızı yazın.")
+    .min(2, LEAD_MESSAGES.name)
     .max(80, "Ad en fazla 80 karakter olabilir."),
   phone: z
     .string({ error: "Telefon numaranızı yazın." })
     .transform((v, ctx) => {
       const n = normalizePhone(v);
       if (!n) {
-        ctx.addIssue({ code: "custom", message: "Geçerli bir telefon numarası yazın (05xx xxx xx xx)." });
+        ctx.addIssue({ code: "custom", message: LEAD_MESSAGES.phone });
         return z.NEVER;
       }
       return n;
     }),
-  district: optionalEnum(districtSlugs as [string, ...string[]]),
-  service: optionalEnum(SERVICE_SLUGS),
-  when: optionalEnum(["hafta-ici", "hafta-sonu", "fark-etmez"] as const),
+  // Formdaki tüm kutular ve seçimler zorunlu; yalnızca not isteğe bağlı
+  district: requiredEnum(districtSlugs as [string, ...string[]], LEAD_MESSAGES.district),
+  service: requiredEnum(SERVICE_SLUGS, LEAD_MESSAGES.service),
+  when: requiredEnum(["hafta-ici", "hafta-sonu", "fark-etmez"] as const, LEAD_MESSAGES.when),
+  furnished: optionalEnum(["esyali", "bos"] as const),
   note: z.string().trim().max(1000, "Not en fazla 1000 karakter olabilir.").optional().default(""),
   estimate: z.string().trim().max(600).optional().default(""),
-  consent: z.literal("on", { error: "Devam etmek için aydınlatma metnini onaylayın." }),
+  consent: z.literal("on", { error: LEAD_MESSAGES.consent }),
   /** Bal küpü: gerçek kullanıcılar bu alanı görmez */
   website: z.string().max(0).optional().default(""),
-});
+  })
+  .superRefine((v, ctx) => {
+    // Daire / ev boyamada eşyalı mı boş mu olduğu seçilmeli
+    if (v.service === "daire-boyama" && !v.furnished) {
+      ctx.addIssue({ code: "custom", path: ["furnished"], message: LEAD_MESSAGES.furnished });
+    }
+  });
 
 export type Lead = z.infer<typeof leadSchema>;
 
-export type LeadFieldErrors = Partial<Record<"name" | "phone" | "district" | "service" | "when" | "note" | "consent", string>>;
+export type LeadFieldErrors = Partial<Record<"name" | "phone" | "district" | "service" | "when" | "furnished" | "note" | "consent", string>>;
 
 export type LeadState =
   | { status: "idle" }

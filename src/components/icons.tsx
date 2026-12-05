@@ -97,13 +97,6 @@ export const IconRoller = (p: IconProps) => (
   </Base>
 );
 
-export const IconBrush = (p: IconProps) => (
-  <Base {...p}>
-    <path d="M14.6 3.6 20.4 9.4 12 17.8 6.2 12z" />
-    <path d="m9.1 9.1 5.8 5.8" />
-    <path d="M6.2 12 3.5 20.5l8.5-2.7" />
-  </Base>
-);
 
 export const IconInvoice = (p: IconProps) => (
   <Base {...p}>
@@ -305,20 +298,7 @@ export const IconSend = (p: IconProps) => (
   </Base>
 );
 
-export const IconUndo = (p: IconProps) => (
-  <Base {...p}>
-    <path d="M8.5 5.5 4 10l4.5 4.5" />
-    <path d="M4 10h10a6 6 0 0 1 0 12h-3" />
-  </Base>
-);
 
-export const IconEraser = (p: IconProps) => (
-  <Base {...p}>
-    <path d="m7.5 19.5-3.3-3.3a1.6 1.6 0 0 1 0-2.3l9.6-9.6a1.6 1.6 0 0 1 2.3 0l4.1 4.1a1.6 1.6 0 0 1 0 2.3l-8.8 8.8" />
-    <path d="M7.5 19.5h12" />
-    <path d="m9.3 8.7 6.4 6.4" />
-  </Base>
-);
 
 export const IconImage = (p: IconProps) => (
   <Base {...p}>
@@ -348,29 +328,5 @@ export const IconShare = (p: IconProps) => (
     <circle cx="6.5" cy="12" r="2.5" />
     <circle cx="17.5" cy="18.5" r="2.5" />
     <path d="m8.7 10.7 6.6-3.9M8.7 13.3l6.6 3.9" />
-  </Base>
-);
-
-export const IconCompare = (p: IconProps) => (
-  <Base {...p}>
-    <rect x="3.5" y="4.5" width="17" height="15" rx="2.5" />
-    <path d="M12 2.5v19" />
-    <path d="M12 4.5h6.5a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H12z" fill="currentColor" stroke="none" opacity=".25" />
-  </Base>
-);
-
-/** Dokunarak seç (artı imleç) */
-export const IconTapAdd = (p: IconProps) => (
-  <Base {...p}>
-    <circle cx="12" cy="12" r="7.5" />
-    <path d="M12 8.5v7M8.5 12h7" />
-  </Base>
-);
-
-/** Hariç tut (eksi imleç) */
-export const IconTapRemove = (p: IconProps) => (
-  <Base {...p}>
-    <circle cx="12" cy="12" r="7.5" />
-    <path d="M8.5 12h7" />
   </Base>
 );

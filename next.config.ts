@@ -9,8 +9,23 @@ const securityHeaders = [
   { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), payment=(), usb=()" },
 ];
 
+/** Derleme ayı (İstanbul saati, "2026-12"): önceden üretilen HTML'deki ay etiketi; tarayıcı güncel aya geçer */
+const buildMonth = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Istanbul", year: "numeric", month: "2-digit" })
+  .format(new Date())
+  .slice(0, 7);
+
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  env: { NEXT_PUBLIC_BUILD_MONTH: buildMonth },
+  // Fotoğraflar destekleyen tarayıcıya AVIF (WebP'den ~%20 küçük), diğerlerine WebP olarak sunulur
+  images: { formats: ["image/avif", "image/webp"] },
+  redirects() {
+    // Eşyalı ve boş daire boyama tek "Daire / Ev Boyama" sayfasında birleşti
+    return [
+      { source: "/ev-boyama/esyali-daire-boyama", destination: "/ev-boyama/daire-boyama", permanent: true },
+      { source: "/ev-boyama/bos-daire-boyama", destination: "/ev-boyama/daire-boyama", permanent: true },
+    ];
+  },
   headers() {
     return [
       { source: "/:path*", headers: securityHeaders },

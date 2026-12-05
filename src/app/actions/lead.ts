@@ -3,6 +3,7 @@
 import { headers } from "next/headers";
 import { leadSchema, type LeadFieldErrors, type LeadState } from "@/lib/lead-schema";
 import { deliverLead, leadWhatsappText } from "@/lib/lead-delivery";
+import { LEGACY_SERVICE_SLUGS } from "@/content/catalog";
 
 const WINDOW_MS = 10 * 60 * 1000;
 const MAX_PER_WINDOW = 5;
@@ -26,11 +27,17 @@ function makeRef(now: number): string {
 export async function submitLead(_prev: LeadState, formData: FormData): Promise<LeadState> {
   const now = Date.now();
   const values = Object.fromEntries(
-    ["name", "phone", "district", "service", "when", "note", "estimate", "consent", "website", "page", "startedAt"].map((k) => [
+    ["name", "phone", "district", "service", "when", "furnished", "note", "estimate", "consent", "website", "page", "startedAt"].map((k) => [
       k,
       String(formData.get(k) ?? ""),
     ]),
   );
+  // Eski formlar (önbellekte kalmış sayfalar): eşyalı/boş daire → daire-boyama + eşyalı/boş
+  const legacy = LEGACY_SERVICE_SLUGS[values.service];
+  if (legacy) {
+    values.service = legacy.slug;
+    if (!values.furnished) values.furnished = legacy.furnished ? "esyali" : "bos";
+  }
 
   const parsed = leadSchema.safeParse({ ...values, consent: values.consent || undefined });
   if (!parsed.success) {
@@ -58,7 +65,7 @@ export async function submitLead(_prev: LeadState, formData: FormData): Promise<
   if (rateLimited(ip, now)) {
     return {
       status: "error",
-      message: "Kısa sürede çok sayıda talep aldık. Lütfen bizi arayın ya da WhatsApp'tan yazın.",
+      message: "Kısa sürede çok sayıda talep aldık.",
       whatsappText,
     };
   }
@@ -75,7 +82,7 @@ export async function submitLead(_prev: LeadState, formData: FormData): Promise<
   if (!ok) {
     return {
       status: "error",
-      message: "Talebinizi şu an iletemedik. Aynı bilgileri tek dokunuşla WhatsApp'tan gönderebilirsiniz.",
+      message: "Talebinizi şu an iletemedik.",
       whatsappText,
     };
   }

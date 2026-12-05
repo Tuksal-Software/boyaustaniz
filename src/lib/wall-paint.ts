@@ -125,6 +125,27 @@ function sobel2(ch: Float32Array, i: number, w: number): number {
   return gx * gx + gy * gy;
 }
 
+/**
+ * Yalnızca gölgeleme için doğrusal parlaklık haritası (analyze() içindekiyle aynı).
+ * Duvar maskesi hazır gelen örnek odada tam analize gerek kalmaz.
+ */
+export function luminance(rgba: Uint8ClampedArray, w: number, h: number): Float32Array {
+  const n = w * h;
+  const Y = new Float32Array(n);
+  for (let i = 0, j = 0; i < n; i++, j += 4) {
+    Y[i] = 0.2126729 * SRGB_TO_LINEAR[rgba[j]] + 0.7151522 * SRGB_TO_LINEAR[rgba[j + 1]] + 0.072175 * SRGB_TO_LINEAR[rgba[j + 2]];
+  }
+  boxBlur(Y, w, h, 1, Y);
+  return Y;
+}
+
+/** Yumuşak kenarlı kapsama haritasından (0..255) duvarın referans parlaklığı */
+export function referenceLuminanceFromAlpha(alpha: Uint8Array, Y: Float32Array): number {
+  const labels = new Uint8Array(alpha.length);
+  for (let i = 0; i < alpha.length; i++) if (alpha[i] > 127) labels[i] = 1;
+  return referenceLuminance(labels, Y, 1);
+}
+
 export function analyze(rgba: Uint8ClampedArray, w: number, h: number): Analysis {
   const n = w * h;
   const R = new Float32Array(n);
@@ -362,8 +383,9 @@ export type Seed = { x: number; y: number; include: boolean };
  * region içindeki her pikseli, kenarlardan en az geçerek ulaşılan tohuma atar ve "dahil" tohumlarına düşenleri döndürür.
  * Yumuşak köşelerde (beyaz duvar–beyaz tavan) bile sınır, iki tohum arasındaki en güçlü kenar sırtına oturur.
  * Adım maliyeti yalnızca hedef piksele bağlı olduğundan her piksel bir kez kesinleşir (kova kuyruğu, O(n)).
+ * `keepUnreached`: hiçbir tohumun ulaşamadığı (ayrık) parçalar atılmaz, olduğu gibi kalır.
  */
-export function geodesicSplit(an: Analysis, region: Uint8Array, seeds: Seed[]): Uint8Array {
+export function geodesicSplit(an: Analysis, region: Uint8Array, seeds: Seed[], keepUnreached = false): Uint8Array {
   const { w, h, grad } = an;
   const n = w * h;
   const owner = new Uint8Array(n); // 0: yok, 1: dahil, 2: hariç
@@ -427,7 +449,7 @@ export function geodesicSplit(an: Analysis, region: Uint8Array, seeds: Seed[]): 
   }
 
   const out = new Uint8Array(n);
-  for (let i = 0; i < n; i++) out[i] = owner[i] === 1 ? 1 : 0;
+  for (let i = 0; i < n; i++) out[i] = owner[i] === 1 || (keepUnreached && region[i] && !owner[i]) ? 1 : 0;
   return cleanMask(out, w, h);
 }
 

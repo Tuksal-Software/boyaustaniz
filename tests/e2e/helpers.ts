@@ -14,7 +14,7 @@ export const KEY_PAGES = [
   "/",
   "/hizmetler",
   "/ev-boyama",
-  "/ev-boyama/esyali-daire-boyama",
+  "/ev-boyama/daire-boyama",
   "/ev-boyama/mutfak-dolabi-boyama",
   "/bina-boyama/dis-cephe-boyama",
   "/is-yeri-boyama/ofis-boyama",

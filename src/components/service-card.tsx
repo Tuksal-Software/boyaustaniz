@@ -1,17 +1,32 @@
+import Image from "next/image";
 import Link from "next/link";
 import type { CatalogService } from "@/content/catalog";
+import { servicePhotos } from "@/content/photos";
 import { serviceHref } from "@/content/catalog";
 import { ServiceIcon } from "./service-icon";
 import { IconArrowRight } from "./icons";
 
-/** Boya kartelası çipi görünümünde hizmet kartı */
+/** Hizmet kartı: konuya özel fotoğraf, altında kartela çipi gibi renk şeridi */
 export function ServiceCard({ service, description }: { service: CatalogService; description?: string }) {
+  const photo = servicePhotos[service.slug];
   return (
     <Link
       href={serviceHref(service)}
       className="group relative flex h-full flex-col overflow-hidden rounded-[1.125rem] bg-white shadow-card transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-[0_24px_40px_-24px_rgb(15_27_61/0.55)]"
     >
-      <div className="relative h-28 sm:h-32" style={{ background: service.swatch }}>
+      <div className="relative aspect-[2/1] sm:aspect-[16/10]" style={{ background: service.swatch }}>
+        <div className="absolute inset-0 overflow-hidden">
+          {/* Kart bağlantısının adı başlıktan gelir; fotoğraf burada süs (aynı fotoğraf hizmet sayfasında açıklamasıyla yer alır) */}
+          <Image
+            src={photo.src}
+            alt=""
+            fill
+            sizes="(min-width: 1280px) 22vw, (min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+            placeholder="blur"
+            className="object-cover transition-transform duration-500 group-hover:scale-[1.04] motion-reduce:transition-none"
+          />
+        </div>
+        <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-1.5" style={{ background: service.swatch }} />
         <span className="tabular absolute top-3 left-3.5 rounded-[5px] bg-white/90 px-1.5 py-0.5 text-[0.6875rem] font-semibold tracking-[0.12em] text-ink">{service.code}</span>
         <span
           className="absolute right-4 bottom-0 grid size-12 translate-y-1/2 place-items-center rounded-xl bg-ink text-white shadow-[0_8px_16px_-8px_rgb(15_27_61/0.6)] transition-colors group-hover:bg-brand"

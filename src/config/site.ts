@@ -21,7 +21,7 @@ export const site = {
     defaultMessage:
       "Merhaba, boya badana için bilgi ve ücretsiz keşif randevusu almak istiyorum.",
   },
-  email: "info@boyaustaniz.com",
+  email: "info.boyaustaniz@gmail.com",
   hours: {
     label: "Her gün 08:00 – 20:00",
     weekdays: "Pazartesi – Cumartesi 08:00 – 20:00",
@@ -39,6 +39,12 @@ export const site = {
 } as const;
 
 export const telHref = `tel:${site.phone.e164}`;
+
+/** Telefon butonlarındaki eylem çağrısı (numarayla birlikte gösterilir) */
+export const callCta = {
+  short: "Hemen arayın",
+  long: "Ücretsiz keşif için hemen arayın",
+} as const;
 
 export function whatsappHref(message: string = site.whatsapp.defaultMessage): string {
   return `https://wa.me/${site.whatsapp.number}?text=${encodeURIComponent(message)}`;

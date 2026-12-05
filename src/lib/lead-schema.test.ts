@@ -31,7 +31,8 @@ describe("leadSchema", () => {
     name: "Ayşe Yılmaz",
     phone: "0535 589 20 71",
     district: "kadikoy",
-    service: "esyali-daire-boyama",
+    service: "daire-boyama",
+    furnished: "esyali",
     when: "hafta-sonu",
     note: "",
     estimate: "",
@@ -60,13 +61,31 @@ describe("leadSchema", () => {
     }
   });
 
+  it("daire / ev boyamada eşyalı mı boş mu seçilmesini ister", () => {
+    const r = leadSchema.safeParse({ ...valid, furnished: "" });
+    expect(r.success).toBe(false);
+    if (!r.success) expect(r.error.issues.map((i) => i.path[0])).toContain("furnished");
+    expect(leadSchema.safeParse({ ...valid, furnished: "bos" }).success).toBe(true);
+    expect(leadSchema.safeParse({ ...valid, furnished: "yarim" }).success).toBe(false);
+    // diğer hizmetlerde sorulmaz
+    expect(leadSchema.safeParse({ ...valid, service: "ofis-boyama", furnished: "" }).success).toBe(true);
+  });
+
   it("bilinmeyen ilçe ve hizmeti reddeder", () => {
     expect(leadSchema.safeParse({ ...valid, district: "atlantis" }).success).toBe(false);
     expect(leadSchema.safeParse({ ...valid, service: "uzay" }).success).toBe(false);
   });
 
-  it("boş isteğe bağlı alanları kabul eder", () => {
+  it("hizmet, ilçe ve uygun zaman zorunlu; yalnızca not isteğe bağlı", () => {
     const r = leadSchema.safeParse({ ...valid, district: "", service: "", when: "" });
-    expect(r.success).toBe(true);
+    expect(r.success).toBe(false);
+    if (!r.success) {
+      const fields = r.error.issues.map((i) => i.path[0]);
+      expect(fields).toEqual(expect.arrayContaining(["district", "service", "when"]));
+      expect(r.error.issues.find((i) => i.path[0] === "district")?.message).toBe("İlçenizi seçin.");
+    }
+    expect(leadSchema.safeParse({ ...valid, note: "" }).success).toBe(true);
+    const missing = leadSchema.safeParse({ name: "Ayşe", phone: "05355892071", consent: "on" });
+    expect(missing.success).toBe(false);
   });
 });

@@ -38,7 +38,7 @@ export default function Page() {
                   {c.name} sayfası <IconArrowRight size={18} />
                 </Link>
               </div>
-              <ul className={`mt-10 grid gap-4 sm:grid-cols-2 ${list.length > 3 ? "lg:grid-cols-3 xl:grid-cols-5" : "lg:grid-cols-3"}`}>
+              <ul className={`mt-10 grid gap-4 sm:grid-cols-2 ${list.length === 4 ? "lg:grid-cols-4" : list.length > 4 ? "lg:grid-cols-3 xl:grid-cols-5" : "lg:grid-cols-3"}`}>
                 {list.map((s) => (
                   <li key={s.slug}>
                     <ServiceCard service={s} description={getService(s.slug)?.menuDescription} />

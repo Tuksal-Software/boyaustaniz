@@ -115,10 +115,9 @@ export function RoomScene({
           <g>
             <rect x="236" y="398" width="58" height="62" rx="6" fill="#0F1B3D" />
             <rect x="236" y="392" width="58" height="12" rx="4" fill="#2E3A5C" />
+            {/* Kova etiketi: boya damlası (yazı yok; küçük ekranda anlamsız harf gibi görünmesin) */}
             <rect x="244" y="414" width="42" height="22" rx="4" fill="#FFC93C" />
-            <text x="265" y="430" textAnchor="middle" fontSize="13" fontWeight="700" fill="#0F1B3D" fontFamily="var(--font-outfit), sans-serif">
-              bu
-            </text>
+            <path d="M265 417.5 C268.5 422.5 270.5 425.5 270.5 428.2 A5.5 5.5 0 0 1 259.5 428.2 C259.5 425.5 261.5 422.5 265 417.5 Z" style={wallFill} stroke="#0F1B3D" strokeWidth="1.6" />
           </g>
 
           {/* Rulo */}

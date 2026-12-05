@@ -41,7 +41,7 @@ type Props = {
 };
 
 export function Calculator({
-  initialService = "esyali-daire-boyama",
+  initialService = "daire-boyama",
   initialDistrict,
   servicePicker = true,
   syncUrl = false,
@@ -229,15 +229,16 @@ export function Calculator({
         </aside>
       </div>
 
-      <div ref={formRef} id="fiyati-sabitle" className="scroll-mt-[calc(var(--header-h)+1rem)]">
+      <div ref={formRef} id="kesif-formu" className="scroll-mt-[calc(var(--header-h)+1rem)]">
         {showForm ? (
           <div className="mt-12 grid gap-8 rounded-[1.5rem] bg-ink p-6 text-white on-dark sm:p-10 lg:grid-cols-12">
             <div className="lg:col-span-5">
               <span className="tape">Son adım</span>
-              <h3 className="heading-md mt-4">Fiyatı yerinde sabitleyelim.</h3>
+              <h3 className="heading-md mt-4">Kesin fiyat için ücretsiz keşif.</h3>
               <p className="mt-3 text-white/75">
-                Ücretsiz keşifte ölçüyü alır, duvarları birlikte inceler ve size yazılı, sabit bir teklif veririz. Teklif
-                imzalandıktan sonra fiyat değişmez.
+                Bilgilerinizi bırakın, sizi arayıp keşif gününü planlayalım. Keşifte ölçüyü alır, duvarları birlikte inceler ve
+                kesin fiyatı yazılı teklifle veririz. Keşif ücretsizdir, sizi hiçbir şeye bağlamaz; anlaştığımız fiyat sonradan
+                değişmez.
               </p>
               <p className="mt-5 rounded-xl bg-white/10 p-4 text-[0.9375rem] text-white/85">
                 <span className="block text-xs font-semibold tracking-[0.14em] text-white/55 uppercase">Hesabınız</span>
@@ -245,7 +246,13 @@ export function Calculator({
               </p>
             </div>
             <div className="lg:col-span-7">
-              <LeadForm service={service} district={district || undefined} estimate={estimateText} dark />
+              <LeadForm
+                service={service}
+                district={district || undefined}
+                furnished={input.kind === "daire" ? input.furnished : undefined}
+                estimate={estimateText}
+                dark
+              />
             </div>
           </div>
         ) : null}

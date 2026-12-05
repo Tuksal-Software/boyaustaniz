@@ -2,7 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import { useEffect } from "react";
-import { site, telHref, whatsappHref } from "@/config/site";
+import { callCta, site, telHref, whatsappHref } from "@/config/site";
 import { whatsappMessageForPath } from "@/lib/page-context";
 import { track } from "@/lib/track";
 import { IconPhone, IconWhatsApp } from "@/components/icons";
@@ -43,20 +43,28 @@ export function ConversionDock() {
           <a
             href={telHref}
             data-placement="dock"
-            className="btn btn-primary min-h-[3.125rem] text-base"
+            className="btn btn-primary min-h-[3.25rem] gap-2.5 py-1.5 text-base"
           >
-            <IconPhone size={20} />
-            Hemen Ara<span className="sr-only">: {site.phone.display}</span>
+            <IconPhone size={20} className="flex-none" />
+            <span className="text-left leading-tight">
+              <span className="block">Hemen Ara</span>
+              <span className="block text-[0.75rem] font-medium text-white/85">Ücretsiz keşif</span>
+            </span>
+            <span className="sr-only">: {site.phone.display}</span>
           </a>
           <a
             href={wa}
             data-placement="dock"
             target="_blank"
             rel="noopener"
-            className="btn btn-wa min-h-[3.125rem] text-base"
+            className="btn btn-wa min-h-[3.25rem] gap-2.5 py-1.5 text-base"
           >
-            <IconWhatsApp size={22} />
-            WhatsApp<span className="sr-only"> (yeni sekmede açılır)</span>
+            <IconWhatsApp size={22} className="flex-none" />
+            <span className="text-left leading-tight">
+              <span className="block">WhatsApp</span>
+              <span className="block text-[0.75rem] font-medium text-ink/75">Fotoğraf gönderin</span>
+            </span>
+            <span className="sr-only"> (yeni sekmede açılır)</span>
           </a>
         </div>
       </nav>
@@ -81,11 +89,13 @@ export function ConversionDock() {
         <a
           href={telHref}
           data-placement="dock"
-          className="btn btn-primary h-14 rounded-2xl pr-5 pl-4 shadow-float"
+          className="btn btn-primary h-16 gap-2.5 rounded-2xl pr-4 pl-3.5 shadow-float"
         >
-          <IconPhone size={22} />
-          <span className="sr-only">Hemen ara: </span>
-          <span className="tabular text-[1rem]">{site.phone.display}</span>
+          <IconPhone size={22} className="flex-none" />
+          <span className="text-left leading-tight">
+            <span className="block text-[0.75rem] font-medium text-white/85">{callCta.long}</span>
+            <span className="tabular block text-[1.0625rem] font-bold">{site.phone.display}</span>
+          </span>
         </a>
       </nav>
     </>

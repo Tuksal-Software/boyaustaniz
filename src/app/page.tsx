@@ -92,7 +92,7 @@ export default function HomePage() {
                 "İşçilik, boya ve hazırlık kalem kalem",
                 "Kaç litre boya, kaç usta, kaç iş günü",
                 "Hesabı WhatsApp'tan tek dokunuşla gönderme",
-                "Keşifte yazılı, sabit fiyata dönüşür",
+                "Kesin fiyat ücretsiz keşifte, yazılı olarak",
               ].map((t) => (
                 <li key={t} className="flex items-start gap-3 text-[1.0625rem]">
                   <span className="mt-0.5 grid size-6 flex-none place-items-center rounded-md bg-brand text-white">
@@ -120,7 +120,7 @@ export default function HomePage() {
               id="palette-title"
               eyebrow="Renk kartelası"
               title="1.284 iç, 522 dış cephe rengi."
-              lede="Filli Boya'nın tüm kartelası, Permolit ve RAL kodları sitemizde. Rengi seçin, odanızın fotoğrafını yükleyip kendi duvarınızda görün."
+              lede="Filli Boya'nın tüm kartelası, Permolit ve RAL kodları sitemizde. Bir renge dokunun, örnek odanın duvarlarında hemen görün; dilerseniz kendi odanızın fotoğrafında deneyin."
             />
             <div className="mt-8 flex flex-wrap gap-2.5">
               <Link href="/renk-kartelasi" className="btn btn-primary">

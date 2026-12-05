@@ -7,6 +7,8 @@ import { FaqList } from "@/components/ui/faq-list";
 import { IconCalendar, IconCheck, IconClock, IconPhone, IconSurvey, IconWhatsApp } from "@/components/icons";
 import { site, telHref, whatsappHref } from "@/config/site";
 import { pageMetadata } from "@/lib/seo";
+import { PhotoFrame } from "@/components/ui/photo-frame";
+import { surveyPhoto } from "@/content/photos";
 import type { QA } from "@/content/services";
 
 export const metadata: Metadata = pageMetadata({
@@ -76,6 +78,7 @@ export default function Page() {
                   </li>
                 ))}
               </ol>
+              <PhotoFrame photo={surveyPhoto} sizes="(min-width: 1280px) 30rem, 38vw" aspect="aspect-[16/10]" className="mt-10" />
             </div>
           </div>
 
@@ -85,7 +88,7 @@ export default function Page() {
             </div>
             <div className="mt-5 grid gap-3 sm:grid-cols-2">
               <a href={telHref} data-placement="kesif-page" className="btn btn-ink">
-                <IconPhone size={20} /> <span className="tabular">{site.phone.display}</span>
+                <IconPhone size={20} /> Hemen arayın: <span className="tabular">{site.phone.display}</span>
               </a>
               <a href={whatsappHref()} target="_blank" rel="noopener" data-placement="kesif-page" className="btn btn-wa">
                 <IconWhatsApp size={20} /> WhatsApp&apos;tan yazın
@@ -101,6 +104,7 @@ export default function Page() {
       <Section tone="white" labelledBy="next-title" className="lg:hidden">
         <div className="container-x">
           <SectionHeading id="next-title" title="Formdan sonra ne oluyor?" />
+          <PhotoFrame photo={surveyPhoto} sizes="(min-width: 640px) 36rem, 100vw" aspect="aspect-[16/10]" className="mt-8 max-w-xl" />
           <ol className="mt-8 space-y-6">
             {NEXT_STEPS.map(({ icon: Icon, t, d }) => (
               <li key={t} className="flex gap-4">

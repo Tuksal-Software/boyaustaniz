@@ -1,18 +1,45 @@
 import type { ReactNode } from "react";
 
-export function FieldLabel({ htmlFor, children, optional }: { htmlFor: string; children: ReactNode; optional?: boolean }) {
+export function FieldLabel({
+  htmlFor,
+  children,
+  optional,
+  dark,
+}: {
+  htmlFor: string;
+  children: ReactNode;
+  optional?: boolean;
+  /** Koyu zeminde (açık renk yazı) */
+  dark?: boolean;
+}) {
   return (
-    <label htmlFor={htmlFor} className="mb-1.5 flex items-baseline justify-between text-[0.9375rem] font-medium text-ink">
+    <label
+      htmlFor={htmlFor}
+      className={`mb-1.5 flex items-baseline justify-between text-[0.9375rem] font-medium ${dark ? "text-white" : "text-ink"}`}
+    >
       {children}
-      {optional ? <span className="text-xs font-normal text-ink-40">isteğe bağlı</span> : null}
+      {optional ? <span className={`text-xs font-normal ${dark ? "text-white/65" : "text-ink-60"}`}>isteğe bağlı</span> : null}
     </label>
   );
 }
 
-export function FieldError({ id, children }: { id: string; children?: string }) {
+/**
+ * Alan hatası. Koyu zeminde koyu kırmızı yazı okunmadığı için açık zemin üzerinde gösterilir;
+ * açık zeminde kırmızı yazı yeterince kontrastlıdır.
+ */
+export function FieldError({ id, children, dark }: { id: string; children?: string; dark?: boolean }) {
   if (!children) return null;
   return (
-    <p id={id} role="alert" className="mt-1.5 text-sm font-medium text-danger">
+    <p
+      id={id}
+      role="alert"
+      className={`mt-1.5 flex items-start gap-1.5 text-sm font-medium ${
+        dark ? "rounded-lg bg-danger-soft px-2.5 py-1.5 text-danger-ink" : "text-danger"
+      }`}
+    >
+      <span aria-hidden="true" className="mt-[0.0625rem] grid size-4 flex-none place-items-center rounded-full bg-danger text-[0.6875rem] font-bold text-white">
+        !
+      </span>
       {children}
     </p>
   );

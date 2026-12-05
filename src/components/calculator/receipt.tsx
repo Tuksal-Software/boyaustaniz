@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { formatTL, PRICING, type Estimate } from "@/lib/pricing";
+import { formatTL, type Estimate } from "@/lib/pricing";
+import { CurrentMonth } from "@/components/ui/current-month";
 import { IconArrowRight, IconCheck, IconWhatsApp } from "@/components/icons";
 
 /**
@@ -40,7 +41,9 @@ export function Receipt({
       <div className="px-6 pt-6 sm:px-7">
         <div className="flex items-center justify-between gap-3">
           <p className="text-[0.6875rem] font-semibold tracking-[0.18em] text-ink-60 uppercase">Tahmini fiyat</p>
-          <p className="text-[0.6875rem] font-medium text-ink-40">{PRICING.version}</p>
+          <p className="text-[0.6875rem] font-medium text-ink-40">
+            <CurrentMonth />
+          </p>
         </div>
         <p className="mt-1 text-[0.9375rem] leading-snug font-medium text-ink-80">{title}</p>
 
@@ -83,14 +86,14 @@ export function Receipt({
         <p className="mt-4 flex gap-2.5 rounded-xl bg-brand-50 p-3.5 text-[0.875rem] leading-snug text-ink-80">
           <IconCheck size={18} className="mt-0.5 flex-none text-brand" />
           <span>
-            Bu bir tahmindir. Ücretsiz keşifte <strong className="text-ink">yazılı, sabit fiyata</strong> dönüşür ve
-            sonradan değişmez.
+            Bu fiyat bir <strong className="text-ink">tahmindir</strong>. Kesin fiyatı ücretsiz keşifte yerinde ölçüp{" "}
+            <strong className="text-ink">yazılı olarak</strong> veririz; anlaştığımız fiyat sonradan değişmez.
           </span>
         </p>
 
         <div className="mt-5 grid gap-2.5">
           <button type="button" onClick={onLock} className="btn btn-primary w-full">
-            Bu fiyatı sabitle: ücretsiz keşif <IconArrowRight size={20} />
+            Kesin fiyat için ücretsiz keşif <IconArrowRight size={20} />
           </button>
           <a
             href={whatsappUrl}

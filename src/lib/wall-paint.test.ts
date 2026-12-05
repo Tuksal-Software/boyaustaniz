@@ -211,4 +211,20 @@ describe("hariç tutma (jeodezik ayırma)", () => {
       expect(at(out, w, x, 110)).toBe(1);
     }
   });
+
+  it("keepUnreached: hiçbir tohumun ulaşmadığı ayrık parça korunur", () => {
+    const region = new Uint8Array(w * h);
+    for (let y = 60; y <= 110; y++) {
+      for (let x = 5; x <= 40; x++) region[y * w + x] = 1;
+      for (let x = 115; x <= 155; x++) region[y * w + x] = 1;
+    }
+    const seeds = [{ x: 20, y: 80, include: false }];
+    const dropped = geodesicSplit(an, region, seeds);
+    const kept = geodesicSplit(an, region, seeds, true);
+    expect(at(dropped, w, 135, 85)).toBe(0);
+    expect(at(kept, w, 135, 85)).toBe(1);
+    // Hariç tohumunun bulunduğu parça her iki durumda da çıkarılır
+    expect(at(kept, w, 20, 80)).toBe(0);
+    expect(at(dropped, w, 20, 80)).toBe(0);
+  });
 });

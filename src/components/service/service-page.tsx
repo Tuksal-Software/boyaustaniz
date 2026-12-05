@@ -12,6 +12,8 @@ import { FaqList } from "@/components/ui/faq-list";
 import { CtaBand } from "@/components/ui/cta-band";
 import { ServiceCard } from "@/components/service-card";
 import { JsonLd } from "@/components/seo/json-ld";
+import { PhotoFrame } from "@/components/ui/photo-frame";
+import { servicePhotos } from "@/content/photos";
 import { IconArrowRight, IconCheck, IconInvoice, IconMoon, IconPhone, IconPlus, IconWhatsApp } from "@/components/icons";
 import { categoryHref, getCatalogCategory, getCatalogService, serviceHref, servicesCatalog, servicesIn } from "@/content/catalog";
 import { getService, type Service } from "@/content/services";
@@ -21,20 +23,6 @@ import { site, telHref, whatsappHref } from "@/config/site";
 import type { QuoteSample } from "@/components/trust/quote-document";
 
 const QUOTES: Partial<Record<Service["slug"], QuoteSample>> = {
-  "bos-daire-boyama": {
-    place: "Ataşehir · Barbaros",
-    job: "3+1 boş daire · 115 m²",
-    scope: [
-      "Duvarlar ve tavanlar, 2 kat silinebilir boya",
-      "Zemin koruma örtüsü, kasa ve prizlere bant",
-      "Çatlak ve dübel deliklerine alçı, zımpara, astar",
-      "Kapı kasaları ve süpürgelik kenarları",
-      "Teslim öncesi zemin süpürme ve silme",
-    ],
-    start: "Pazartesi 08:30",
-    end: "Çarşamba 17:00",
-    total: "36.250 TL",
-  },
   "dis-cephe-boyama": {
     place: "Kadıköy · Göztepe",
     job: "6 katlı apartman · dış cephe",
@@ -144,6 +132,12 @@ export function ServicePage({ service }: { service: Service }) {
               title="Fiyata neler dahil?"
               lede="Teklifte yazan her kalem fiyata dahildir. Ayrıca fiyatlanan işleri baştan söyleriz; sonradan eklenmez."
             />
+            <PhotoFrame
+              photo={servicePhotos[service.slug]}
+              sizes="(min-width: 1280px) 26rem, (min-width: 1024px) 30vw, (min-width: 640px) 36rem, 100vw"
+              aspect="aspect-[16/10] lg:aspect-[4/3]"
+              className="mt-8 max-w-xl"
+            />
           </div>
           <div className="grid gap-6 lg:col-span-8 lg:grid-cols-[1.5fr_1fr]">
             <div className="rounded-2xl bg-paper p-6 sm:p-8">
@@ -235,7 +229,7 @@ export function ServicePage({ service }: { service: Service }) {
             id="calc-title"
             eyebrow="Fiyat hesaplayıcı"
             title={`${cs.shortName} için tahmini fiyat`}
-            lede="Ölçü ve tercihlerinizi girin; işçilik, boya ve hazırlık kalem kalem görünsün. Keşifte yazılı, sabit fiyata dönüşür."
+            lede="Ölçü ve tercihlerinizi girin; işçilik, boya ve hazırlık kalem kalem görünsün. Kesin fiyatı ücretsiz keşifte yazılı olarak veririz."
           />
           <div className="mt-12">
             <Calculator initialService={service.slug} servicePicker={false} />
@@ -252,7 +246,7 @@ export function ServicePage({ service }: { service: Service }) {
               <p className="text-[0.9375rem] text-ink-80">Sorunuzun cevabı burada yoksa ustamıza doğrudan sorun.</p>
               <div className="mt-4 grid gap-2.5">
                 <a href={telHref} data-placement="service-faq" className="btn btn-primary btn-sm">
-                  <IconPhone size={18} /> <span className="tabular">{site.phone.display}</span>
+                  <IconPhone size={18} /> Hemen arayın: <span className="tabular">{site.phone.display}</span>
                 </a>
                 <a href={whatsappHref(waText)} target="_blank" rel="noopener" data-placement="service-faq" className="btn btn-wa btn-sm">
                   <IconWhatsApp size={18} /> WhatsApp&apos;tan sorun

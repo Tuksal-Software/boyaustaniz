@@ -124,13 +124,14 @@ export function MobileMenu() {
             </ul>
 
             <div className="mt-8 rounded-2xl bg-ink p-5 text-white on-dark">
-              <p className="text-sm text-white/70">{site.hours.label}</p>
+              <p className="text-[0.9375rem] font-semibold text-tape">Ücretsiz keşif için hemen arayın</p>
               <a href={telHref} data-placement="menu" className="mt-1 block text-2xl font-semibold tabular">
                 {site.phone.display}
               </a>
+              <p className="mt-1 text-sm text-white/70">{site.hours.label}</p>
               <div className="mt-4 grid grid-cols-2 gap-2.5">
                 <a href={telHref} data-placement="menu" className="btn btn-tape btn-sm">
-                  <IconPhone size={18} /> Ara
+                  <IconPhone size={18} /> Hemen ara
                 </a>
                 <a
                   href={whatsappHref()}

@@ -1,25 +1,11 @@
 "use client";
 
+import NextImage from "next/image";
 import Link from "next/link";
-import { useCallback, useEffect, useId, useRef, useState } from "react";
+import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import type { PaletteSummary } from "@/content/colors-summary";
 import { ColorPicker, shortSetLabel } from "@/components/palette/color-picker";
-import {
-  IconArrowRight,
-  IconBrush,
-  IconCamera,
-  IconCompare,
-  IconClose,
-  IconDownload,
-  IconEraser,
-  IconImage,
-  IconPlus,
-  IconShare,
-  IconTapAdd,
-  IconTapRemove,
-  IconUndo,
-  IconWhatsApp,
-} from "@/components/icons";
+import { IconArrowRight, IconCamera, IconDownload, IconImage, IconShare, IconWhatsApp } from "@/components/icons";
 import { site, whatsappHref } from "@/config/site";
 import { track } from "@/lib/track";
 import { isPaletteSetId, type PickedColor } from "@/lib/palette";
@@ -29,247 +15,217 @@ import {
   growRegion,
   hexToRgbTuple,
   layerAlpha,
-  paintStroke,
+  luminance,
   referenceLuminance,
+  referenceLuminanceFromAlpha,
   render,
   type Analysis,
-  type Layer,
   type Seed,
 } from "@/lib/wall-paint";
 
 // ---------------------------------------------------------------------------
-// Tipler
+// Örnek oda: fotoğraf ve duvarların hazır (elle ayıklanmış) kapsama haritası.
+// Duvar seçimi önceden yapıldığı için kullanıcı yalnızca renge dokunur.
 
-type Tool = "include" | "exclude" | "brush" | "erase";
+export const SAMPLE_ROOM = {
+  src: "/visualizer/ornek-oda.jpg",
+  mask: "/visualizer/ornek-oda-duvar.png",
+  width: 1400,
+  height: 935,
+} as const;
 
-type Surface = {
-  id: number;
-  color: PickedColor;
-  tolerance: number;
-  seeds: Seed[];
-  /** Dahil tohumlarından büyütülen bölgelerin birleşimi */
-  region: Uint8Array | null;
-  /** Hariç tohumları varsa jeodezik ayırma sonucu */
-  split: Uint8Array | null;
-  /** Fırçayla eklenen / silgiyle çıkarılan pikseller */
-  add: Uint8Array | null;
-  erase: Uint8Array | null;
-  /** Önbellek anahtarı; her değişiklikte artar */
-  rev: number;
+/** Kendi fotoğrafında ilk dokunuşta kullanılacak renk (henüz renk seçilmediyse) */
+const DEFAULT_COLOR: PickedColor = { name: "Kaktüs 60", hex: "82A686", family: "Yeşil", set: "filli-ic" };
+
+/** Bölge büyütme payı (önceki sürümün varsayılanı; geniş fotoğraf denemesiyle ayarlandı) */
+const TOLERANCE = 0.5;
+
+const HINTS = {
+  start: "Boyamak istediğiniz duvara dokunun.",
+  painted: "Duvar boyandı. Taşan yer olursa oraya dokunun; eksik kalan yere dokunarak ekleyin.",
+  added: "Eklendi.",
+  removed: "Taşan yer çıkarıldı; sınır en yakın köşeye oturtuldu.",
+  none: "Burada belirgin bir duvar bulunamadı. Duvarın geniş, düz bir yerine dokunun.",
+  reset: "Boya kaldırıldı. Boyamak istediğiniz duvara dokunun.",
+} as const;
+
+type Photo = {
+  w: number;
+  h: number;
+  orig: ImageData;
+  /** Gölgeleme için parlaklık haritası */
+  Y: Float32Array;
+  /** Yalnızca kendi fotoğrafında: dokunuşla duvar bulmak için analiz */
+  an: Analysis | null;
 };
 
-type Doc = { surfaces: Surface[]; active: number };
+/** Boyanacak alan: örnek odada sabit, kendi fotoğrafında dokunuşlarla oluşur */
+type Coverage = { alpha: Uint8Array; yRef: number } | null;
 
-type Img = { w: number; h: number; orig: ImageData; an: Analysis; sample: boolean };
+/** Dokunuşlar ve boyalı alan (0/1). Her dokunuş yalnızca kendi çevresini değiştirir; öncekiler korunur. */
+type Selection = { seeds: Seed[]; labels: Uint8Array | null };
 
-const MAX_SURFACES = 3;
-
-/** Filli Boya iç cephe kartelasından, fotoğrafta belirgin görünen başlangıç renkleri */
-const DEFAULT_COLORS: PickedColor[] = [
-  { name: "Kaktüs 60", hex: "82A686", family: "Yeşil", set: "filli-ic" },
-  { name: "Rüzgar 85", hex: "7E94B3", family: "Mavi", set: "filli-ic" },
-  { name: "Eylül 30", hex: "C47858", family: "Turuncu", set: "filli-ic" },
-];
-
-const TOOLS: { id: Tool; label: string; short: string; Icon: typeof IconTapAdd; hint: string }[] = [
-  { id: "include", label: "Duvar seç", short: "Seç", Icon: IconTapAdd, hint: "Boyamak istediğiniz duvara dokunun." },
-  { id: "exclude", label: "Hariç tut", short: "Hariç", Icon: IconTapRemove, hint: "Boyanmaması gereken yere (tavan, dolap…) dokunun." },
-  { id: "brush", label: "Fırça", short: "Fırça", Icon: IconBrush, hint: "Eksik kalan kenarları fırçayla boyayın." },
-  { id: "erase", label: "Silgi", short: "Silgi", Icon: IconEraser, hint: "Taşan yerleri silgiyle temizleyin." },
-];
-
-function newSurface(id: number, color: PickedColor): Surface {
-  return { id, color, tolerance: 0.5, seeds: [], region: null, split: null, add: null, erase: null, rev: 0 };
-}
-
-function union(a: Uint8Array | null, b: Uint8Array): Uint8Array {
-  if (!a) return b;
-  const out = a.slice();
-  for (let i = 0; i < b.length; i++) if (b[i]) out[i] = 1;
-  return out;
-}
-
-function count(m: Uint8Array | null) {
-  if (!m) return 0;
-  let c = 0;
-  for (let i = 0; i < m.length; i++) c += m[i];
-  return c;
-}
+const EMPTY_SELECTION: Selection = { seeds: [], labels: null };
 
 const nextFrame = () => new Promise<void>((r) => requestAnimationFrame(() => setTimeout(r, 0)));
+
+function loadImage(src: string): Promise<HTMLImageElement> {
+  const im = new Image();
+  im.decoding = "async";
+  im.src = src;
+  return im.decode().then(() => im);
+}
+
+/** Kaynağı en uzun kenarı `maxEdge` olacak şekilde küçültüp piksellerini okur */
+function rasterize(source: CanvasImageSource, w: number, h: number): ImageData {
+  const c = document.createElement("canvas");
+  c.width = w;
+  c.height = h;
+  const ctx = c.getContext("2d", { willReadFrequently: true })!;
+  ctx.imageSmoothingQuality = "high";
+  ctx.drawImage(source, 0, 0, w, h);
+  return ctx.getImageData(0, 0, w, h);
+}
+
+function fitSize(width: number, height: number) {
+  const coarse = window.matchMedia("(pointer: coarse)").matches;
+  const maxEdge = coarse ? 1100 : 1400;
+  const scale = Math.min(1, maxEdge / Math.max(width, height));
+  return { w: Math.max(1, Math.round(width * scale)), h: Math.max(1, Math.round(height * scale)) };
+}
 
 // ---------------------------------------------------------------------------
 
 export function WallVisualizer({ summaries }: { summaries: PaletteSummary[] }) {
   const uid = useId();
-  const [phase, setPhase] = useState<"empty" | "loading" | "ready" | "error">("empty");
+  const [mode, setMode] = useState<"sample" | "photo">("sample");
+  const [busy, setBusy] = useState(true);
+  /** Fotoğraf değişince artar: çizim, tuval boyutu işlendikten sonra (effect içinde) yapılır */
+  const [frame, setFrame] = useState(0);
   const [error, setError] = useState("");
-  const [dims, setDims] = useState<{ w: number; h: number } | null>(null);
-  const [doc, setDoc] = useState<Doc>({ surfaces: [newSurface(1, DEFAULT_COLORS[0])], active: 1 });
-  const [tool, setTool] = useState<Tool>("include");
-  const [brush, setBrush] = useState(22);
-  const [compare, setCompare] = useState(false);
-  const [split, setSplit] = useState(50);
-  const [busy, setBusy] = useState(false);
   const [hint, setHint] = useState("");
-  const [historyLen, setHistoryLen] = useState(0);
-  const [cursor, setCursor] = useState<{ x: number; y: number } | null>(null);
+  const [dims, setDims] = useState<{ w: number; h: number }>({ w: SAMPLE_ROOM.width, h: SAMPLE_ROOM.height });
+  const [color, setColor] = useState<PickedColor | null>(null);
+  const [selection, setSelection] = useState<Selection>(EMPTY_SELECTION);
   const [canShare, setCanShare] = useState(false);
   const [dragOver, setDragOver] = useState(false);
-  const [isSample, setIsSample] = useState(false);
 
-  const displayRef = useRef<HTMLCanvasElement>(null);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
   const fileRef = useRef<HTMLInputElement>(null);
   const rootRef = useRef<HTMLDivElement>(null);
-  const imgRef = useRef<Img | null>(null);
-  const origCanvasRef = useRef<HTMLCanvasElement | null>(null);
-  const resCanvasRef = useRef<HTMLCanvasElement | null>(null);
+  const photoRef = useRef<Photo | null>(null);
+  const coverageRef = useRef<Coverage>(null);
+  const sampleRef = useRef<{ photo: Photo; coverage: Coverage } | null>(null);
+  const samplePromiseRef = useRef<Promise<{ photo: Photo; coverage: Coverage }> | null>(null);
   const outRef = useRef<ImageData | null>(null);
-  const docRef = useRef(doc);
-  const historyRef = useRef<Doc[]>([]);
-  const strokeRef = useRef<{ last: { x: number; y: number }; tick: number } | null>(null);
   const downRef = useRef<{ cx: number; cy: number; t: number } | null>(null);
-  const rafRef = useRef(0);
-  const tolTimer = useRef<number | undefined>(undefined);
-  const layerCache = useRef(new Map<number, { key: string; alpha: Uint8Array; yRef: number }>());
-  const viewRef = useRef({ compare, split });
-
-  const active = doc.surfaces.find((s) => s.id === doc.active) ?? doc.surfaces[0];
-
-  useEffect(() => {
-    docRef.current = doc;
-  }, [doc]);
-  useEffect(() => {
-    viewRef.current = { compare, split };
-  }, [compare, split]);
+  const loadIdRef = useRef(0);
 
   // ---------------------------------------------------------------------------
-  // Çizim
+  // Çizim: renk değişince yalnızca boyama yeniden yapılır (kapsama önbellekte)
 
-  const composite = useCallback(() => {
-    const img = imgRef.current;
-    const display = displayRef.current;
-    const res = resCanvasRef.current;
-    const orig = origCanvasRef.current;
-    if (!img || !display || !res || !orig) return;
-    const ctx = display.getContext("2d")!;
-    ctx.drawImage(res, 0, 0);
-    const { compare: cmp, split: sp } = viewRef.current;
-    const scale = img.w / Math.max(1, display.getBoundingClientRect().width);
-    if (cmp) {
-      const sx = Math.round((img.w * sp) / 100);
-      if (sx > 0) ctx.drawImage(orig, 0, 0, sx, img.h, 0, 0, sx, img.h);
-      ctx.fillStyle = "#fff";
-      ctx.fillRect(sx - 1.5 * scale, 0, 3 * scale, img.h);
-      return;
+  // Not: tuvalin width/height özniteliği her yazıldığında içeriği silinir; bu yüzden boyut
+  // değiştiren işlemler doğrudan çizmez, `frame`i artırır ve çizim işleme sonrasında yapılır.
+  const paint = useCallback((c: PickedColor | null) => {
+    const photo = photoRef.current;
+    const canvas = canvasRef.current;
+    if (!photo || !canvas || canvas.width !== photo.w || canvas.height !== photo.h) return;
+    let out = outRef.current;
+    if (!out || out.width !== photo.w || out.height !== photo.h) {
+      out = new ImageData(photo.w, photo.h);
+      outRef.current = out;
     }
-    // Etkin yüzeyin dokunma noktaları
-    const s = docRef.current.surfaces.find((x) => x.id === docRef.current.active);
-    if (!s) return;
-    const r = 8 * scale;
-    for (const seed of s.seeds) {
-      ctx.beginPath();
-      ctx.arc(seed.x, seed.y, r, 0, Math.PI * 2);
-      ctx.fillStyle = seed.include ? "#1F3FD1" : "#D93A3A";
-      ctx.fill();
-      ctx.lineWidth = 2.5 * scale;
-      ctx.strokeStyle = "#fff";
-      ctx.stroke();
-      ctx.beginPath();
-      ctx.moveTo(seed.x - r * 0.5, seed.y);
-      ctx.lineTo(seed.x + r * 0.5, seed.y);
-      if (seed.include) {
-        ctx.moveTo(seed.x, seed.y - r * 0.5);
-        ctx.lineTo(seed.x, seed.y + r * 0.5);
-      }
-      ctx.lineWidth = 2 * scale;
-      ctx.stroke();
+    const cov = coverageRef.current;
+    if (c && cov) {
+      render(photo.orig.data, photo.Y, [{ alpha: cov.alpha, rgb: hexToRgbTuple(c.hex), yRef: cov.yRef }], out.data);
+    } else {
+      out.data.set(photo.orig.data);
     }
+    canvas.getContext("2d")!.putImageData(out, 0, 0);
+    // İlk çizime kadar altındaki örnek oda görseli görünür; sonra tuval yumuşakça belirir
+    canvas.dataset.drawn = "";
   }, []);
 
-  const renderNow = useCallback(() => {
-    const img = imgRef.current;
-    const res = resCanvasRef.current;
-    const out = outRef.current;
-    if (!img || !res || !out) return;
-    const { w, h, an, orig } = img;
-    const n = w * h;
-    const d = docRef.current;
-
-    // Etiketler: sonraki yüzey öncekini ezer (vurgu duvarı için)
-    const labels = new Uint8Array(n);
-    for (const s of d.surfaces) {
-      const base = s.split ?? s.region;
-      if (!base && !s.add) continue;
-      const { add, erase } = s;
-      for (let i = 0; i < n; i++) {
-        let v = base ? base[i] : 0;
-        if (add && add[i]) v = 1;
-        if (erase && erase[i]) v = 0;
-        if (v) labels[i] = s.id;
-      }
-    }
-
-    const tick = strokeRef.current?.tick ?? 0;
-    const layers: Layer[] = [];
-    d.surfaces.forEach((s, idx) => {
-      // Bu yüzeyin kapsamı, kendisinden sonraki yüzeylere de bağlı
-      const key = d.surfaces
-        .slice(idx)
-        .map((x) => `${x.id}.${x.rev}${x.id === d.active ? `.${tick}` : ""}`)
-        .join("|");
-      let cached = layerCache.current.get(s.id);
-      if (!cached || cached.key !== key) {
-        const alpha = layerAlpha(labels, w, h, s.id);
-        // Fırça darbesi sırasında referans parlaklık sabit kalsın (titreme olmasın)
-        const yRef = tick && cached ? cached.yRef : referenceLuminance(labels, an.Y, s.id);
-        cached = { key, alpha, yRef };
-        layerCache.current.set(s.id, cached);
-      }
-      layers.push({ alpha: cached.alpha, rgb: hexToRgbTuple(s.color.hex), yRef: cached.yRef });
-    });
-
-    render(orig.data, an.Y, layers, out.data);
-    res.getContext("2d")!.putImageData(out, 0, 0);
-    composite();
-  }, [composite]);
-
-  const scheduleRender = useCallback(() => {
-    cancelAnimationFrame(rafRef.current);
-    rafRef.current = requestAnimationFrame(renderNow);
-  }, [renderNow]);
-
-  useEffect(() => {
-    if (phase === "ready") scheduleRender();
-  }, [doc, phase, scheduleRender]);
-
-  useEffect(() => {
-    if (phase === "ready") composite();
-  }, [compare, split, phase, composite]);
-
-  useEffect(() => () => cancelAnimationFrame(rafRef.current), []);
-
-  // Pencere boyutu değişince işaretçi boyutları güncellensin
-  useEffect(() => {
-    if (phase !== "ready") return;
-    const onResize = () => composite();
-    window.addEventListener("resize", onResize);
-    return () => window.removeEventListener("resize", onResize);
-  }, [phase, composite]);
+  // Tarayıcı ekrana basmadan önce çizilir: fotoğraf değişirken tuval bir kare bile boş görünmez
+  const colorRef = useRef(color);
+  useLayoutEffect(() => {
+    colorRef.current = color;
+    paint(color);
+  }, [color, frame, dims, paint]);
 
   // ---------------------------------------------------------------------------
-  // Başlangıç: adres çubuğundan renk (?set=ral-klasik&hex=F7F9EF&ad=…) ve paylaşım desteği
+  // Örnek oda
 
+  /** Örnek odanın piksel verisi ve duvar haritası (bir kez hazırlanır, önbellekte kalır) */
+  const prepareSample = useCallback(() => {
+    samplePromiseRef.current ??= (async () => {
+      const [im, mask] = await Promise.all([loadImage(SAMPLE_ROOM.src), loadImage(SAMPLE_ROOM.mask)]);
+      const { w, h } = fitSize(im.naturalWidth, im.naturalHeight);
+      const orig = rasterize(im, w, h);
+      const m = rasterize(mask, w, h).data;
+      const alpha = new Uint8Array(w * h);
+      for (let i = 0, j = 0; i < alpha.length; i++, j += 4) alpha[i] = m[j];
+      const Y = luminance(orig.data, w, h);
+      const s = { photo: { w, h, orig, Y, an: null }, coverage: { alpha, yRef: referenceLuminanceFromAlpha(alpha, Y) } };
+      sampleRef.current = s;
+      return s;
+    })().catch((e: unknown) => {
+      samplePromiseRef.current = null;
+      throw e;
+    });
+    return samplePromiseRef.current;
+  }, []);
+
+  const showSample = useCallback(async () => {
+    const id = ++loadIdRef.current;
+    setError("");
+    setHint("");
+    setSelection(EMPTY_SELECTION);
+    if (!sampleRef.current && !colorRef.current) {
+      // Renk seçilene kadar yalnızca fotoğraf görünür; piksel hazırlığı ilk renkte yapılır (sayfa açılışı hafif kalsın)
+      photoRef.current = null;
+      coverageRef.current = null;
+      setMode("sample");
+      setBusy(false);
+      return;
+    }
+    if (!sampleRef.current) {
+      setBusy(true);
+      try {
+        await prepareSample();
+      } catch {
+        if (id === loadIdRef.current) {
+          setBusy(false);
+          setError("Örnek oda yüklenemedi. Sayfayı yenileyip tekrar deneyin.");
+        }
+        return;
+      }
+    }
+    if (id !== loadIdRef.current) return;
+    const s = sampleRef.current!;
+    photoRef.current = s.photo;
+    coverageRef.current = s.coverage;
+    setDims({ w: s.photo.w, h: s.photo.h });
+    setMode("sample");
+    setBusy(false);
+    setFrame((f) => f + 1);
+  }, [prepareSample]);
+
+  // Örnek odada ilk renk seçilince piksel verisini hazırla ve boya
+  useEffect(() => {
+    if (mode === "sample" && color && !photoRef.current) void showSample();
+  }, [mode, color, showSample]);
+
+  // Başlangıç: örnek oda, adres çubuğundaki renk (?set=ral-klasik&hex=F7F9EF&ad=…) ve paylaşım desteği
   useEffect(() => {
     const p = new URLSearchParams(window.location.search);
     const set = p.get("set") ?? "";
     const hex = (p.get("hex") ?? "").replace("#", "").toUpperCase();
     const ids = summaries.map((s) => s.id);
     if (isPaletteSetId(set, ids) && /^[0-9A-F]{6}$/.test(hex)) {
-      const color: PickedColor = { set, hex, name: p.get("ad") ?? `#${hex}`, family: p.get("aile") ?? "" };
       // Dış kaynaktan (adres çubuğu) gelen tek seferlik başlangıç değeri
       // eslint-disable-next-line react-hooks/set-state-in-effect
-      setDoc((d) => ({ ...d, surfaces: d.surfaces.map((s, i) => (i === 0 ? { ...s, color, rev: s.rev + 1 } : s)) }));
+      setColor({ set, hex, name: p.get("ad") ?? `#${hex}`, family: p.get("aile") ?? "" });
     }
     try {
       const probe = new File([new Uint8Array(1)], "x.jpg", { type: "image/jpeg" });
@@ -277,333 +233,169 @@ export function WallVisualizer({ summaries }: { summaries: PaletteSummary[] }) {
     } catch {
       setCanShare(false);
     }
-  }, [summaries]);
+    void showSample();
+    // Etkileşime hazır (test ve ölçüm için; durum değil, yalnız DOM işareti)
+    rootRef.current?.setAttribute("data-ready", "");
+    // Örnek odanın dosyalarını boşta önden indir (yalnız ağ; piksel işi ilk renkte yapılır)
+    const warm = () => {
+      for (const src of [SAMPLE_ROOM.src, SAMPLE_ROOM.mask]) new Image().src = src;
+    };
+    if ("requestIdleCallback" in window) {
+      const h = requestIdleCallback(warm, { timeout: 4000 });
+      return () => cancelIdleCallback(h);
+    }
+    const t = setTimeout(warm, 1500);
+    return () => clearTimeout(t);
+  }, [summaries, showSample]);
 
   // ---------------------------------------------------------------------------
-  // Fotoğraf yükleme
-
-  const setupImage = useCallback(
-    async (source: CanvasImageSource & { width: number; height: number }, sample: boolean) => {
-      setPhase("loading");
-      setError("");
-      setCompare(false);
-      await nextFrame();
-      const coarse = window.matchMedia("(pointer: coarse)").matches;
-      const maxEdge = coarse ? 1100 : 1400;
-      const scale = Math.min(1, maxEdge / Math.max(source.width, source.height));
-      const w = Math.max(1, Math.round(source.width * scale));
-      const h = Math.max(1, Math.round(source.height * scale));
-
-      const orig = document.createElement("canvas");
-      orig.width = w;
-      orig.height = h;
-      const octx = orig.getContext("2d", { willReadFrequently: true })!;
-      octx.imageSmoothingQuality = "high";
-      octx.drawImage(source, 0, 0, w, h);
-      const data = octx.getImageData(0, 0, w, h);
-      const res = document.createElement("canvas");
-      res.width = w;
-      res.height = h;
-      origCanvasRef.current = orig;
-      resCanvasRef.current = res;
-      outRef.current = new ImageData(new Uint8ClampedArray(data.data), w, h);
-
-      const an = analyze(data.data, w, h);
-      imgRef.current = { w, h, orig: data, an, sample };
-      layerCache.current.clear();
-      historyRef.current = [];
-      setHistoryLen(0);
-      setDims({ w, h });
-      setIsSample(sample);
-      setDoc((d) => {
-        const first = d.surfaces[0];
-        return { surfaces: [{ ...newSurface(1, first.color), rev: first.rev + 1 }], active: 1 };
-      });
-      setTool("include");
-      setHint(TOOLS[0].hint);
-      setPhase("ready");
-      // Fotoğraf açılınca sahneyi görünür alana getir (mobilde yükleme alanı ekranın altında kalabiliyor)
-      requestAnimationFrame(() => {
-        const el = rootRef.current;
-        if (!el) return;
-        const top = el.getBoundingClientRect().top;
-        const header = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--header-h")) * 16 || 64;
-        if (top < header || top > window.innerHeight * 0.3) {
-          const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-          el.scrollIntoView({ block: "start", behavior: reduce ? "auto" : "smooth" });
-        }
-      });
-    },
-    [],
-  );
+  // Kendi fotoğrafı
 
   const openFile = useCallback(
     async (file: File | undefined | null) => {
       if (!file) return;
       if (!file.type.startsWith("image/") && !/\.(jpe?g|png|webp|heic|heif|avif)$/i.test(file.name)) {
         setError("Bu dosya bir fotoğraf değil. JPG ya da PNG seçin.");
-        setPhase((p) => (p === "loading" ? "empty" : p));
         return;
       }
-      setPhase("loading");
+      const id = ++loadIdRef.current;
+      setError("");
+      setBusy(true);
+      await nextFrame();
       try {
         let bmp: ImageBitmap | HTMLImageElement;
         try {
           bmp = await createImageBitmap(file);
         } catch {
-          bmp = await new Promise<HTMLImageElement>((resolve, reject) => {
-            const url = URL.createObjectURL(file);
-            const im = new Image();
-            im.onload = () => resolve(im);
-            im.onerror = () => reject(new Error("decode"));
-            im.src = url;
-          });
+          const url = URL.createObjectURL(file);
+          try {
+            bmp = await loadImage(url);
+          } finally {
+            URL.revokeObjectURL(url);
+          }
         }
-        await setupImage(bmp, false);
+        const { w, h } = fitSize(bmp.width, bmp.height);
+        const orig = rasterize(bmp, w, h);
+        const an = analyze(orig.data, w, h);
+        if (id !== loadIdRef.current) return;
+        photoRef.current = { w, h, orig, Y: an.Y, an };
+        coverageRef.current = null;
+        setSelection(EMPTY_SELECTION);
+        setDims({ w, h });
+        setMode("photo");
+        setHint(HINTS.start);
+        setColor((c) => c ?? DEFAULT_COLOR);
+        setBusy(false);
+        setFrame((f) => f + 1);
         track("visualizer_photo", { source: "upload" });
+        // Fotoğraf açılınca sahneyi görünür alana getir (mobilde sahne ekranın üstünde kalmış olabilir)
+        requestAnimationFrame(() => {
+          const el = rootRef.current;
+          if (!el) return;
+          const top = el.getBoundingClientRect().top;
+          const header = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--header-h")) * 16 || 64;
+          if (top < header || top > window.innerHeight * 0.3) {
+            const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+            el.scrollIntoView({ block: "start", behavior: reduce ? "auto" : "smooth" });
+          }
+        });
       } catch {
-        setPhase("error");
+        if (id !== loadIdRef.current) return;
+        setBusy(false);
         setError("Fotoğraf açılamadı. Telefonunuzun kamera ayarında biçim olarak JPG seçip tekrar deneyin.");
       }
     },
-    [setupImage],
+    [],
   );
 
-  const openSample = useCallback(async () => {
-    setPhase("loading");
-    try {
-      const im = new Image();
-      im.decoding = "async";
-      im.src = "/visualizer/ornek-salon.jpg";
-      await im.decode();
-      await setupImage(im, true);
-      track("visualizer_photo", { source: "sample" });
-    } catch {
-      setPhase("error");
-      setError("Örnek fotoğraf yüklenemedi. Sayfayı yenileyip tekrar deneyin.");
-    }
-  }, [setupImage]);
-
-  // ---------------------------------------------------------------------------
-  // Belge güncelleme ve geri alma
-
-  const commit = useCallback((next: Doc) => {
-    historyRef.current.push(docRef.current);
-    if (historyRef.current.length > 25) historyRef.current.shift();
-    setHistoryLen(historyRef.current.length);
-    docRef.current = next;
-    setDoc(next);
-  }, []);
-
-  const updateSurface = (d: Doc, id: number, patch: Partial<Surface>): Doc => ({
-    ...d,
-    surfaces: d.surfaces.map((s) => (s.id === id ? { ...s, ...patch, rev: s.rev + 1 } : s)),
-  });
-
-  const undo = () => {
-    const prev = historyRef.current.pop();
-    if (!prev) return;
-    setHistoryLen(historyRef.current.length);
-    docRef.current = prev;
-    setDoc(prev);
-    setHint("Son işlem geri alındı.");
+  // Seçim değişince kapsamayı yeniden hesapla ve çiz
+  const applySelection = (next: Selection) => {
+    const photo = photoRef.current;
+    if (!photo) return;
+    // Boyalı yer kalmadıysa "Baştan başla" gizlensin
+    if (next.labels && !next.labels.includes(1)) next = { ...next, labels: null };
+    setSelection(next);
+    coverageRef.current = next.labels
+      ? { alpha: layerAlpha(next.labels, photo.w, photo.h, 1), yRef: referenceLuminance(next.labels, photo.Y, 1) }
+      : null;
+    paint(colorRef.current);
   };
 
-  // ---------------------------------------------------------------------------
-  // Dokunma: dahil et / hariç tut
-
+  /**
+   * Boş yere dokunmak boyar; boyanmış yere dokunmak orayı çıkarır (sınır en belirgin kenara oturur).
+   * Düzeltmeler birbirini bozmasın diye işlemler yereldir: çıkarma yalnızca boyalı alanı küçültür,
+   * ekleme de daha önce çıkarılan yerlere (o dokunuşlara daha yakın kısımlara) taşmaz.
+   */
   const tap = async (x: number, y: number) => {
-    const img = imgRef.current;
-    if (!img) return;
-    const d = docRef.current;
-    const s = d.surfaces.find((v) => v.id === d.active)!;
+    const photo = photoRef.current;
+    if (!photo?.an) return;
+    const an = photo.an;
+    const s = selection;
+    const at = Math.round(y) * photo.w + Math.round(x);
+    const includes = s.seeds.filter((v) => v.include);
+    const excludes = s.seeds.filter((v) => !v.include);
     setBusy(true);
     await nextFrame();
     try {
-      if (tool === "include") {
-        const grown = growRegion(img.an, x, y, { tolerance: s.tolerance });
-        const size = count(grown);
-        if (size < img.w * img.h * 0.002) {
-          setHint("Burada belirgin bir yüzey bulunamadı. Seçim genişliğini artırın ya da fırçayı kullanın.");
-          return;
-        }
-        const seeds = [...s.seeds, { x, y, include: true }];
-        const region = union(s.region, grown);
-        const hasExclude = seeds.some((v) => !v.include);
-        const splitMask = hasExclude ? geodesicSplit(img.an, region, seeds) : null;
-        // Daha önce silinen bir yere yeniden dokunulduysa silgiyi o bölgede kaldır
-        let erase = s.erase;
-        if (erase) {
-          erase = erase.slice();
-          for (let i = 0; i < grown.length; i++) if (grown[i]) erase[i] = 0;
-        }
-        commit(updateSurface(d, s.id, { seeds, region, split: splitMask, erase }));
-        setHint(
-          s.seeds.length === 0
-            ? "Duvar boyandı. Taşan yer olduysa “Hariç tut”u seçip oraya dokunun; eksik kalan yerlere tekrar dokunun."
-            : "Seçime eklendi.",
-        );
-        track("visualizer_select", { tool: "include", n: seeds.length });
-      } else if (tool === "exclude") {
-        if (!s.region || !s.region[Math.round(y) * img.w + Math.round(x)]) {
-          setHint("Bu nokta zaten boyanmıyor. Taşan (boyanmış) bir yere dokunun.");
-          return;
-        }
-        const seeds = [...s.seeds, { x, y, include: false }];
-        const splitMask = geodesicSplit(img.an, s.region, seeds);
-        commit(updateSurface(d, s.id, { seeds, split: splitMask }));
-        setHint("Hariç tutuldu. Sınır, en belirgin kenara oturtuldu.");
+      if (s.labels && s.labels[at]) {
+        const seed = { x, y, include: false };
+        const labels = geodesicSplit(an, s.labels, [...includes, seed], true);
+        applySelection({ seeds: [...s.seeds, seed], labels });
+        setHint(HINTS.removed);
         track("visualizer_select", { tool: "exclude" });
+        return;
       }
+      const seed = { x, y, include: true };
+      const grown = growRegion(an, x, y, { tolerance: TOLERANCE });
+      const add = excludes.length ? geodesicSplit(an, grown, [seed, ...excludes]) : grown;
+      const labels = s.labels ? s.labels.slice() : new Uint8Array(add.length);
+      let added = 0;
+      for (let i = 0; i < add.length; i++) {
+        if (add[i] && !labels[i]) {
+          labels[i] = 1;
+          added++;
+        }
+      }
+      if (added < photo.w * photo.h * 0.002) {
+        setHint(HINTS.none);
+        return;
+      }
+      applySelection({ seeds: [...s.seeds, seed], labels });
+      setHint(includes.length ? HINTS.added : HINTS.painted);
+      track("visualizer_select", { tool: "include", n: includes.length + 1 });
     } finally {
       setBusy(false);
     }
   };
 
-  // Seçim genişliği değişince etkin yüzeyi yeniden hesapla
-  const recompute = (id: number, tolerance: number) => {
-    const img = imgRef.current;
-    if (!img) return;
-    const d = docRef.current;
-    const s = d.surfaces.find((v) => v.id === id);
-    if (!s) return;
-    const includes = s.seeds.filter((v) => v.include);
-    if (!includes.length) {
-      setDoc(updateSurface(d, id, { tolerance }));
-      return;
-    }
-    let region: Uint8Array | null = null;
-    for (const seed of includes) region = union(region, growRegion(img.an, seed.x, seed.y, { tolerance }));
-    const splitMask = s.seeds.some((v) => !v.include) ? geodesicSplit(img.an, region!, s.seeds) : null;
-    commit(updateSurface(d, id, { tolerance, region, split: splitMask }));
-  };
-
-  const onTolerance = (v: number) => {
-    const id = docRef.current.active;
-    // Kaydırıcı hemen tepki versin; hesap kısa bir duraksamadan sonra yapılır
-    setDoc((d) => ({ ...d, surfaces: d.surfaces.map((s) => (s.id === id ? { ...s, tolerance: v } : s)) }));
-    window.clearTimeout(tolTimer.current);
-    tolTimer.current = window.setTimeout(() => recompute(id, v), 160);
-  };
-
-  // ---------------------------------------------------------------------------
-  // İşaretçi olayları
-
-  const toImage = (e: React.PointerEvent<HTMLCanvasElement>) => {
-    const rect = e.currentTarget.getBoundingClientRect();
-    const img = imgRef.current!;
-    return {
-      x: ((e.clientX - rect.left) / rect.width) * img.w,
-      y: ((e.clientY - rect.top) / rect.height) * img.h,
-      scale: img.w / rect.width,
-    };
+  const reset = () => {
+    applySelection(EMPTY_SELECTION);
+    setHint(HINTS.reset);
   };
 
   const onPointerDown = (e: React.PointerEvent<HTMLCanvasElement>) => {
-    if (phase !== "ready" || busy) return;
-    if (tool === "brush" || tool === "erase") {
-      e.currentTarget.setPointerCapture(e.pointerId);
-      const img = imgRef.current!;
-      const p = toImage(e);
-      const d = docRef.current;
-      const s = d.surfaces.find((v) => v.id === d.active)!;
-      const n = img.w * img.h;
-      // Darbe başında kopyala (geri alma için önceki hal korunur)
-      const add = s.add ? s.add.slice() : new Uint8Array(n);
-      const erase = s.erase ? s.erase.slice() : new Uint8Array(n);
-      commit(updateSurface(d, s.id, { add, erase }));
-      strokeRef.current = { last: { x: p.x, y: p.y }, tick: 1 };
-      applyStroke(p.x, p.y, p.x, p.y, brush * p.scale);
-      return;
-    }
+    if (mode !== "photo" || busy) return;
     downRef.current = { cx: e.clientX, cy: e.clientY, t: e.timeStamp };
   };
 
-  const applyStroke = (x0: number, y0: number, x1: number, y1: number, r: number) => {
-    const img = imgRef.current!;
-    const s = docRef.current.surfaces.find((v) => v.id === docRef.current.active)!;
-    if (!s.add || !s.erase) return;
-    if (tool === "brush") {
-      paintStroke(s.add, img.w, img.h, x0, y0, x1, y1, r, 1);
-      paintStroke(s.erase, img.w, img.h, x0, y0, x1, y1, r, 0);
-    } else {
-      paintStroke(s.erase, img.w, img.h, x0, y0, x1, y1, r, 1);
-      paintStroke(s.add, img.w, img.h, x0, y0, x1, y1, r, 0);
-    }
-    if (strokeRef.current) strokeRef.current.tick++;
-    scheduleRender();
-  };
-
-  const onPointerMove = (e: React.PointerEvent<HTMLCanvasElement>) => {
-    if (phase !== "ready") return;
-    if (e.pointerType === "mouse") {
-      // İmleç halkası, tuvali saran kutuya göre konumlanır
-      const box = e.currentTarget.parentElement!.getBoundingClientRect();
-      setCursor({ x: e.clientX - box.left, y: e.clientY - box.top });
-    }
-    const st = strokeRef.current;
-    if (!st) return;
-    const p = toImage(e);
-    applyStroke(st.last.x, st.last.y, p.x, p.y, brush * p.scale);
-    st.last = { x: p.x, y: p.y };
-  };
-
   const onPointerUp = (e: React.PointerEvent<HTMLCanvasElement>) => {
-    if (strokeRef.current) {
-      strokeRef.current = null;
-      // Darbe bitti: referans parlaklık ve kenar yumuşatma kesin değerleriyle yeniden hesaplansın
-      const d = docRef.current;
-      const next = updateSurface(d, d.active, {});
-      docRef.current = next;
-      setDoc(next);
-      track("visualizer_select", { tool });
-      return;
-    }
     const down = downRef.current;
     downRef.current = null;
-    if (!down) return;
+    const photo = photoRef.current;
+    if (!down || !photo || mode !== "photo") return;
+    // Kaydırma ya da uzun basma dokunuş sayılmaz
     if (Math.hypot(e.clientX - down.cx, e.clientY - down.cy) > 10 || e.timeStamp - down.t > 900) return;
-    const p = toImage(e);
-    void tap(p.x, p.y);
+    const rect = e.currentTarget.getBoundingClientRect();
+    void tap(((e.clientX - rect.left) / rect.width) * photo.w, ((e.clientY - rect.top) / rect.height) * photo.h);
   };
-
-  // ---------------------------------------------------------------------------
-  // Yüzeyler ve renk
 
   const pickColor = (c: PickedColor) => {
-    const d = docRef.current;
-    commit(updateSurface(d, d.active, { color: c }));
-  };
-
-  const addSurface = () => {
-    const d = docRef.current;
-    if (d.surfaces.length >= MAX_SURFACES) return;
-    const id = Math.max(...d.surfaces.map((s) => s.id)) + 1;
-    const used = new Set(d.surfaces.map((s) => s.color.hex));
-    const color = DEFAULT_COLORS.find((c) => !used.has(c.hex)) ?? DEFAULT_COLORS[0];
-    commit({ surfaces: [...d.surfaces, newSurface(id, color)], active: id });
-    setTool("include");
-    setHint("Yeni yüzey: farklı renk vermek istediğiniz duvara dokunun (vurgu duvarı gibi).");
-  };
-
-  const removeSurface = (id: number) => {
-    const d = docRef.current;
-    const rest = d.surfaces.filter((s) => s.id !== id);
-    if (!rest.length) return;
-    commit({ surfaces: rest, active: d.active === id ? rest[rest.length - 1].id : d.active });
-  };
-
-  const clearSurface = () => {
-    const d = docRef.current;
-    commit(updateSurface(d, d.active, { seeds: [], region: null, split: null, add: null, erase: null }));
-    setHint(TOOLS[0].hint);
-    setTool("include");
+    setColor(c);
+    track("visualizer_select", { tool: "color", mode, hex: c.hex });
   };
 
   // ---------------------------------------------------------------------------
   // Dışa aktarma
-
-  const usedSurfaces = doc.surfaces.filter((s) => s.region || s.add);
 
   const colorLine = (c: PickedColor) => {
     const sm = summaries.find((s) => s.id === c.set);
@@ -612,24 +404,22 @@ export function WallVisualizer({ summaries }: { summaries: PaletteSummary[] }) {
     return `${name} (#${c.hex})`;
   };
 
-  const waText = () => {
-    const list = (usedSurfaces.length ? usedSurfaces : [active]).map(
-      (s, i, arr) => `${arr.length > 1 ? `• Duvar ${i + 1}: ` : "• "}${colorLine(s.color)}`,
-    );
-    return `Merhaba, sitenizdeki “Odanızda deneyin” aracında şu ${list.length > 1 ? "renkleri" : "rengi"} beğendim:\n${list.join("\n")}\nOdamın görselini de ekliyorum. Bu renklerle boya için fiyat almak istiyorum.`;
-  };
+  const waText = (c: PickedColor) =>
+    `Merhaba, sitenizdeki “Odanızda deneyin” aracında şu rengi beğendim:\n• ${colorLine(c)}\n${
+      mode === "photo" ? "Odamın görselini de ekliyorum. " : ""
+    }Bu renkle boya için fiyat almak istiyorum.`;
 
-  const buildExport = async (): Promise<Blob | null> => {
-    const img = imgRef.current;
-    const res = resCanvasRef.current;
-    if (!img || !res) return null;
-    const { w, h } = img;
+  const buildExport = async (c: PickedColor): Promise<Blob | null> => {
+    const photo = photoRef.current;
+    const src = canvasRef.current;
+    if (!photo || !src) return null;
+    const { w, h } = photo;
     const band = Math.round(Math.max(96, w * 0.1));
-    const c = document.createElement("canvas");
-    c.width = w;
-    c.height = h + band;
-    const ctx = c.getContext("2d")!;
-    ctx.drawImage(res, 0, 0);
+    const out = document.createElement("canvas");
+    out.width = w;
+    out.height = h + band;
+    const ctx = out.getContext("2d")!;
+    ctx.drawImage(src, 0, 0);
     ctx.fillStyle = "#ffffff";
     ctx.fillRect(0, h, w, band);
     ctx.fillStyle = "#FFC93C";
@@ -638,26 +428,19 @@ export function WallVisualizer({ summaries }: { summaries: PaletteSummary[] }) {
     const pad = Math.round(band * 0.28);
     const sw = Math.round(band * 0.42);
     const top = h + Math.round((band - sw) / 2) + Math.round(band * 0.03);
-    let x = pad;
-    const list = usedSurfaces.length ? usedSurfaces : [active];
-    const brandW = Math.round(w * 0.3);
-    for (const s of list) {
-      ctx.fillStyle = `#${s.color.hex}`;
-      ctx.fillRect(x, top, sw, sw);
-      ctx.strokeStyle = "rgba(15,27,61,.15)";
-      ctx.lineWidth = 1;
-      ctx.strokeRect(x + 0.5, top + 0.5, sw - 1, sw - 1);
-      ctx.fillStyle = "#0F1B3D";
-      ctx.font = `600 ${Math.round(band * 0.16)}px ${font}`;
-      const name = s.color.name;
-      ctx.fillText(name, x + sw + band * 0.12, top + sw * 0.45, w - brandW - x - sw);
-      ctx.font = `500 ${Math.round(band * 0.13)}px ${font}`;
-      ctx.fillStyle = "#555F7C";
-      const sm = summaries.find((v) => v.id === s.color.set);
-      ctx.fillText(`${sm ? shortSetLabel(sm) : ""} · #${s.color.hex}`, x + sw + band * 0.12, top + sw * 0.95, w - brandW - x - sw);
-      x += sw + band * 0.12 + Math.max(ctx.measureText(name).width, band * 1.6) + pad;
-      if (x > w - brandW) break;
-    }
+    const textW = w * 0.62 - pad - sw;
+    ctx.fillStyle = `#${c.hex}`;
+    ctx.fillRect(pad, top, sw, sw);
+    ctx.strokeStyle = "rgba(15,27,61,.15)";
+    ctx.lineWidth = 1;
+    ctx.strokeRect(pad + 0.5, top + 0.5, sw - 1, sw - 1);
+    ctx.fillStyle = "#0F1B3D";
+    ctx.font = `600 ${Math.round(band * 0.16)}px ${font}`;
+    ctx.fillText(c.name, pad + sw + band * 0.12, top + sw * 0.45, textW);
+    ctx.font = `500 ${Math.round(band * 0.13)}px ${font}`;
+    ctx.fillStyle = "#555F7C";
+    const sm = summaries.find((v) => v.id === c.set);
+    ctx.fillText(`${sm ? shortSetLabel(sm) : ""} · #${c.hex}`, pad + sw + band * 0.12, top + sw * 0.95, textW);
     ctx.textAlign = "right";
     ctx.fillStyle = "#0F1B3D";
     ctx.font = `700 ${Math.round(band * 0.19)}px ${font}`;
@@ -665,11 +448,11 @@ export function WallVisualizer({ summaries }: { summaries: PaletteSummary[] }) {
     ctx.font = `500 ${Math.round(band * 0.13)}px ${font}`;
     ctx.fillStyle = "#555F7C";
     ctx.fillText(`Renk denemesi · ${site.phone.display}`, w - pad, top + sw * 0.95);
-    return new Promise((resolve) => c.toBlob(resolve, "image/jpeg", 0.9));
+    return new Promise((resolve) => out.toBlob(resolve, "image/jpeg", 0.9));
   };
 
-  const download = async () => {
-    const blob = await buildExport();
+  const download = async (c: PickedColor) => {
+    const blob = await buildExport(c);
     if (!blob) return;
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
@@ -679,16 +462,16 @@ export function WallVisualizer({ summaries }: { summaries: PaletteSummary[] }) {
     a.click();
     a.remove();
     setTimeout(() => URL.revokeObjectURL(url), 4000);
-    track("visualizer_download", { surfaces: usedSurfaces.length });
+    track("visualizer_download", { mode });
   };
 
-  const share = async () => {
-    const blob = await buildExport();
+  const share = async (c: PickedColor) => {
+    const blob = await buildExport(c);
     if (!blob) return;
     const file = new File([blob], "boya-ustaniz-renk-denemesi.jpg", { type: "image/jpeg" });
     try {
-      await navigator.share({ files: [file], text: waText() });
-      track("visualizer_share", { surfaces: usedSurfaces.length });
+      await navigator.share({ files: [file], text: waText(c) });
+      track("visualizer_share", { mode });
     } catch {
       /* kullanıcı vazgeçti */
     }
@@ -697,318 +480,185 @@ export function WallVisualizer({ summaries }: { summaries: PaletteSummary[] }) {
   // ---------------------------------------------------------------------------
   // Görünüm
 
-  const ready = phase === "ready";
-  const toolInfo = TOOLS.find((t) => t.id === tool)!;
-  const canvasCursor = !ready ? "default" : tool === "brush" || tool === "erase" ? "none" : "crosshair";
+  const sample = mode === "sample";
+  const painted = !!selection.labels;
+  const summary = color ? summaries.find((x) => x.id === color.set) : undefined;
+  const label = sample
+    ? `Örnek oda fotoğrafı. ${color ? `Duvarlar ${color.name} rengine boyalı.` : "Bir renk seçtiğinizde duvarlar o renge boyanır."}`
+    : `Oda fotoğrafınız. ${hint} ${color ? `Seçilen renk: ${color.name}.` : ""}`;
 
   return (
     <div ref={rootRef} className="grid scroll-mt-(--header-h) grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-12 lg:gap-8">
-      {/* Sahne */}
-      {/* Mobilde fotoğraf, renk seçerken görünür kalsın diye sütunun tamamı yapışkan; geniş ekranda yalnızca sahne */}
-      <div
-        className={`min-w-0 lg:col-span-7 xl:col-span-8 ${
-          ready || phase === "loading"
-            ? "max-lg:sticky max-lg:top-(--header-h) max-lg:z-20 max-lg:-mx-2 max-lg:bg-paper max-lg:px-2 max-lg:pt-2 max-lg:pb-1 max-lg:[@media(max-height:34rem)]:static"
-            : ""
-        }`}
-      >
-        <div className={ready || phase === "loading" ? "lg:sticky lg:top-[calc(var(--header-h)+1.5rem)] lg:z-20" : ""}>
-          {ready || phase === "loading" ? (
-            <div className="rounded-2xl bg-white p-2 shadow-card sm:p-3">
-              <div className="relative grid min-h-48 place-items-center overflow-hidden rounded-xl bg-ink/[0.04]">
-                {dims ? (
-                  <canvas
-                    ref={displayRef}
-                    width={dims.w}
-                    height={dims.h}
-                    role="img"
-                    aria-label={`Oda fotoğrafı. ${toolInfo.hint} Seçilen renk: ${active.color.name}.`}
-                    onPointerDown={onPointerDown}
-                    onPointerMove={onPointerMove}
-                    onPointerUp={onPointerUp}
-                    onPointerCancel={() => {
-                      strokeRef.current = null;
-                      downRef.current = null;
-                    }}
-                    onPointerLeave={() => setCursor(null)}
-                    className="block h-auto max-h-[34svh] w-auto max-w-full select-none sm:max-h-[40svh] lg:max-h-[calc(100svh-var(--header-h)-12rem)]"
-                    style={{ touchAction: tool === "brush" || tool === "erase" ? "none" : "manipulation", cursor: canvasCursor }}
-                  />
-                ) : null}
-                {cursor && (tool === "brush" || tool === "erase") && ready ? (
-                  <span
-                    aria-hidden="true"
-                    className="pointer-events-none absolute rounded-full border-2 border-white shadow-[0_0_0_1px_rgb(15_27_61/0.6)]"
-                    style={{
-                      width: brush * 2,
-                      height: brush * 2,
-                      left: cursor.x - brush,
-                      top: cursor.y - brush,
-                    }}
-                  />
-                ) : null}
-                {phase === "loading" || busy ? (
-                  <div className="absolute inset-0 grid place-items-center bg-white/45" aria-hidden="true">
-                    <span className="size-10 animate-spin rounded-full border-4 border-ink/15 border-t-brand" />
-                  </div>
-                ) : null}
-              </div>
-
-              {/* Araçlar */}
-              {ready ? (
-                <div className="mt-2.5 flex flex-wrap items-center gap-2">
-                  <fieldset className="flex flex-1 gap-1 rounded-xl bg-paper p-1">
-                    <legend className="sr-only">Araç</legend>
-                    {TOOLS.map((t) => (
-                      <label
-                        key={t.id}
-                        className="relative flex min-h-11 flex-1 cursor-pointer flex-col items-center justify-center gap-0.5 rounded-lg px-1.5 text-[0.75rem] font-semibold text-ink-80 transition-colors has-checked:bg-ink has-checked:text-white has-focus-visible:outline-3 has-focus-visible:outline-brand sm:flex-row sm:gap-1.5 sm:text-[0.875rem]"
-                      >
-                        <input
-                          type="radio"
-                          name={`${uid}-tool`}
-                          value={t.id}
-                          checked={tool === t.id}
-                          onChange={() => {
-                            setTool(t.id);
-                            setHint(t.hint);
-                          }}
-                          className="sr-only"
-                        />
-                        <t.Icon size={18} />
-                        <span className="sm:hidden">{t.short}</span>
-                        <span className="hidden sm:inline">{t.label}</span>
-                      </label>
-                    ))}
-                  </fieldset>
-                  <div className="flex gap-1">
-                    <button
-                      type="button"
-                      onClick={undo}
-                      disabled={!historyLen}
-                      className="grid size-11 place-items-center rounded-xl bg-paper text-ink transition-colors hover:bg-paper-2 disabled:opacity-40"
-                      aria-label="Geri al"
-                      title="Geri al"
-                    >
-                      <IconUndo size={20} />
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setCompare((v) => !v)}
-                      aria-pressed={compare}
-                      className={`grid size-11 place-items-center rounded-xl transition-colors ${compare ? "bg-ink text-white" : "bg-paper text-ink hover:bg-paper-2"}`}
-                      aria-label="Önce ve sonra karşılaştır"
-                      title="Önce / sonra"
-                    >
-                      <IconCompare size={20} />
-                    </button>
-                  </div>
-                </div>
+      {/* Sahne: mobilde renk seçerken fotoğraf görünür kalsın diye yapışkan */}
+      <div className="min-w-0 max-lg:sticky max-lg:top-(--header-h) max-lg:z-20 max-lg:-mx-2 max-lg:bg-paper max-lg:px-2 max-lg:pt-2 max-lg:pb-1 max-lg:[@media(max-height:34rem)]:static lg:col-span-7 xl:col-span-8">
+        <div
+          className={`rounded-2xl bg-white p-2 shadow-card transition-shadow sm:p-3 lg:sticky lg:top-[calc(var(--header-h)+1.5rem)] lg:z-20 ${
+            dragOver ? "shadow-[inset_0_0_0_3px_var(--color-brand)]" : ""
+          }`}
+          onDragOver={(e) => {
+            e.preventDefault();
+            setDragOver(true);
+          }}
+          onDragLeave={() => setDragOver(false)}
+          onDrop={(e) => {
+            e.preventDefault();
+            setDragOver(false);
+            void openFile(e.dataTransfer.files?.[0]);
+          }}
+        >
+          <div className="grid place-items-center overflow-hidden rounded-xl bg-ink/[0.04]">
+            <div className="relative">
+              {/* Örnek oda, betik çalışmadan da görünür; boyanmış tuval üstüne oturur */}
+              {sample ? (
+                // Ekranda cihaza uygun boyutta (WebP/AVIF); tuval piksel verisi için özgün JPEG'i ayrıca okur
+                <NextImage
+                  src={SAMPLE_ROOM.src}
+                  alt=""
+                  width={SAMPLE_ROOM.width}
+                  height={SAMPLE_ROOM.height}
+                  sizes="(min-width: 1024px) 50rem, 100vw"
+                  loading="eager"
+                  fetchPriority="high"
+                  className="absolute inset-0 size-full"
+                />
               ) : null}
-
-              {ready ? (
-                <div className="mt-2 px-1">
-                  {compare ? (
-                    <label className="flex items-center gap-3 text-[0.8125rem] font-medium text-ink-60">
-                      <span className="w-14 flex-none">Önce</span>
-                      <input
-                        type="range"
-                        min={0}
-                        max={100}
-                        value={split}
-                        onChange={(e) => setSplit(Number(e.target.value))}
-                        className="w-full accent-brand"
-                        aria-label="Karşılaştırma çizgisi"
-                      />
-                      <span className="w-14 flex-none text-right">Sonra</span>
-                    </label>
-                  ) : tool === "brush" || tool === "erase" ? (
-                    <label className="flex items-center gap-3 text-[0.8125rem] font-medium text-ink-60">
-                      <span className="w-24 flex-none">Fırça boyu</span>
-                      <input
-                        type="range"
-                        min={6}
-                        max={70}
-                        value={brush}
-                        onChange={(e) => setBrush(Number(e.target.value))}
-                        className="w-full accent-brand"
-                      />
-                    </label>
-                  ) : (
-                    <label className="flex items-center gap-3 text-[0.8125rem] font-medium text-ink-60">
-                      <span className="w-24 flex-none">Seçim payı</span>
-                      <span aria-hidden="true" className="text-[0.75rem]">
-                        Dar
-                      </span>
-                      <input
-                        type="range"
-                        min={0}
-                        max={100}
-                        value={Math.round(active.tolerance * 100)}
-                        onChange={(e) => onTolerance(Number(e.target.value) / 100)}
-                        className="w-full accent-brand"
-                        aria-valuetext={`%${Math.round(active.tolerance * 100)}`}
-                      />
-                      <span aria-hidden="true" className="text-[0.75rem]">
-                        Geniş
-                      </span>
-                    </label>
-                  )}
-                  <p role="status" className="mt-1.5 min-h-[2.5em] text-[0.8125rem] leading-snug text-ink-80">
-                    {hint}
-                  </p>
+              <canvas
+                ref={canvasRef}
+                width={dims.w}
+                height={dims.h}
+                role="img"
+                aria-label={label}
+                onPointerDown={onPointerDown}
+                onPointerUp={onPointerUp}
+                onPointerCancel={() => {
+                  downRef.current = null;
+                }}
+                className={`relative block h-auto max-h-[34svh] w-auto max-w-full select-none opacity-0 transition-opacity duration-300 data-drawn:opacity-100 motion-reduce:transition-none sm:max-h-[40svh] lg:max-h-[calc(100svh-var(--header-h)-11rem)]`}
+                style={{ touchAction: "manipulation", cursor: sample ? "default" : busy ? "progress" : "crosshair" }}
+              />
+              {busy && !sample ? (
+                <div className="absolute inset-0 grid place-items-center bg-white/45" aria-hidden="true">
+                  <span className="size-10 animate-spin rounded-full border-4 border-ink/15 border-t-brand" />
                 </div>
               ) : null}
             </div>
-          ) : (
-            <Dropzone
-              phase={phase}
-              error={error}
-              dragOver={dragOver}
-              setDragOver={setDragOver}
-              onFile={openFile}
-              onSample={openSample}
-              fileRef={fileRef}
-            />
+          </div>
+
+          {/* Seçili renk ve fotoğraf değiştirme */}
+          <div className="mt-2.5 flex flex-wrap items-center justify-between gap-x-3 gap-y-2 px-1">
+            <div className="flex min-w-0 items-center gap-2.5">
+              {color ? (
+                <>
+                  <span
+                    aria-hidden="true"
+                    className="size-8 flex-none rounded-lg shadow-[inset_0_0_0_1px_rgb(15_27_61/0.12)]"
+                    style={{ background: `#${color.hex}` }}
+                  />
+                  <p className="min-w-0 text-[0.875rem] leading-tight">
+                    <span className="block truncate font-semibold">{color.name}</span>
+                    <span className="tabular block text-[0.8125rem] text-ink-60">
+                      {summary ? `${shortSetLabel(summary)} · ` : ""}#{color.hex}
+                    </span>
+                  </p>
+                </>
+              ) : (
+                <p className="text-[0.875rem] leading-snug font-medium text-ink-80 sm:text-[0.9375rem]">
+                  <span className="sm:hidden">Aşağıdan bir renge dokunun.</span>
+                  <span className="hidden sm:inline lg:hidden">Aşağıdan bir renge dokunun, duvarlar o renge boyansın.</span>
+                  <span className="hidden lg:inline">Sağdan bir renge dokunun, duvarlar o renge boyansın.</span>
+                </p>
+              )}
+            </div>
+            <div className="flex flex-none gap-1.5">
+              {sample ? null : (
+                <button
+                  type="button"
+                  onClick={() => void showSample()}
+                  className="inline-flex min-h-10 items-center gap-1.5 rounded-lg px-2.5 text-[0.875rem] font-semibold text-brand hover:bg-paper"
+                >
+                  <IconImage size={18} /> Örnek oda
+                </button>
+              )}
+              <button
+                type="button"
+                onClick={() => fileRef.current?.click()}
+                className={sample ? "btn btn-ghost btn-sm" : "inline-flex min-h-10 items-center gap-1.5 rounded-lg px-2.5 text-[0.875rem] font-semibold text-brand hover:bg-paper"}
+              >
+                <IconCamera size={18} />
+                {sample ? (
+                  <>
+                    <span className="sm:hidden">Kendi odanız</span>
+                    <span className="hidden sm:inline">Kendi odanızla deneyin</span>
+                  </>
+                ) : (
+                  "Başka fotoğraf"
+                )}
+              </button>
+            </div>
+          </div>
+
+          {sample ? null : (
+            <div className="mt-1.5 flex items-start justify-between gap-3 px-1">
+              <p role="status" className="min-h-[2.5em] text-[0.8125rem] leading-snug text-ink-80">
+                {hint}
+              </p>
+              {painted ? (
+                <button type="button" onClick={reset} className="flex-none text-[0.8125rem] font-semibold text-ink-60 underline hover:text-ink">
+                  Baştan başla
+                </button>
+              ) : null}
+            </div>
           )}
+
+          {error ? (
+            <p role="alert" className="mx-1 mt-2 rounded-xl bg-danger-soft p-3 text-[0.9375rem] font-medium text-danger-ink">
+              {error}
+            </p>
+          ) : null}
         </div>
-        {ready && isSample ? (
-          <p className="mt-2 text-[0.75rem] text-ink-60">
-            Örnek fotoğraf: Shixart1985,{" "}
-            <a
-              href="https://commons.wikimedia.org/wiki/File:Modern_living_room_with_stylish_furniture_and_a_view_of_the_outdoors_in_a_cozy_apartment_setting.jpg"
-              target="_blank"
-              rel="noopener"
-              className="underline"
-            >
-              CC BY 2.0
-            </a>
-            , Wikimedia Commons
-          </p>
-        ) : null}
       </div>
 
       {/* Panel */}
       <div className="min-w-0 space-y-4 lg:col-span-5 xl:col-span-4">
-        {ready ? (
-          <section aria-labelledby={`${uid}-surfaces`} className="rounded-2xl bg-white p-4 shadow-card sm:p-5">
-            <div className="flex items-center justify-between gap-3">
-              <h2 id={`${uid}-surfaces`} className="text-[1.0625rem] font-semibold">
-                Boyanan yüzeyler
-              </h2>
-              <button
-                type="button"
-                onClick={() => fileRef.current?.click()}
-                className="inline-flex min-h-10 items-center gap-1.5 rounded-lg px-2.5 text-[0.875rem] font-semibold text-brand hover:bg-paper"
-              >
-                <IconImage size={18} /> Başka fotoğraf
-              </button>
-            </div>
-            <ul className="mt-3 space-y-2">
-              {doc.surfaces.map((s, i) => {
-                const on = s.id === doc.active;
-                const hasSel = !!(s.region || s.add);
-                return (
-                  <li key={s.id} className="flex items-stretch gap-2">
-                    <button
-                      type="button"
-                      onClick={() => setDoc((d) => ({ ...d, active: s.id }))}
-                      aria-pressed={on}
-                      className={`flex min-h-14 flex-1 items-center gap-3 rounded-xl px-2.5 py-2 text-left transition-shadow ${
-                        on ? "bg-white shadow-[inset_0_0_0_2px_var(--color-ink)]" : "bg-paper hover:shadow-[inset_0_0_0_1.5px_var(--color-line)]"
-                      }`}
-                    >
-                      <span aria-hidden="true" className="size-10 flex-none rounded-lg shadow-[inset_0_0_0_1px_rgb(15_27_61/0.12)]" style={{ background: `#${s.color.hex}` }} />
-                      <span className="min-w-0">
-                        <span className="block text-[0.75rem] font-semibold tracking-wide text-ink-60 uppercase">
-                          Yüzey {i + 1}
-                          {hasSel ? "" : " · seçilmedi"}
-                        </span>
-                        <span className="block truncate font-semibold">{s.color.name}</span>
-                      </span>
-                    </button>
-                    {doc.surfaces.length > 1 ? (
-                      <button
-                        type="button"
-                        onClick={() => removeSurface(s.id)}
-                        className="grid w-10 flex-none place-items-center rounded-xl text-ink-60 hover:bg-paper"
-                        aria-label={`Yüzey ${i + 1}'i kaldır`}
-                      >
-                        <IconClose size={18} />
-                      </button>
-                    ) : null}
-                  </li>
-                );
-              })}
-            </ul>
-            <div className="mt-3 flex flex-wrap gap-2">
-              {doc.surfaces.length < MAX_SURFACES ? (
-                <button type="button" onClick={addSurface} className="btn btn-ghost btn-sm">
-                  <IconPlus size={18} /> Vurgu duvarı ekle
-                </button>
-              ) : null}
-              {active.region || active.add ? (
-                <button type="button" onClick={clearSurface} className="btn btn-ghost btn-sm">
-                  Seçimi temizle
-                </button>
-              ) : null}
-            </div>
-          </section>
-        ) : null}
-
         <section aria-labelledby={`${uid}-colors`} className="rounded-2xl bg-white p-4 shadow-card sm:p-5">
           <h2 id={`${uid}-colors`} className="text-[1.0625rem] font-semibold">
-            {ready ? (
-              <>
-                Renk seçin <span className="font-normal text-ink-60">· Yüzey {doc.surfaces.findIndex((s) => s.id === active.id) + 1}</span>
-              </>
-            ) : (
-              "Önce rengi seçebilirsiniz"
-            )}
+            Renk seçin
           </h2>
-          <div className="mt-3 flex items-center gap-3 rounded-xl bg-paper p-2.5">
-            <span aria-hidden="true" className="size-11 flex-none rounded-lg shadow-[inset_0_0_0_1px_rgb(15_27_61/0.12)]" style={{ background: `#${active.color.hex}` }} />
-            <div className="min-w-0">
-              <p className="truncate font-semibold">{active.color.name}</p>
-              <p className="tabular text-[0.8125rem] text-ink-60">
-                {(() => {
-                  const sm = summaries.find((x) => x.id === active.color.set);
-                  return sm ? `${shortSetLabel(sm)} · ` : "";
-                })()}
-                #{active.color.hex}
-              </p>
-            </div>
-          </div>
+          <p className="mt-1 text-[0.875rem] text-ink-60">
+            Kartelayı ve ana rengi seçin, sonra bir tona dokunun; {sample ? "örnek odanın duvarları" : "boyadığınız duvarlar"} hemen o renge boyanır.
+          </p>
           <div className="mt-4">
-            <ColorPicker summaries={summaries} value={active.color} onPick={pickColor} idPrefix={`${uid}-cp`} />
+            {/* Beyaz duvarda farkı hemen görülen bir ana renkle açılır */}
+            <ColorPicker summaries={summaries} value={color} onPick={pickColor} initialFamily="Mavi" idPrefix={`${uid}-cp`} />
           </div>
         </section>
 
-        {ready ? (
+        {color ? (
           <section aria-labelledby={`${uid}-share`} className="rounded-2xl bg-ink p-4 text-white sm:p-5">
             <h2 id={`${uid}-share`} className="text-[1.0625rem] font-semibold">
               Beğendiniz mi?
             </h2>
             <p className="mt-1 text-[0.9375rem] text-white/80">
-              Görseli kaydedin, renk kodlarını WhatsApp&apos;tan bize gönderin; fiyatı bu renklerle verelim.
+              Renk kodunu WhatsApp&apos;tan bize gönderin; fiyatı bu renkle verelim.
+              {sample ? " Kendi odanızın fotoğrafında da deneyebilirsiniz." : " Görseli kaydedip aynı sohbete ekleyebilirsiniz."}
             </p>
             <div className="mt-4 grid gap-2">
               <a
-                href={whatsappHref(waText())}
+                href={whatsappHref(waText(color))}
                 target="_blank"
                 rel="noopener"
                 data-placement="visualizer"
-                onClick={() => track("color_whatsapp", { placement: "visualizer", colors: usedSurfaces.map((s) => s.color.hex).join(",") })}
+                onClick={() => track("color_whatsapp", { placement: "visualizer", colors: color.hex })}
                 className="btn btn-wa"
               >
-                <IconWhatsApp size={20} /> Renkleri WhatsApp&apos;tan gönder<span className="sr-only"> (yeni sekmede açılır)</span>
+                <IconWhatsApp size={20} /> Rengi WhatsApp&apos;tan gönder<span className="sr-only"> (yeni sekmede açılır)</span>
               </a>
               <div className="grid grid-cols-2 gap-2">
-                <button type="button" onClick={download} className="btn btn-ghost-light btn-sm">
+                <button type="button" onClick={() => void download(color)} className="btn btn-ghost-light btn-sm">
                   <IconDownload size={18} /> Görseli kaydet
                 </button>
                 {canShare ? (
-                  <button type="button" onClick={share} className="btn btn-ghost-light btn-sm">
+                  <button type="button" onClick={() => void share(color)} className="btn btn-ghost-light btn-sm">
                     <IconShare size={18} /> Paylaş
                   </button>
                 ) : (
@@ -1034,108 +684,6 @@ export function WallVisualizer({ summaries }: { summaries: PaletteSummary[] }) {
           e.target.value = "";
         }}
       />
-    </div>
-  );
-}
-
-// ---------------------------------------------------------------------------
-
-function Dropzone({
-  phase,
-  error,
-  dragOver,
-  setDragOver,
-  onFile,
-  onSample,
-  fileRef,
-}: {
-  phase: "empty" | "loading" | "ready" | "error";
-  error: string;
-  dragOver: boolean;
-  setDragOver: (v: boolean) => void;
-  onFile: (f: File | undefined | null) => void;
-  onSample: () => void;
-  fileRef: React.RefObject<HTMLInputElement | null>;
-}) {
-  return (
-    <div
-      onDragOver={(e) => {
-        e.preventDefault();
-        setDragOver(true);
-      }}
-      onDragLeave={() => setDragOver(false)}
-      onDrop={(e) => {
-        e.preventDefault();
-        setDragOver(false);
-        onFile(e.dataTransfer.files?.[0]);
-      }}
-      className={`relative overflow-hidden rounded-2xl bg-white p-6 shadow-card transition-shadow sm:p-10 ${
-        dragOver ? "shadow-[inset_0_0_0_3px_var(--color-brand)]" : ""
-      }`}
-    >
-      {/* Köşelerde maskeleme bandı */}
-      <span aria-hidden="true" className="absolute -top-1 left-8 h-6 w-20 rotate-[-4deg] rounded-[3px] bg-tape/90" />
-      <span aria-hidden="true" className="absolute -top-1 right-10 h-6 w-14 rotate-[5deg] rounded-[3px] bg-tape/90" />
-
-      <div className="grid gap-8 md:grid-cols-[1fr_auto] md:items-center">
-        <div>
-          <span className="grid size-14 place-items-center rounded-2xl bg-brand text-white">
-            <IconCamera size={28} />
-          </span>
-          <h2 className="mt-5 text-[1.625rem] leading-tight font-semibold tracking-tight sm:text-[2rem]">
-            Odanızın fotoğrafını yükleyin.
-          </h2>
-          <p className="mt-2 max-w-md text-ink-60">
-            Duvarı karşıdan, gün ışığında çekin. Fotoğraf cihazınızda işlenir; hiçbir yere yüklenmez.
-          </p>
-          <div className="mt-6 flex flex-wrap gap-2.5">
-            <button type="button" onClick={() => fileRef.current?.click()} className="btn btn-primary">
-              <IconCamera size={20} /> Fotoğraf seç ya da çek
-            </button>
-            <button type="button" onClick={onSample} className="btn btn-ghost">
-              Örnek odayla dene
-            </button>
-          </div>
-          <p className="mt-3 hidden text-[0.8125rem] text-ink-60 md:block">Fotoğrafı bu alana sürükleyip de bırakabilirsiniz.</p>
-          {error ? (
-            <p role="alert" className="mt-4 rounded-xl bg-danger/10 p-3 text-[0.9375rem] text-ink">
-              {error}
-            </p>
-          ) : null}
-          {phase === "loading" ? (
-            <p role="status" className="mt-4 text-[0.9375rem] text-ink-60">
-              Fotoğraf hazırlanıyor…
-            </p>
-          ) : null}
-        </div>
-        <button
-          type="button"
-          onClick={onSample}
-          className="group relative hidden w-64 overflow-hidden rounded-xl shadow-card md:block"
-        >
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/visualizer/ornek-salon-kucuk.webp" alt="" width={480} height={320} loading="lazy" className="aspect-[3/2] w-full object-cover transition-transform duration-500 group-hover:scale-105" />
-          <span className="absolute inset-x-2 bottom-2 rounded-lg bg-white/92 px-3 py-1.5 text-left text-[0.8125rem] font-semibold text-ink">
-            Örnek salonla dene
-          </span>
-        </button>
-      </div>
-
-      <ol className="mt-8 grid gap-4 border-t border-ink/10 pt-6 sm:grid-cols-3">
-        {[
-          ["Duvara dokunun", "Duvar otomatik seçilir; gölgesi ve ışığı korunur."],
-          ["Rengi seçin", "Filli Boya, Permolit ya da RAL kodundan."],
-          ["Bize gönderin", "Görseli kaydedin, renkleri WhatsApp'tan iletin."],
-        ].map(([t, d], i) => (
-          <li key={t} className="flex gap-3">
-            <span className="tabular grid size-8 flex-none place-items-center rounded-lg bg-tape text-sm font-bold text-ink">{i + 1}</span>
-            <span>
-              <span className="block font-semibold">{t}</span>
-              <span className="block text-[0.875rem] text-ink-60">{d}</span>
-            </span>
-          </li>
-        ))}
-      </ol>
     </div>
   );
 }

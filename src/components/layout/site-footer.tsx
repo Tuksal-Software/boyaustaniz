@@ -44,9 +44,12 @@ export function SiteFooter() {
           </p>
           <ul className="mt-7 space-y-3 text-[0.9875rem]">
             <li>
-              <a href={telHref} data-placement="footer" className="inline-flex items-center gap-3 font-semibold hover:text-tape">
-                <IconPhone size={20} className="text-tape" />
-                <span className="tabular">{site.phone.display}</span>
+              <a href={telHref} data-placement="footer" className="group inline-flex items-center gap-3 font-semibold">
+                <IconPhone size={20} className="flex-none text-tape" />
+                <span className="leading-tight">
+                  <span className="block text-[0.8125rem] font-semibold text-tape">Hemen arayın, ücretsiz keşif</span>
+                  <span className="tabular block group-hover:text-tape">{site.phone.display}</span>
+                </span>
               </a>
             </li>
             <li>

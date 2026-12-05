@@ -1,12 +1,16 @@
 "use client";
 
 import {
+  brandLabels,
   conditionLabels,
   homePresets,
   materialLabels,
+  scheduleLabels,
+  type Brand,
   type Condition,
   type JobInput,
   type Material,
+  type Schedule,
 } from "@/lib/pricing";
 import { AreaSlider, ChoiceCards, Stepper, Toggle } from "./controls";
 
@@ -73,6 +77,12 @@ export function SizeFields({ input, update }: { input: JobInput; update: Update 
             ))}
           </div>
           <AreaSlider label="Net alan" value={input.area} min={15} max={600} sliderMax={300} onChange={(area) => update({ area })} />
+          <Toggle
+            label="Daire eşyalı"
+            hint={input.furnished ? "Açık: eşyalı daire (örtme ve maskeleme dahil)" : "Kapalı: boş daire olarak hesaplanır"}
+            checked={input.furnished}
+            onChange={(furnished) => update({ furnished })}
+          />
         </>
       );
     }
@@ -190,20 +200,68 @@ export function hasMaterial(input: JobInput): input is Extract<JobInput, { mater
   return "material" in input;
 }
 
+const brandOptions = (["filli", "permolit"] as Brand[]).map((b) => ({
+  value: b,
+  title: brandLabels[b].title,
+  hint: brandLabels[b].hint,
+}));
+
+/** Boya markası: Filli Boya ya da Permolit (malzeme kalemini değiştirir) */
+export function BrandField({
+  value,
+  onChange,
+  compact = false,
+}: {
+  value: Brand;
+  onChange: (v: Brand) => void;
+  /** Hızlı fiyat kartı: açıklamasız, kısa düğmeler */
+  compact?: boolean;
+}) {
+  return (
+    <div>
+      <p className="mb-2 text-[0.9375rem] font-semibold text-ink" aria-hidden="true">
+        Boya markası
+      </p>
+      <ChoiceCards
+        legend="Boya markası"
+        name="brand"
+        value={value ?? "filli"}
+        columns={2}
+        size={compact ? "sm" : "md"}
+        onChange={onChange}
+        options={compact ? brandOptions.map(({ value: v, title }) => ({ value: v, title })) : brandOptions}
+      />
+    </div>
+  );
+}
+
 /** 03 · Malzeme / bitiş */
 export function MaterialFields({ input, update }: { input: JobInput; update: Update }) {
+  const brand = <BrandField value={input.brand} onChange={(b) => update({ brand: b })} />;
   if (hasMaterial(input)) {
     return (
-      <ChoiceCards
-        legend="Boya kimden"
-        name="material"
-        value={input.material}
-        columns={4}
-        onChange={(material) => update({ material })}
-        options={materialOptions}
-      />
+      <>
+        <ChoiceCards
+          legend="Boya kimden"
+          name="material"
+          value={input.material}
+          columns={4}
+          onChange={(material) => update({ material })}
+          options={materialOptions}
+        />
+        {input.material !== "iscilik" ? <div className="pt-2">{brand}</div> : null}
+      </>
     );
   }
+  return (
+    <>
+      <OtherMaterialFields input={input} update={update} />
+      <div className="pt-2">{brand}</div>
+    </>
+  );
+}
+
+function OtherMaterialFields({ input, update }: { input: JobInput; update: Update }) {
   switch (input.kind) {
     case "dograma":
       return (
@@ -286,7 +344,6 @@ export function DetailFields({ input, update }: { input: JobInput; update: Updat
       return (
         <div className="grid gap-2.5 sm:grid-cols-2">
           <Toggle label="Tavanlar da boyansın" checked={input.ceiling} onChange={(ceiling) => update({ ceiling })} />
-          <Toggle label="Ev eşyalı" hint="Örtme ve maskeleme işçiliği" checked={input.furnished} onChange={(furnished) => update({ furnished })} />
           <Toggle label="Renk değişimi" hint="Koyu renk ya da koyudan açığa" checked={input.darkColor} onChange={(darkColor) => update({ darkColor })} />
           <Toggle label="Tavan 3 m'den yüksek" checked={input.highCeiling} onChange={(highCeiling) => update({ highCeiling })} />
         </div>
@@ -318,7 +375,7 @@ export function DetailFields({ input, update }: { input: JobInput; update: Updat
     case "isyeri":
       return (
         <div className="grid gap-2.5 sm:grid-cols-2">
-          <Toggle label="Mesai dışı / hafta sonu" hint="İşiniz durmadan, gece ya da hafta sonu" checked={input.offHours} onChange={(offHours) => update({ offHours })} />
+          <ScheduleField value={input.schedule} onChange={(schedule) => update({ schedule })} className="sm:col-span-2" />
           <Toggle label="Tavan dahil" checked={input.ceiling} onChange={(ceiling) => update({ ceiling })} />
           <Toggle label="Yüksek tavan (3,5 m+)" checked={input.highCeiling} onChange={(highCeiling) => update({ highCeiling })} />
           <Toggle label="Koyu / kurumsal renk" checked={input.darkColor} onChange={(darkColor) => update({ darkColor })} />
@@ -327,6 +384,32 @@ export function DetailFields({ input, update }: { input: JobInput; update: Updat
     default:
       return null;
   }
+}
+
+const scheduleOptions = (["mesai", "gece", "hafta-sonu"] as Schedule[]).map((v) => ({
+  value: v,
+  title: scheduleLabels[v].title,
+  hint: scheduleLabels[v].hint,
+}));
+
+/** İş yerinde çalışma zamanı: iş günleri, gece ya da hafta sonu (müşterinin isteğine göre) */
+export function ScheduleField({
+  value,
+  onChange,
+  className = "",
+}: {
+  value: Schedule;
+  onChange: (v: Schedule) => void;
+  className?: string;
+}) {
+  return (
+    <div className={className}>
+      <p className="mb-2 text-[0.9375rem] font-semibold text-ink" aria-hidden="true">
+        Ne zaman çalışalım?
+      </p>
+      <ChoiceCards legend="Ne zaman çalışalım?" name="schedule" value={value} columns={3} onChange={onChange} options={scheduleOptions} />
+    </div>
+  );
 }
 
 export function hasDetails(input: JobInput): boolean {
@@ -353,10 +436,10 @@ export function ConditionFields({ input, update }: { input: JobInput; update: Up
 }
 
 export function materialStepTitle(input: JobInput): string {
-  if (hasMaterial(input)) return "Boya kimden?";
-  if (input.kind === "mutfak") return "Yüzey ve bitiş";
-  if (input.kind === "dograma") return "Bitiş";
-  return "Boya";
+  if (hasMaterial(input)) return "Boya ve marka";
+  if (input.kind === "mutfak") return "Yüzey, bitiş ve marka";
+  if (input.kind === "dograma") return "Bitiş ve marka";
+  return "Boya ve marka";
 }
 
 export function conditionStepTitle(input: JobInput): string {

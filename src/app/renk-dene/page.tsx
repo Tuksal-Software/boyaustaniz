@@ -13,14 +13,14 @@ import type { QA } from "@/content/services";
 export const metadata: Metadata = pageMetadata({
   title: "Odanızda Renk Deneyin | Duvar Rengi Deneme Aracı",
   description:
-    "Odanızın fotoğrafını yükleyin, duvara dokunun ve Filli Boya, Permolit ya da RAL kodundaki rengi kendi duvarınızda görün. Fotoğraf cihazınızdan çıkmaz.",
+    "Bir renge dokunun, örnek odanın duvarları anında boyansın. Filli Boya, Permolit ya da RAL rengini kendi odanızın fotoğrafında da deneyin.",
   path: "/renk-dene",
 });
 
 const TIPS = [
   ["Karşıdan çekin", "Duvarın büyük kısmı kadrajda olsun; telefonu göğüs hizasında, dik tutun."],
   ["Gün ışığı en iyisi", "Gündüz, perdeler açıkken çekin. Sarı lamba ışığı renkleri olduğundan sıcak gösterir."],
-  ["Sonra düzeltin", "Taşan yeri “Hariç tut” ya da silgiyle, eksik kalan kenarı fırçayla tamamlayın."],
+  ["Dokunarak düzeltin", "Eksik kalan yere dokunursanız eklenir; taşan yere dokunursanız orası çıkarılır."],
 ] as const;
 
 const FAQS: QA[] = [
@@ -29,20 +29,20 @@ const FAQS: QA[] = [
     a: "Hayır. Fotoğraf yalnızca sizin telefonunuzda ya da bilgisayarınızda işlenir; sunucumuza gönderilmez ve kaydedilmez. Görseli bize iletmek isterseniz kendiniz kaydedip WhatsApp'tan gönderirsiniz.",
   },
   {
-    q: "Duvar neden tam seçilmedi ya da tavana taştı?",
-    a: "Araç, dokunduğunuz noktadan başlayıp benzer renkteki yüzeyi bulur. Beyaz duvar ile beyaz tavan gibi neredeyse aynı renkteki yüzeyler birbirine karışabilir. Böyle bir durumda “Hariç tut”u seçip taşan yere dokunun; sınır en belirgin köşeye oturur. Kalan küçük kusurları fırça ve silgiyle düzeltebilirsiniz.",
+    q: "Kendi fotoğrafımda duvar neden tam boyanmadı ya da tavana taştı?",
+    a: "Araç, dokunduğunuz noktadan başlayıp benzer renkteki yüzeyi bulur. Beyaz duvar ile beyaz tavan gibi neredeyse aynı renkteki yüzeyler birbirine karışabilir. Taşan yere dokunmanız yeterli: orası çıkarılır ve sınır en belirgin köşeye oturur. Eksik kalan yere dokunursanız eklenir; “Baştan başla” ile boyayı tümden kaldırabilirsiniz. Örnek odada duvarlar hazır seçilidir, yalnızca renge dokunursunuz.",
   },
   {
     q: "Ekrandaki renk gerçekte de aynı mı görünür?",
     a: "Yaklaşık olarak. Ekran ayarları, odanın ışığı ve boyanın parlaklığı rengi değiştirir; RAL ve kartela renklerinin ekrandaki karşılıkları da yaklaşıktır. Kararı vermeden önce keşifte kartelayı birlikte açıyor, gerekirse duvarda küçük bir deneme yapıyoruz.",
   },
   {
-    q: "Bir duvarı farklı renge boyamak istiyorum, deneyebilir miyim?",
-    a: "Evet. “Vurgu duvarı ekle” ile üç yüzeye kadar farklı renk verebilirsiniz. Her yüzeyin rengini ayrı seçersiniz.",
+    q: "Bir duvarı farklı renge boyatmak istiyorum (vurgu duvarı).",
+    a: "İki rengi ayrı ayrı deneyip ikisinin kodunu WhatsApp'tan gönderin. Keşifte hangi duvara hangi rengin gideceğini kartelayı açarak birlikte planlarız.",
   },
   {
     q: "Beğendiğim rengi size nasıl iletirim?",
-    a: "“Renkleri WhatsApp'tan gönder” düğmesi renk adlarını ve kodlarını hazır bir mesaja yazar. Kaydettiğiniz görseli de aynı sohbete eklerseniz fiyatı bu renklerle veririz.",
+    a: "“Rengi WhatsApp'tan gönder” düğmesi renk adını ve kodunu hazır bir mesaja yazar. Kendi odanızda denediyseniz kaydettiğiniz görseli de aynı sohbete ekleyin; fiyatı bu renkle veririz.",
   },
 ];
 
@@ -53,7 +53,7 @@ export default function Page() {
         crumbs={[{ name: "Odanızda deneyin", href: "/renk-dene" }]}
         eyebrow="Renk deneme aracı"
         title="Rengi önce kendi duvarınızda görün."
-        lede="Odanızın fotoğrafını yükleyin, duvara dokunun, rengi seçin. Gölgeler ve ışık korunur; kartela rengi ya da RAL kodu fotoğrafınıza uygulanır."
+        lede="Bir renge dokunun, örnek odanın duvarları anında o renge boyansın. Dilerseniz kendi odanızın fotoğrafını yükleyin; gölgeler ve ışık korunur."
         size="md"
       />
 
@@ -69,7 +69,7 @@ export default function Page() {
       <Section tone="white" labelledBy="ipucu-title">
         <div className="container-x grid gap-10 lg:grid-cols-12">
           <div className="lg:col-span-4">
-            <SectionHeading id="ipucu-title" eyebrow="İyi sonuç için" title="Fotoğrafı nasıl çekmeli?" />
+            <SectionHeading id="ipucu-title" eyebrow="İyi sonuç için" title="Kendi fotoğrafınızla denerken" />
             <Link href="/renk-kartelasi" className="mt-6 inline-flex items-center gap-1.5 font-semibold text-brand hover:underline">
               Tüm kartelaya göz atın <IconArrowRight size={18} />
             </Link>

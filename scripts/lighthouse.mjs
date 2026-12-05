@@ -10,7 +10,7 @@ import * as chromeLauncher from "chrome-launcher";
 import { chromium } from "@playwright/test";
 
 const BASE = (process.argv[2] ?? "http://localhost:3200").replace(/\/$/, "");
-const PAGES = ["/", "/ev-boyama/esyali-daire-boyama", "/fiyat-hesapla", "/renk-kartelasi", "/renk-dene", "/kadikoy-caferaga-boyaci", "/ucretsiz-kesif"];
+const PAGES = ["/", "/ev-boyama/daire-boyama", "/fiyat-hesapla", "/renk-kartelasi", "/renk-dene", "/kadikoy-caferaga-boyaci", "/ucretsiz-kesif"];
 const MIN = { performance: 90, accessibility: 95, "best-practices": 95, seo: 95 };
 
 fs.mkdirSync(".lighthouse", { recursive: true });

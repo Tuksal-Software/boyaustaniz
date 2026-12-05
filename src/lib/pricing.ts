@@ -11,13 +11,16 @@ import type { JobKind } from "@/content/catalog";
 
 export type Material = "iscilik" | "ekonomik" | "standart" | "premium";
 export type Condition = "iyi" | "orta" | "kotu";
+/** Boya markası: Filli Boya daha pahalı, Permolit daha ekonomik (yalnızca malzeme kalemini etkiler) */
+export type Brand = "filli" | "permolit";
 
 export const PRICING = {
-  version: "Aralık 2026",
   /** Duvar, TL / boyanan m² (2 kat) */
   wall: { iscilik: 55, ekonomik: 78, standart: 98, premium: 126 } satisfies Record<Material, number>,
   /** Tavan, TL / m² (2 kat) */
   ceiling: { iscilik: 30, ekonomik: 46, standart: 50, premium: 58 } satisfies Record<Material, number>,
+  /** Markaya göre malzeme (boya + sarf) çarpanı; işçilik değişmez */
+  brands: { filli: 1, permolit: 0.8 } satisfies Record<Brand, number>,
   wallFactor: 2.7,
   highCeilingFactor: 1.2,
   surcharges: {
@@ -84,13 +87,18 @@ export const materialLabels: Record<Material, { title: string; hint: string }> =
   premium: { title: "Premium", hint: "Yüksek silinebilir, leke tutmaz" },
 };
 
+export const brandLabels: Record<Brand, { title: string; hint: string }> = {
+  filli: { title: "Filli Boya", hint: "Bilinen marka, geniş kartela" },
+  permolit: { title: "Permolit", hint: "Daha ekonomik fiyat" },
+};
+
 export const conditionLabels: Record<Condition, { title: string; hint: string }> = {
   iyi: { title: "İyi", hint: "Sadece dübel delikleri, küçük izler" },
   orta: { title: "Orta", hint: "Kılcal çatlaklar, küçük kabarmalar" },
   kotu: { title: "Kötü", hint: "Rutubet lekesi, dökülen sıva" },
 };
 
-type MaterialBase = { material: Material; condition: Condition };
+type MaterialBase = { material: Material; condition: Condition; brand: Brand };
 
 export type DaireInput = MaterialBase & {
   kind: "daire";
@@ -116,6 +124,7 @@ export type OdaInput = MaterialBase & {
 
 export type DogramaInput = {
   kind: "dograma";
+  brand: Brand;
   doors: number;
   skirting: number;
   finish: "standart" | "lake";
@@ -124,6 +133,7 @@ export type DogramaInput = {
 
 export type MutfakInput = {
   kind: "mutfak";
+  brand: Brand;
   fronts: number;
   surface: "ahsap" | "membran";
   finish: "standart" | "lake";
@@ -132,6 +142,7 @@ export type MutfakInput = {
 
 export type CepheInput = {
   kind: "cephe";
+  brand: Brand;
   floors: number;
   footprint: number;
   quality: "akrilik" | "silikonlu";
@@ -140,6 +151,7 @@ export type CepheInput = {
 
 export type MerdivenInput = {
   kind: "merdiven";
+  brand: Brand;
   floors: number;
   railing: boolean;
   lobby: boolean;
@@ -149,13 +161,22 @@ export type MerdivenInput = {
 
 export type Venue = "ofis" | "magaza" | "kafe";
 
+/** İş yerinde çalışma zamanı: müşterinin isteğine göre iş günlerinde, gece ya da hafta sonu */
+export type Schedule = "mesai" | "gece" | "hafta-sonu";
+
+export const scheduleLabels: Record<Schedule, { title: string; hint: string }> = {
+  mesai: { title: "İş günleri", hint: "Hafta içi, gündüz" },
+  gece: { title: "Gece", hint: "Kapanıştan sonra" },
+  "hafta-sonu": { title: "Hafta sonu", hint: "Cumartesi – Pazar" },
+};
+
 export type IsyeriInput = MaterialBase & {
   kind: "isyeri";
   venue: Venue;
   area: number;
   ceiling: boolean;
   highCeiling: boolean;
-  offHours: boolean;
+  schedule: Schedule;
   darkColor: boolean;
 };
 
@@ -239,6 +260,8 @@ type Build = {
   kind: JobKind;
   labour: number;
   material: number;
+  /** Malzeme kaleminde gösterilecek marka */
+  brand?: Brand;
   prep: number;
   extra?: { label: string; amount: number };
   spread: number;
@@ -263,7 +286,12 @@ function finalize(b: Build): Estimate {
   const scale = raw > 0 ? mid / raw : 1;
   const lines: EstimateLine[] = [];
   if (b.labour > 0) lines.push({ key: "labour", label: "İşçilik (2 kat uygulama)", amount: Math.round(b.labour * scale) });
-  if (b.material > 0) lines.push({ key: "material", label: "Boya ve sarf malzemesi", amount: Math.round(b.material * scale) });
+  if (b.material > 0)
+    lines.push({
+      key: "material",
+      label: `Boya ve sarf malzemesi${b.brand ? ` (${brandLabels[b.brand].title})` : ""}`,
+      amount: Math.round(b.material * scale),
+    });
   if (b.prep > 0) lines.push({ key: "prep", label: "Koruma, hazırlık ve ek işler", amount: Math.round(b.prep * scale) });
   if (b.extra) lines.push({ key: "extra", label: b.extra.label, amount: Math.round(b.extra.amount * scale) });
 
@@ -273,19 +301,39 @@ function finalize(b: Build): Estimate {
   return { kind: b.kind, raw, low, mid, high, minimumApplied, lines, facts: b.facts, notes, summary: b.summary };
 }
 
-/** Malzeme dahil birim fiyatı işçilik + malzeme olarak ayırır */
-function split(area: number, table: Record<Material, number>, material: Material) {
+/** Markanın malzeme çarpanı (bilinmeyen değerde Filli Boya) */
+export function brandFactor(brand: Brand | undefined): number {
+  return PRICING.brands[brand ?? "filli"] ?? 1;
+}
+
+function validBrand(brand: Brand | undefined): Brand {
+  return brand && brand in PRICING.brands ? brand : "filli";
+}
+
+/** "standart boya (Filli Boya)" ya da "sadece işçilik" */
+function materialText(material: Material, brand: Brand | undefined): string {
+  if (material === "iscilik") return "sadece işçilik";
+  return `${materialLabels[material].title.toLocaleLowerCase("tr-TR")} boya (${brandLabels[validBrand(brand)].title})`;
+}
+
+/** Özet satırı için ", Filli Boya" eki */
+function brandSuffix(brand: Brand | undefined): string {
+  return `, ${brandLabels[validBrand(brand)].title}`;
+}
+
+/** Malzeme dahil birim fiyatı işçilik + malzeme olarak ayırır; malzeme markaya göre ölçeklenir */
+function split(area: number, table: Record<Material, number>, material: Material, brand?: Brand) {
   const labour = area * table.iscilik;
   const total = area * table[material];
-  return { labour, material: total - labour };
+  return { labour, material: (total - labour) * brandFactor(brand) };
 }
 
 function estimateDaire(i: DaireInput): Estimate {
   const area = clamp(i.area, 15, 600, 85);
   const walls = area * PRICING.wallFactor * (i.highCeiling ? PRICING.highCeilingFactor : 1);
   const ceiling = i.ceiling ? area : 0;
-  const w = split(walls, PRICING.wall, i.material);
-  const c = split(ceiling, PRICING.ceiling, i.material);
+  const w = split(walls, PRICING.wall, i.material, i.brand);
+  const c = split(ceiling, PRICING.ceiling, i.material, i.brand);
   const base = w.labour + w.material + c.labour + c.material;
   const s = PRICING.surcharges;
   const mult = (i.furnished ? s.furnished : 0) + (i.darkColor ? s.darkColor : 0) + s.condition[i.condition];
@@ -304,7 +352,7 @@ function estimateDaire(i: DaireInput): Estimate {
   const scope = [
     `${nf.format(area)} m² ${i.furnished ? "eşyalı" : "boş"} daire`,
     i.ceiling ? "duvar + tavan" : "sadece duvarlar",
-    materialLabels[i.material].title.toLocaleLowerCase("tr-TR") + (i.material === "iscilik" ? "" : " boya"),
+    materialText(i.material, i.brand),
     i.darkColor ? "renk değişimi" : null,
     i.highCeiling ? "tavan 3 m üstü" : null,
     `duvarlar ${conditionLabels[i.condition].title.toLocaleLowerCase("tr-TR")}`,
@@ -316,6 +364,7 @@ function estimateDaire(i: DaireInput): Estimate {
     kind: "daire",
     labour: w.labour + c.labour,
     material: w.material + c.material,
+    brand: i.material === "iscilik" ? undefined : validBrand(i.brand),
     prep: base * mult,
     spread: PRICING.spread[i.condition],
     facts,
@@ -339,8 +388,8 @@ function estimateOda(i: OdaInput): Estimate {
   }
   // Vurgu duvarında koyu renk: 3 kat (≈ %50 daha fazla boya ve işçilik)
   const darkFactor = i.darkColor ? (i.mode === "vurgu" ? 0.5 : PRICING.surcharges.darkColor) : 0;
-  const w = split(wallArea, PRICING.wall, i.material);
-  const c = split(ceiling, PRICING.ceiling, i.material);
+  const w = split(wallArea, PRICING.wall, i.material, i.brand);
+  const c = split(ceiling, PRICING.ceiling, i.material, i.brand);
   const base = w.labour + w.material + c.labour + c.material;
   const mult = darkFactor + (i.furnished ? PRICING.surcharges.furnished : 0) + PRICING.surcharges.condition[i.condition];
   const painted = wallArea + ceiling;
@@ -360,12 +409,13 @@ function estimateOda(i: OdaInput): Estimate {
         ];
   const summary =
     i.mode === "vurgu"
-      ? `${wallsCount} vurgu duvarı (${sizeLabel(i.size)} oda), ${i.darkColor ? "koyu renk" : "açık/orta ton"}, ${materialLabels[i.material].title.toLocaleLowerCase("tr-TR")}`
-      : `${rooms} ${sizeLabel(i.size)} oda${i.ceiling ? ", tavan dahil" : ""}, ${i.furnished ? "eşyalı" : "boş"}, ${materialLabels[i.material].title.toLocaleLowerCase("tr-TR")}`;
+      ? `${wallsCount} vurgu duvarı (${sizeLabel(i.size)} oda), ${i.darkColor ? "koyu renk" : "açık/orta ton"}, ${materialText(i.material, i.brand)}`
+      : `${rooms} ${sizeLabel(i.size)} oda${i.ceiling ? ", tavan dahil" : ""}, ${i.furnished ? "eşyalı" : "boş"}, ${materialText(i.material, i.brand)}`;
   return finalize({
     kind: "oda",
     labour: w.labour + c.labour,
     material: w.material + c.material,
+    brand: i.material === "iscilik" ? undefined : validBrand(i.brand),
     prep: base * mult,
     spread: PRICING.spread[i.condition],
     facts,
@@ -387,13 +437,14 @@ function estimateDograma(i: DogramaInput): Estimate {
   const total = doorTotal + skirtTotal;
   // Yaklaşık oranlar: işçilik %70, malzeme %30
   const labour = total * 0.7;
-  const material = total * 0.3;
+  const material = total * 0.3 * brandFactor(i.brand);
   const prep = total * PRICING.surcharges.condition[i.condition] * 1.1;
   const days = Math.max(1, Math.ceil(doors / 5 + skirting / 80));
   return finalize({
     kind: "dograma",
     labour,
     material,
+    brand: validBrand(i.brand),
     prep,
     spread: PRICING.spread[i.condition],
     facts: [
@@ -403,7 +454,7 @@ function estimateDograma(i: DogramaInput): Estimate {
       { label: "Süre", value: `${days} iş günü` },
     ],
     notes: [],
-    summary: `${doors} kapı + kasa${skirting ? `, ${skirting} m süpürgelik` : ""}, ${i.finish === "lake" ? "lake bitiş" : "standart bitiş"}`,
+    summary: `${doors} kapı + kasa${skirting ? `, ${skirting} m süpürgelik` : ""}, ${i.finish === "lake" ? "lake bitiş" : "standart bitiş"}${brandSuffix(i.brand)}`,
   });
 }
 
@@ -416,7 +467,8 @@ function estimateMutfak(i: MutfakInput): Estimate {
   return finalize({
     kind: "mutfak",
     labour: base * 0.65,
-    material: base * 0.35,
+    material: base * 0.35 * brandFactor(i.brand),
+    brand: validBrand(i.brand),
     prep: extra,
     spread: 0.12,
     facts: [
@@ -426,7 +478,7 @@ function estimateMutfak(i: MutfakInput): Estimate {
       { label: "Süre", value: `${days} iş günü (kuruma dahil)` },
     ],
     notes: i.surface === "membran" ? ["Membran yüzeylerde yapışma astarı uygulanır."] : [],
-    summary: `${fronts} kapaklı mutfak dolabı, ${i.surface === "membran" ? "membran" : "ahşap/MDF"} yüzey, ${i.finish === "lake" ? "lake" : "standart"} bitiş${i.body ? ", gövde yanları dahil" : ""}`,
+    summary: `${fronts} kapaklı mutfak dolabı, ${i.surface === "membran" ? "membran" : "ahşap/MDF"} yüzey, ${i.finish === "lake" ? "lake" : "standart"} bitiş${i.body ? ", gövde yanları dahil" : ""}${brandSuffix(i.brand)}`,
   });
 }
 
@@ -441,7 +493,8 @@ function estimateCephe(i: CepheInput): Estimate {
   return finalize({
     kind: "cephe",
     labour: total * 0.55,
-    material: total * 0.3,
+    material: total * 0.3 * brandFactor(i.brand),
+    brand: validBrand(i.brand),
     prep,
     extra: { label: "İskele kurulum ve söküm", amount: total * 0.15 },
     spread: PRICING.spread[i.condition] + C.spreadExtra,
@@ -452,7 +505,7 @@ function estimateCephe(i: CepheInput): Estimate {
       { label: "Süre", value: `~${weeks} hafta (hava koşuluna bağlı)` },
     ],
     notes: ["Dış cephede kesin fiyat, iskele ve çatlak tespiti için keşifte belirlenir."],
-    summary: `${floors} katlı bina dış cephe (~${nf.format(Math.round(area))} m²), ${i.quality === "silikonlu" ? "silikonlu" : "akrilik"} boya, cephe durumu ${conditionLabels[i.condition].title.toLocaleLowerCase("tr-TR")}`,
+    summary: `${floors} katlı bina dış cephe (~${nf.format(Math.round(area))} m²), ${i.quality === "silikonlu" ? "silikonlu" : "akrilik"} boya${brandSuffix(i.brand)}, cephe durumu ${conditionLabels[i.condition].title.toLocaleLowerCase("tr-TR")}`,
   });
 }
 
@@ -466,7 +519,8 @@ function estimateMerdiven(i: MerdivenInput): Estimate {
   return finalize({
     kind: "merdiven",
     labour: total * 0.6,
-    material: total * 0.4,
+    material: total * 0.4 * brandFactor(i.brand),
+    brand: validBrand(i.brand),
     prep: total * PRICING.surcharges.condition[i.condition],
     extra: railing ? { label: "Korkuluk (zımpara + antipas + boya)", amount: railing } : undefined,
     spread: PRICING.spread[i.condition],
@@ -477,7 +531,7 @@ function estimateMerdiven(i: MerdivenInput): Estimate {
       { label: "Süre", value: `${days} iş günü` },
     ],
     notes: ["Apartman yönetimine faturalı hizmet verilir; KDV ayrıca eklenir."],
-    summary: `${floors} katlı apartman merdiveni${i.lobby ? " + giriş holü" : ""}${i.railing ? " + korkuluklar" : ""}, ${i.quality === "premium" ? "premium" : "silinebilir"} boya`,
+    summary: `${floors} katlı apartman merdiveni${i.lobby ? " + giriş holü" : ""}${i.railing ? " + korkuluklar" : ""}, ${i.quality === "premium" ? "premium" : "silinebilir"} boya${brandSuffix(i.brand)}`,
   });
 }
 
@@ -488,30 +542,49 @@ function estimateIsyeri(i: IsyeriInput): Estimate {
   const I = PRICING.isyeri;
   const walls = area * I.wallFactor[i.venue] * (i.highCeiling ? I.highCeilingFactor : 1);
   const ceiling = i.ceiling ? area : 0;
-  const w = split(walls, PRICING.wall, i.material);
-  const c = split(ceiling, PRICING.ceiling, i.material);
+  const w = split(walls, PRICING.wall, i.material, i.brand);
+  const c = split(ceiling, PRICING.ceiling, i.material, i.brand);
   const base = w.labour + w.material + c.labour + c.material;
   const s = PRICING.surcharges;
   const prep = base * ((i.darkColor ? s.darkColor : 0) + s.condition[i.condition]);
-  const offHours = i.offHours ? base * s.offHours : 0;
+  const schedule: Schedule = i.schedule in scheduleLabels ? i.schedule : "mesai";
+  const offHours = schedule !== "mesai" ? base * s.offHours : 0;
   const painted = walls + ceiling;
   const { crew, days } = crewAndDays(painted);
+  // Süre, çalışma zamanıyla birlikte açıkça yazılır ("vardiya" gibi kapalı ifade yok)
+  const duration =
+    schedule === "gece"
+      ? `${days} gece`
+      : schedule === "hafta-sonu"
+        ? `${days} gün (${Math.ceil(days / 2)} hafta sonu)`
+        : `${days} iş günü`;
+  const when =
+    schedule === "gece" ? "Gece, kapanıştan sonra" : schedule === "hafta-sonu" ? "Hafta sonları" : "Hafta içi, gündüz";
   return finalize({
     kind: "isyeri",
     labour: w.labour + c.labour,
     material: w.material + c.material,
+    brand: i.material === "iscilik" ? undefined : validBrand(i.brand),
     prep,
-    extra: offHours ? { label: "Mesai dışı / hafta sonu çalışma", amount: offHours } : undefined,
+    extra: offHours
+      ? { label: schedule === "gece" ? "Gece çalışması farkı" : "Hafta sonu çalışması farkı", amount: offHours }
+      : undefined,
     spread: PRICING.spread[i.condition],
     facts: [
       { label: "Kullanım alanı", value: m2(area) },
       { label: "Duvar alanı", value: m2(walls) },
       ...(ceiling ? [{ label: "Tavan alanı", value: m2(ceiling) }] : []),
       { label: "Ekip", value: `${crew} usta` },
-      { label: "Süre", value: `${days} ${i.offHours ? "vardiya" : "iş günü"}` },
+      { label: "Süre", value: duration },
+      { label: "Çalışma zamanı", value: when },
     ],
-    notes: ["Faturalı ve sözleşmeli hizmet: fiyatlara KDV ayrıca eklenir."],
-    summary: `${nf.format(area)} m² ${venueLabel[i.venue]}${i.ceiling ? ", tavan dahil" : ""}${i.highCeiling ? ", yüksek tavan" : ""}${i.offHours ? ", mesai dışı çalışma" : ""}, ${materialLabels[i.material].title.toLocaleLowerCase("tr-TR")}`,
+    notes: [
+      "İş, isteğinize göre iş günlerinde ya da gece veya hafta sonu çalışmasıyla tamamlanır.",
+      "Faturalı ve sözleşmeli hizmet: fiyatlara KDV ayrıca eklenir.",
+    ],
+    summary: `${nf.format(area)} m² ${venueLabel[i.venue]}${i.ceiling ? ", tavan dahil" : ""}${i.highCeiling ? ", yüksek tavan" : ""}, ${
+      schedule === "gece" ? "gece çalışması" : schedule === "hafta-sonu" ? "hafta sonu çalışması" : "iş günlerinde çalışma"
+    }, ${materialText(i.material, i.brand)}`,
   });
 }
 
@@ -553,6 +626,7 @@ export function defaultInput(kind: JobKind): JobInput {
         darkColor: false,
         highCeiling: false,
         material: "standart",
+        brand: "filli",
         condition: "iyi",
       };
     case "oda":
@@ -566,16 +640,17 @@ export function defaultInput(kind: JobKind): JobInput {
         furnished: true,
         darkColor: false,
         material: "standart",
+        brand: "filli",
         condition: "iyi",
       };
     case "dograma":
-      return { kind, doors: 6, skirting: 0, finish: "standart", condition: "orta" };
+      return { kind, doors: 6, skirting: 0, finish: "standart", condition: "orta", brand: "filli" };
     case "mutfak":
-      return { kind, fronts: 18, surface: "ahsap", finish: "lake", body: false };
+      return { kind, fronts: 18, surface: "ahsap", finish: "lake", body: false, brand: "filli" };
     case "cephe":
-      return { kind, floors: 5, footprint: 120, quality: "silikonlu", condition: "orta" };
+      return { kind, floors: 5, footprint: 120, quality: "silikonlu", condition: "orta", brand: "filli" };
     case "merdiven":
-      return { kind, floors: 5, railing: true, lobby: true, quality: "standart", condition: "orta" };
+      return { kind, floors: 5, railing: true, lobby: true, quality: "standart", condition: "orta", brand: "filli" };
     case "isyeri":
       return {
         kind,
@@ -583,9 +658,10 @@ export function defaultInput(kind: JobKind): JobInput {
         area: 150,
         ceiling: false,
         highCeiling: false,
-        offHours: true,
+        schedule: "gece",
         darkColor: false,
         material: "standart",
+        brand: "filli",
         condition: "iyi",
       };
   }

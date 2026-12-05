@@ -13,7 +13,7 @@ Konumlandırma: **en ucuz değil; güvenilir, düzenli, profesyonel.** Her sayfa
 | Doğrulama | zod 4 (form, sunucu tarafında yeniden doğrulanır) |
 | Test | Vitest (birim), Playwright (uçtan uca, masaüstü + Pixel 7), axe-core (WCAG 2.2 AA), html-validate, Lighthouse |
 
-Harici UI kütüphanesi, görsel bankası fotoğrafı ve web fontu dışında bağımlılık yoktur; ilk yük ~0,9 sn LCP (mobil, Lighthouse).
+Harici UI kütüphanesi yoktur; fotoğraflar ve yazı tipi sitenin kendi alan adından sunulur (üçüncü taraf görsel/yazı tipi isteği yok).
 
 ## Kurulum
 
@@ -23,7 +23,7 @@ cp .env.example .env.local    # değerleri doldurun (hiçbiri zorunlu değil)
 npm run dev                   # http://localhost:3000
 ```
 
-Canlıya çıkmadan önce **en az bir form teslim kanalı** tanımlayın (`LEAD_WEBHOOK_URL`, `RESEND_API_KEY` + `LEAD_EMAIL_TO` ya da `TELEGRAM_BOT_TOKEN` + `TELEGRAM_CHAT_ID`). Hiçbiri yoksa form, kullanıcıyı hatayla birlikte WhatsApp'a yönlendirir; talep kaybolmaz ama size de düşmez.
+**Form talepleri** ek ayar olmadan sitedeki e-posta adresine (FormSubmit) gönderilir. Yayından sonra formu bir kez kendiniz doldurun: `info.boyaustaniz@gmail.com` adresine gelen **"Activate Form"** e-postasındaki bağlantıya tıklayın; o andan itibaren tüm talepler gelen kutusuna düşer (etkinleştirilene kadar form, müşteriye WhatsApp / telefon seçeneğini gösterir ve talebi sunucu günlüğüne yazar). İsterseniz ek kanal da tanımlayabilirsiniz: `LEAD_WEBHOOK_URL`, `RESEND_API_KEY` + `LEAD_EMAIL_TO` ya da `TELEGRAM_BOT_TOKEN` + `TELEGRAM_CHAT_ID` (bkz. `.env.example`).
 
 ## Komutlar
 
@@ -34,7 +34,7 @@ Canlıya çıkmadan önce **en az bir form teslim kanalı** tanımlayın (`LEAD_
 | `npm run typecheck` | TypeScript denetimi |
 | `npm run lint` | ESLint |
 | `npm test` | Birim testleri (fiyat motoru, hesaplayıcı URL durumu, form şeması, renk, ilçe/mahalle verisi, 404 yönlendirmesi, meta uzunlukları, Instagram bölümü, duvar seçme/boyama algoritması, kartela arama) |
-| `npm run test:e2e` | Playwright: 20 ana sayfanın açılışı + konsol hatası + yatay taşma, sabit Ara/WhatsApp, hesaplayıcı, form, renk kartelası, renk deneme aracı (fotoğraf yükle → duvara dokun → RAL seç → karşılaştır → geri al → fırça/silgi → kaydet), menüler, 404, erişilebilirlik (axe, WCAG 2.2 AA) — masaüstü ve mobil |
+| `npm run test:e2e` | Playwright: 20 ana sayfanın açılışı + konsol hatası + yatay taşma, sabit Ara/WhatsApp, hesaplayıcı, form, renk kartelası, renk deneme aracı (örnek odada renge dokun → duvar boyanır, eşyalar değişmez; kendi fotoğrafında dokun → boya / boyalıya dokun → çıkar → baştan başla → kaydet), menüler, 404, erişilebilirlik (axe, WCAG 2.2 AA) — masaüstü ve mobil |
 | `npm run test:seo` | Sitemap'teki tüm adresleri tarar: 200, tekil title/açıklama, kanonik, tek H1, JSON-LD, kırık iç bağlantı, görsel alt metni, og:image |
 | `npm run test:html` | 27 temsilî sayfanın HTML'ini html-validate ile denetler |
 | `npm run lighthouse` | 7 sayfa × mobil/masaüstü Lighthouse; eşikler: performans 90, diğerleri 95 |
@@ -70,7 +70,7 @@ Bilinmeyen adresler `src/proxy.ts` ile gerçek **404** durum koduyla döner.
 | Ne | Dosya |
 |---|---|
 | Telefon, WhatsApp, e-posta, çalışma saatleri, garanti süresi | `src/config/site.ts` |
-| Birim fiyatlar, katsayılar, fiyat sürümü ("Aralık 2026") | `src/lib/pricing.ts` (değişiklikten sonra `npm test`) |
+| Birim fiyatlar, katsayılar (fiyat kartındaki ay etiketi, ör. "Aralık 2026", her ay kendiliğinden güncellenir) | `src/lib/pricing.ts` (değişiklikten sonra `npm test`) |
 | Hizmet metinleri, kapsam, SSS, süreler | `src/content/services.ts`, `src/content/catalog.ts` |
 | İlçe tanıtımları, mahalle listeleri, ustadan notlar | `src/content/districts.ts` |
 | Mahalle sayfası şablon metinleri | `src/content/place-copy.ts` |
@@ -82,12 +82,12 @@ Bilinmeyen adresler `src/proxy.ts` ile gerçek **404** durum koduyla döner.
 ## Renk deneme aracı (`/renk-dene`)
 
 - Fotoğraf **tarayıcıda** işlenir; sunucuya gönderilmez, depolanmaz (KVKK açısından veri işleme yok). Yapay zekâ modeli ya da dış servis kullanılmaz.
-- Algoritma `src/lib/wall-paint.ts`: dokunulan noktadan Lab renk uzayında bölge büyütme (kenar engeli + renk/açıklık payı), "Hariç tut" dokunuşlarıyla kenar ağırlıklı jeodezik ayırma, boyamada fotoğrafın ışık-gölge haritası korunur (doğrusal ışıkta çarpım). 1.100–1.400 px'te dokunuş başına ~0,1 sn.
-- Araçlar: Duvar seç, Hariç tut, Fırça, Silgi, seçim payı, geri al, önce/sonra, 3 yüzeye kadar farklı renk (vurgu duvarı).
-- Çıktı: alt bandında renk adı/kodu, site ve telefon bulunan JPEG ("Görseli kaydet", destekleyen telefonlarda "Paylaş"); "Renkleri WhatsApp'tan gönder" renk kodlarını hazır mesaja yazar.
-- Kartelada seçilen renk `/renk-dene?set=ral-klasik&hex=6C7C98&ad=…` bağlantısıyla araca taşınır.
-- Sınırlar: beyaz duvar–beyaz tavan gibi neredeyse aynı renkteki yüzeyler tek dokunuşta birlikte seçilebilir ("Hariç tut" ile ayrılır); desenli duvar kâğıdı, çok karanlık ya da bulanık fotoğraflarda fırça/silgi gerekir. Ekrandaki RAL ve kartela renkleri yaklaşıktır.
-- RAL verisi: `data/colors/ral.json` (RAL Classic, fosforlu tonlar hariç 209 renk, Türkçe adlar). Örnek oda fotoğrafı `public/visualizer/ornek-salon.jpg` — Wikimedia Commons, Shixart1985, **CC BY 2.0** (atıf sayfada gösteriliyor). Kendi iş fotoğraflarınızla değiştirmeniz önerilir.
+- **Örnek oda** (varsayılan): sayfa açılınca örnek oda gelir; kullanıcı yalnızca renge dokunur, duvarlar anında boyanır. Duvarlar önceden elle ayıklanmış bir kapsama haritasından gelir (`public/visualizer/ornek-oda-duvar.png`, 0–255 gri, fotoğrafla aynı boyut); tavan, tablo, TV, lamba ve koltuk boyanmaz. Fotoğraf `public/visualizer/ornek-oda.jpg` (Pexels #7587735, Pexels lisansı: ücretsiz ticari kullanım, atıf gerekmez). Fotoğrafı değiştirirseniz maskeyi de aynı boyutta yeniden üretin.
+- **Kendi fotoğrafı**: "Kendi odanızla deneyin" → boş yere dokunmak o duvarı boyar (Lab renk uzayında bölge büyütme, kenar engeli), boyanmış yere dokunmak orayı çıkarır (kenar ağırlıklı jeodezik ayırma; sınır en belirgin köşeye oturur), "Baştan başla" sıfırlar. Araç çubuğu, fırça/silgi, seçim payı ve önce/sonra yoktur (müşteri revizesi: sade kullanım). Algoritma `src/lib/wall-paint.ts`; boyamada fotoğrafın ışık-gölge haritası korunur (doğrusal ışıkta çarpım). 1.100–1.400 px'te dokunuş başına ~0,1 sn.
+- Çıktı: alt bandında renk adı/kodu, site ve telefon bulunan JPEG ("Görseli kaydet", destekleyen telefonlarda "Paylaş"); "Rengi WhatsApp'tan gönder" renk kodunu hazır mesaja yazar.
+- Kartelada seçilen renk `/renk-dene?set=ral-klasik&hex=6C7C98&ad=…` bağlantısıyla araca taşınır ve örnek odaya hemen uygulanır.
+- Sınırlar: kendi fotoğrafında beyaz duvar–beyaz tavan gibi neredeyse aynı renkteki yüzeyler tek dokunuşta birlikte seçilebilir (taşan yere dokunarak ayrılır); desenli duvar kâğıdı, çok karanlık ya da bulanık fotoğraflarda sonuç kusurlu olabilir. Ekrandaki RAL ve kartela renkleri yaklaşıktır.
+- RAL verisi: `data/colors/ral.json` (RAL Classic, fosforlu tonlar hariç 209 renk, Türkçe adlar).
 
 ## Ölçümleme
 
@@ -104,6 +104,28 @@ GTM'de bu olaylar için Google Ads / GA4 dönüşüm etiketleri tanımlayın.
 - Anahtar: Meta for Developers'ta "Instagram API with Instagram Login" uygulaması, işletme/üretici hesabı, `instagram_business_basic` izni, uzun ömürlü anahtar. **60 günde bir** yenileyin:
   `GET https://graph.instagram.com/refresh_access_token?grant_type=ig_refresh_token&access_token=…`
 
+## Fotoğraflar
+
+Her hizmet, kategori ve koruma adımının kendi fotoğrafı vardır; eşleme ve alternatif metinler `src/content/photos.ts`'te. Dosyalar `src/assets/foto/` altında, 1600×1067 (3:2) JPEG; `next/image` sayfaya göre WebP/AVIF ve uygun genişlikte sunar, bulanık ön izleme otomatik üretilir. Kartlarda 2:1 / 16:10 kırpılır; konu kadrajın ortasında olmalı.
+
+| Dosya | Nerede | Pexels # |
+| --- | --- | --- |
+| `hizmet/daire-boyama.jpg` | Daire / Ev Boyama | 6474471 |
+| `hizmet/tek-oda-ve-vurgu-duvari.jpg` | Tek Oda ve Vurgu Duvarı | 7587859 |
+| `hizmet/kapi-kasa-supurgelik-boyama.jpg` | Kapı, Kasa ve Süpürgelik | 1566994 |
+| `hizmet/mutfak-dolabi-boyama.jpg` | Mutfak Dolabı | 4917101 |
+| `hizmet/dis-cephe-boyama.jpg` | Dış Cephe | 32009173 |
+| `hizmet/apartman-merdiven-boyama.jpg` | Apartman Merdiven ve Ortak Alan | 11660580 |
+| `hizmet/ofis-boyama.jpg` | Ofis | 3958959 |
+| `hizmet/magaza-dukkan-boyama.jpg` | Mağaza ve Dükkân | 8386651 |
+| `hizmet/kafe-restoran-boyama.jpg` | Kafe ve Restoran | 2067638 |
+| `kategori/ev-boyama.jpg` · `bina-boyama.jpg` · `is-yeri-boyama.jpg` | Kategori sayfaları | 5691471 · 13714499 · 8606292 |
+| `koruma/toplama-ve-ortme.jpg` · `zemin-koruma.jpg` · `maskeleme.jpg` · `temiz-teslim.jpg` | "Önce koruma. Sonra boya." | 7218525 · 7217935 · 7217966 · 6835109 |
+| `kurumsal.jpg` | Kurumsal (iş yeri) bölümü | 3778622 |
+| `kesif.jpg` | Ücretsiz keşif sayfası | 4981801 |
+
+Kendi fotoğrafınızı koymak için aynı adla 3:2 bir JPEG (≥1600 px genişlik) yükleyip yeniden derlemeniz yeterli. Alternatif metni sahneye göre `photos.ts`'te güncelleyin; fotoğraf işletmenin kendi ekibini gösteriyorsa bunu metinde belirtebilirsiniz.
+
 ## Yayına alma
 
 - Vercel'de sıfır ayarla çalışır. Kendi sunucunuzda: `npm run build && npm start` (Node 20+).
@@ -115,10 +137,10 @@ GTM'de bu olaylar için Google Ads / GA4 dönüşüm etiketleri tanımlayın.
 
 Aşağıdakiler makul varsayımlarla yazıldı; işletme tarafından teyit edilmeli:
 
-1. **E-posta** `info@boyaustaniz.com`, **çalışma saatleri** her gün 08:00–20:00, **garanti süresi** 24 ay (`src/config/site.ts`).
+1. **E-posta** `info.boyaustaniz@gmail.com`, **çalışma saatleri** her gün 08:00–20:00, **garanti süresi** 24 ay (`src/config/site.ts`).
 2. **Birim fiyatlar** (`src/lib/pricing.ts`) ve sitedeki örnek teklif tutarları (2+1 eşyalı 85 m² → 31.750 TL; ofis 240 m² → 65.000 TL + KDV).
 3. Hizmet sayfalarındaki **taahhüt cümleleri** (ör. "Bir damla bile kaçarsa temizliği bizden", "keşif 20–40 dakika", "bir aksilik olursa en geç bir gün önceden haber veririz").
 4. Ödeme koşulları ve KDV yaklaşımı (ev işleri KDV dahil son tutar, iş yeri/bina işleri + KDV).
 5. **KVKK ve çerez metinleri**: şirket unvanı, adresi, veri sorumlusu bilgileri eklenmeli ve hukukçuya kontrol ettirilmeli.
-6. Renk deneme aracındaki **örnek oda fotoğrafı** lisanslı bir Commons görselidir; işletmenin kendi (izinli) iş fotoğraflarından biriyle değiştirilmesi önerilir: `public/visualizer/ornek-salon.jpg` (≈1.400 px) ve `ornek-salon-kucuk.webp` (480 px), ardından `wall-visualizer.tsx` içindeki atıf satırı kaldırılır.
+6. Sitedeki **fotoğraflar** (hizmet kartları, hizmet/kategori sayfaları, koruma adımları, kurumsal bölüm, keşif sayfası ve renk deneme aracının örnek odası) Pexels'ten seçilmiş konuya özel gerçek fotoğraflardır (Pexels lisansı: ücretsiz ticari kullanım, atıf gerekmez). İşletmenin kendi iş fotoğrafları geldikçe aynı adla değiştirilmesi önerilir (bkz. "Fotoğraflar").
 7. Mahalle listeleri resmi kaynaklardan derlendi; birkaç ilçede yeni kurulan/birleşen mahalleler eksik ya da fazla olabilir (`src/content/districts.ts`).

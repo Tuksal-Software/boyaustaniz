@@ -36,7 +36,7 @@ export const categories: Category[] = [
   {
     slug: "ev-boyama",
     name: "Ev Boyama",
-    metaTitle: "Ev Boyama İstanbul | Eşyalı ve Boş Daire | Boya Ustanız",
+    metaTitle: "Ev Boyama İstanbul | Daire Boyama, Eşyalı ya da Boş | Boya Ustanız",
     metaDescription: "İstanbul'da ev boyama ve badana: ücretsiz keşif, yazılı sabit teklif, eşyalara hışır örtü, maskeleme ve temiz teslimat. Sürpriz maliyet yok, iş garantili.",
     h1: "İstanbul'da Ev Boyama ve Badana",
     lead: "Eşyalı ya da boş daire, tek oda ya da mutfak dolabı. Eşyalarınızı örtüyor, kenarları bantlıyor, işi süpürülmüş zeminle ve yazılı garantiyle teslim ediyoruz.",
@@ -117,17 +117,17 @@ export const categories: Category[] = [
 ];
 
 export const services: Service[] = [
-  // 1. EŞYALI DAİRE
+  // 1. DAİRE / EV BOYAMA (eşyalı ya da boş)
   {
-    slug: "esyali-daire-boyama",
+    slug: "daire-boyama",
     category: "ev-boyama",
-    name: "Eşyalı Daire Boyama",
-    shortName: "Eşyalı daire",
-    menuDescription: "Eşyalar örtülür, oda oda ilerlenir, temiz teslim",
-    metaTitle: "Eşyalı Daire Boyama İstanbul | Temiz Teslim | Boya Ustanız",
-    metaDescription: "İstanbul'da eşyalı daire boyama: eşyalar ortaya toplanıp hışır örtüyle sarılır, kenarlar bantlanır, oda oda temiz teslim. Ücretsiz keşif, sabit teklif.",
-    h1: "İstanbul'da Eşyalı Daire Boyama",
-    lead: "Siz evde yaşamaya devam ederken boyuyoruz. Eşyalar ortaya toplanıp hışır örtüyle sarılır, her oda süpürülmüş ve yerleşilebilir halde teslim edilir.",
+    name: "Daire / Ev Boyama",
+    shortName: "Daire / ev",
+    menuDescription: "Eşyalı ya da boş; oda oda ilerlenir, temiz teslim",
+    metaTitle: "Daire ve Ev Boyama İstanbul | Eşyalı ya da Boş | Boya Ustanız",
+    metaDescription: "İstanbul'da daire ve ev boyama: eşyalı evde eşyalar hışır örtüyle sarılır, boş dairede anahtar teslim. Ücretsiz keşif, yazılı sabit teklif, temiz teslim.",
+    h1: "İstanbul'da Daire ve Ev Boyama",
+    lead: "Eviniz eşyalı da olsa boş da olsa aynı özen: eşyalar hışır örtüyle sarılır, zemin ve kenarlar korunur, her oda süpürülmüş ve yerleşilebilir halde teslim edilir.",
     protection: ["Eşyalar hışır örtüyle sarılır", "Kenarlar maskeleme bandıyla", "Her akşam süpürülmüş zemin"],
     promise: {
       title: "Yazılı teklif, yazılı garanti",
@@ -139,8 +139,8 @@ export const services: Service[] = [
         answer: "Mobilyalar odanın ortasında toplanıp hışır örtüyle tamamen sarılır, zemin koruma örtüsüyle kaplanır. Halılar mümkünse rulo yapılıp kaldırılır.",
       },
       {
-        fear: "Ev günlerce toz ve koku içinde mi kalacak?",
-        answer: "Oda oda ilerliyor, her akşam çalışılan alanı süpürüp topluyoruz. Kokusu düşük su bazlı iç cephe boyaları kullanıyoruz; havalandırınca kısa sürede dağılır.",
+        fear: "Ben işteyken evde ne yapıldığını nasıl bileceğim?",
+        answer: "Boş dairede anahtarı aldığımız günden itibaren tek bir sorumlu kişiyle iletişimde olursunuz. Gün sonunda nerede kaldığımızı telefonla ya da mesajla bildiriyoruz.",
       },
       {
         fear: "Usta söylediği gün gelmezse ne olacak?",
@@ -153,7 +153,7 @@ export const services: Service[] = [
     ],
     includes: [
       "Ücretsiz yerinde keşif ve yazılı sabit teklif",
-      "Eşyaların ortaya toplanıp hışır örtüyle sarılması",
+      "Eşyalı evde eşyaların toplanıp hışır örtüyle sarılması",
       "Zemine koruma örtüsü, kenarlara maskeleme bandı",
       "Priz ve anahtar kapaklarının sökülüp geri takılması",
       "Kılcal çatlak ve deliklerin macunlanması, zımpara",
@@ -164,25 +164,26 @@ export const services: Service[] = [
     extras: [
       "Kapı, kasa ve süpürgelik boyama",
       "Kalorifer peteği ve boruların boyanması",
+      "Mutfak dolabı kapaklarının boyanması",
       "Rutubet ve küf lekesine özel astar uygulaması",
       "Tek duvarda vurgu rengi",
     ],
     steps: [
       {
         title: "Keşif ve yazılı teklif",
-        text: "Evi birlikte geziyor, duvarların durumunu ve metrajı not alıyoruz. Yazılı ve sabit teklifi kısa süre içinde size iletiyoruz.",
+        text: "Evi birlikte geziyor; eşyalı mı boş mu, duvarların durumunu ve metrajı not alıyoruz. Yazılı, sabit teklifi başlangıç ve teslim tarihiyle birlikte iletiyoruz.",
       },
       {
-        title: "Eşyaları toplayıp örtme",
-        text: "Mobilyalar odanın ortasına alınıp hışır örtüyle sarılır, zemin koruma örtüsüyle kaplanır. Priz kapakları sökülür, kenarlar bantlanır.",
+        title: "Eşyaları ve zemini koruma",
+        text: "Eşyalı evde mobilyalar odanın ortasına alınıp hışır örtüyle sarılır; boş dairede zemin koruma kartonuyla kaplanır. Kapı, doğrama ve prizler bantlanır.",
       },
       {
         title: "Yüzey hazırlığı",
         text: "Çatlaklar ve dübel delikleri alçı ya da macunla kapatılıp zımparalanır. Lekeli ya da yeni macunlanmış yüzeylere astar atılır.",
       },
       {
-        title: "Oda oda 2 kat boya",
-        text: "Tavan ve duvarlar iki kat boyanır. Bir oda bitmeden diğerine geçmiyoruz; böylece evin geri kalanını kullanmaya devam edersiniz.",
+        title: "Tavan ve duvarlara 2 kat",
+        text: "Eşyalı evde oda oda ilerliyoruz; evin kalanını kullanmaya devam edersiniz. Boş dairede bütün odalar aynı anda ele alınır, iş daha kısa sürer.",
       },
       {
         title: "Temizlik ve teslim",
@@ -191,160 +192,43 @@ export const services: Service[] = [
     ],
     details: [
       {
-        title: "Oda oda ilerleme planı",
-        text: "İşe genellikle en az kullanılan odadan başlıyoruz. Yatak odası mümkünse aynı gün bitirilir ve akşam uyuyabileceğiniz halde bırakılır. Mutfak ve banyo gibi her gün kullanılan alanların saat planını sizinle birlikte yapıyoruz. Böylece boyama sürerken evden ayrılmanız gerekmez.",
+        title: "Eşyalı evde oda oda ilerleme",
+        text: "İşe genellikle en az kullanılan odadan başlıyoruz. Koltuk, yatak ve masa gibi büyük eşyalar odanın ortasında toplanıp hışır örtüyle sarılır; televizyon ve bilgisayar zımpara tozuna karşı ayrıca örtülür. Yatak odası mümkünse aynı gün bitirilir ve akşam uyuyabileceğiniz halde bırakılır. Böylece boyama sürerken evden ayrılmanız gerekmez.",
+      },
+      {
+        title: "Boş dairede anahtar teslim",
+        text: "Eşya toplama ve oda oda bekleme olmadığı için ekip bütün daireye aynı anda yayılır; bir oda kururken diğerinde çalışılır. Bu yüzden boş daire, aynı büyüklükteki eşyalı daireden daha kısa sürede teslim edilir. Anahtarı bırakmanız yeterli; taşınma ya da kiracı giriş tarihinize göre teslim gününü teklife yazıyoruz.",
       },
       {
         title: "Hangi odaya hangi boya",
-        text: "Yaşam alanlarında silinebilir, düşük kokulu su bazlı iç cephe boyaları öneriyoruz. Mutfak ve banyoda buhara ve yağ lekesine dayanıklı ürünler kullanılır, tavanlarda leke göstermeyen mat tavan boyası tercih edilir. Rengi Filli Boya gibi bilinen markaların kartelasından seçebilirsiniz. Kullanılacak ürünün adı teklifte açıkça yazılır.",
-      },
-      {
-        title: "Eşyalar nasıl korunuyor",
-        text: "Koltuk, yatak ve masa gibi büyük eşyalar odanın ortasında toplanır ve hışır örtüyle tamamen sarılır. Parke ve laminat zeminler koruma örtüsüyle kaplanır, örtülerin kenarı bantla sabitlenir ki ayağa takılıp kaymasın. Televizyon ve bilgisayar gibi cihazlar zımpara tozuna karşı ayrıca örtülür. İçi dolu vitrin ve kitaplıkları yerinden oynatmadan önce sizinle konuşuyoruz.",
+        text: "Yaşam alanlarında silinebilir, düşük kokulu su bazlı iç cephe boyaları öneriyoruz. Mutfak ve banyoda buhara ve yağ lekesine dayanıklı ürünler kullanılır, tavanlarda leke göstermeyen mat tavan boyası tercih edilir. Filli Boya ya da daha ekonomik Permolit arasında seçim yapabilirsiniz; kullanılacak ürünün adı ve renk kodu teklifte açıkça yazılır.",
       },
     ],
-    duration: "2+1 eşyalı bir daire, duvarların durumuna göre genellikle 2–3 iş gününde temiz teslim edilir.",
+    duration: "2+1 bir daire, duvarların durumuna göre boşsa genellikle 1–2, eşyalıysa 2–3 iş gününde temiz teslim edilir.",
     faqs: [
       {
         q: "Boyama sırasında evde kalabilir miyiz?",
-        a: "Evet. Oda oda ilerlediğimiz için evin kalanını kullanmaya devam edersiniz. Su bazlı boyaların kokusu düşüktür, pencereleri açık tutmak çoğu zaman yeterlidir. Evde bebek, hamile ya da astımlı biri varsa keşifte söyleyin, planı ona göre yaparız.",
+        a: "Evet. Eşyalı evde oda oda ilerlediğimiz için evin kalanını kullanmaya devam edersiniz. Su bazlı boyaların kokusu düşüktür, pencereleri açık tutmak çoğu zaman yeterlidir. Evde bebek, hamile ya da astımlı biri varsa keşifte söyleyin, planı ona göre yaparız.",
       },
       {
         q: "Eşyaları bizim mi toplamamız gerekiyor?",
         a: "Hayır, mobilyaları ortaya toplamak ve örtmek ekibimizin işi. Sizden yalnızca vitrin ve kitaplık gibi içi dolu dolaplardaki kırılabilir eşyaları ve duvardaki tablo, çerçeve gibi kişisel eşyaları kaldırmanızı rica ediyoruz.",
       },
       {
+        q: "Daire boşsa ben orada olmadan iş yapılabilir mi?",
+        a: "Evet, boş dairelerde anahtarı bırakmanız yeterli. Keşifte kapsamı ve renkleri netleştirdikten sonra işi siz yokken yapıyor, gün sonunda durumu bildiriyoruz. Teslim kontrolünü sizinle birlikte yerinde yapıyoruz.",
+      },
+      {
         q: "Fiyat neye göre belirleniyor?",
-        a: "Boyanacak alanın metrajı, tavanın dahil olup olmadığı, duvarlardaki çatlak ve leke durumu, renk değişimi ve seçilen boya ürünü fiyatı belirler. Bunları keşifte yerinde görüp yazılı teklife döküyoruz. Teklifteki rakam, siz kapsam eklemedikçe değişmez.",
+        a: "Boyanacak alanın metrajı, evin eşyalı ya da boş olması, tavanın dahil olup olmadığı, duvarlardaki çatlak ve leke durumu, renk değişimi ve seçilen boya markası fiyatı belirler. Bunları keşifte yerinde görüp yazılı teklife döküyoruz. Teklifteki rakam, siz kapsam eklemedikçe değişmez.",
       },
       {
         q: "Koyu renkten açık renge geçersek ne olur?",
         a: "Koyu bir rengi açık renkle iki katta kapatmak her zaman mümkün olmaz. Bu durumda önce örtücü astar atıyor, ardından iki kat boya uyguluyoruz. Bu ihtiyaç keşifte belirlenir ve teklife baştan yazılır; işin ortasında ek ücret olarak çıkmaz.",
       },
       {
-        q: "Duvardaki rutubet lekeleri ne olacak?",
-        a: "Önce lekenin kaynağına bakıyoruz. Aktif bir su kaçağı varsa boyamadan önce giderilmesi gerekir, yoksa leke kısa sürede geri gelir. Kuru ve eski lekelerde leke kapatıcı astar uygulayıp üzerine boya yapıyoruz.",
-      },
-      {
         q: "İşçilik garantisi neyi kapsıyor?",
         a: "Uygulamadan kaynaklanan kabarma, dökülme, fırça ve rulo izi ya da tutmayan boya gibi sorunları kapsar. Teslimden sonra böyle bir durum görürseniz arayın; gelip yerinde bakar ve ücretsiz düzeltiriz. Garanti koşulları teslimde size yazılı olarak verilir.",
-      },
-    ],
-    b2b: false,
-  },
-
-  // 2. BOŞ DAİRE
-  {
-    slug: "bos-daire-boyama",
-    category: "ev-boyama",
-    name: "Boş Daire Boyama",
-    shortName: "Boş daire",
-    menuDescription: "Taşınma ve kiraya verme öncesi hızlı, anahtar teslim",
-    metaTitle: "Boş Daire Boyama İstanbul | Anahtar Teslim | Boya Ustanız",
-    metaDescription: "İstanbul'da boş daire boyama: taşınma veya kiraya verme öncesi hızlı, anahtar teslim iş. Zemin ve kapılar korunur, temiz teslim. Ücretsiz keşif, sabit teklif.",
-    h1: "Boş Daire Boyama, Anahtar Teslim",
-    lead: "Taşınmadan ya da kiracı girmeden önce daireyi hızlıca boyuyoruz. Zemin, kapı ve dolaplar korunur; anahtarı süpürülmüş, oturmaya hazır bir evle geri alırsınız.",
-    protection: ["Zemin koruma kartonuyla kaplanır", "Kapı, pencere, dolap bantlanır", "Süpürülmüş, oturulabilir teslim"],
-    promise: {
-      title: "Teslim tarihi ve fiyat yazılı",
-      text: "Boş dairede en çok ihtiyaç duyulan şey zaman ve öngörülebilirlik. Başlangıç ve teslim tarihini, kapsamı ve fiyatı yazılı teklife yazıyoruz; siz yeni bir iş eklemedikçe rakam değişmez. Teslimden sonra işçilik kaynaklı bir sorun çıkarsa yazılı işçilik garantisiyle gelip düzeltiyoruz.",
-    },
-    fears: [
-      {
-        fear: "Ben işteyken evde ne yapıldığını nasıl bileceğim?",
-        answer: "Anahtarı aldığımız günden itibaren tek bir sorumlu kişiyle iletişimde olursunuz. Gün sonunda nerede kaldığımızı telefonla ya da mesajla bildiriyoruz.",
-      },
-      {
-        fear: "Kiracı girecek, tarih kaçarsa ne yaparım?",
-        answer: "Teslim tarihini keşifte birlikte belirleyip yazılı teklife ekliyoruz. Bir aksilik olursa son güne bırakmadan, önceden haber veririz.",
-      },
-      {
-        fear: "Yeni parkem, kapılarım, tezgahım lekelenir mi?",
-        answer: "Zemin koruma kartonu ya da örtüsüyle kaplanır, birleşim yerleri bantlanır. Kapı, pencere doğraması, tezgah ve dolaplar maskeleme bandı ve naylonla kapatılır.",
-      },
-      {
-        fear: "Boyadan sonra evi ayrıca temizletmem gerekir mi?",
-        answer: "Boya kaynaklı her iz bizim sorumluluğumuzda: bantları söker, damlaları temizler, zemini süpürerek teslim ederiz. Taşınma öncesi genel ev temizliği ise bu işin kapsamında değildir.",
-      },
-    ],
-    includes: [
-      "Ücretsiz keşif ve tarihli, yazılı sabit teklif",
-      "Zeminlerin koruma kartonu veya örtüsüyle kaplanması",
-      "Kapı, doğrama, dolap ve tezgahların bant ve naylonla korunması",
-      "Dübel deliği, çivi izi ve kılcal çatlakların macunlanması",
-      "Zımpara ve gereken yüzeylere astar uygulaması",
-      "Duvar ve tavanlara 2 kat boya",
-      "Boya izlerinin temizlenmesi ve zeminin süpürülmesi",
-      "Teslim kontrolü ve anahtar teslimi",
-    ],
-    extras: [
-      "Kapı, kasa ve süpürgelik boyama",
-      "Mutfak dolabı kapaklarının boyanması",
-      "Kalorifer peteği ve boru boyama",
-      "Balkon duvarı ve tavanı boyama",
-      "Küf ve rutubet lekesine özel astar",
-    ],
-    steps: [
-      {
-        title: "Keşif ve tarih planı",
-        text: "Daireyi gezip metrajı ve duvarların durumunu not alıyoruz. Taşınma ya da kiracı giriş tarihinize göre başlangıç ve teslim günü yazılı teklife eklenir.",
-      },
-      {
-        title: "Anahtar ve koruma",
-        text: "Anahtarı aldığımız gün zeminler kaplanır, doğrama ve dolaplar bantlanır. Priz ve anahtar kapakları sökülür.",
-      },
-      {
-        title: "Tamir ve hazırlık",
-        text: "Eski kullanımdan kalan dübel delikleri, çivi izleri ve çatlaklar macunlanıp zımparalanır. Lekeli yüzeylere leke kapatıcı astar atılır.",
-      },
-      {
-        title: "Tavan ve duvarlara 2 kat",
-        text: "Boş dairede bütün odalar aynı anda ele alınabilir. Önce tavanlar, ardından duvarlar iki kat boyanır.",
-      },
-      {
-        title: "Temizlik ve anahtar teslim",
-        text: "Bantlar sökülür, kapaklar takılır, zemin süpürülür. Daireyi birlikte kontrol ettikten sonra anahtarı size geri veriyoruz.",
-      },
-    ],
-    details: [
-      {
-        title: "Kiraya vermeden önce doğru boya",
-        text: "Kiralık dairelerde silinebilir ve rötuşu kolay bir iç cephe boyası uzun vadede daha ekonomiktir. Beyaz ve kırık beyaz tonlar hem geniş bir kiracı kitlesine hitap eder hem de bir sonraki boyamada kolayca kapanır. Sonraki dönemde rötuş gerektiğinde aynı rengi bulabilmeniz için kullanılan ürünü ve renk kodunu teslimde yazılı olarak veriyoruz.",
-      },
-      {
-        title: "Boş daire neden daha hızlı biter",
-        text: "Eşya toplama, örtme ve oda oda bekleme olmadığı için ekip bütün daireye aynı anda yayılabilir. Bir oda kururken diğerinde çalışılır, katlar arasındaki kuruma süresi boşa gitmez. Bu yüzden boş daire, aynı büyüklükteki eşyalı daireye göre genellikle daha kısa sürede teslim edilir.",
-      },
-      {
-        title: "Yeni dairede ilk boya",
-        text: "Yeni teslim edilen dairelerde duvarlar çoğu zaman yalnızca astarla ya da tek kat boyayla bırakılır. Bu durumda yüzeydeki pürüzleri zımparalayıp gerekirse yeniden astar atıyor, ardından iki kat boya uyguluyoruz. Sıva ve alçı tam kurumadan boyamaya başlamayı önermiyoruz; içeride kalan nem boyanın kabarmasına yol açar. Bunu keşifte duvarın durumuna bakarak söylüyoruz.",
-      },
-    ],
-    duration: "Boş bir 2+1 daire, duvarların durumuna göre genellikle 1–2 iş gününde anahtar teslim boyanır.",
-    faqs: [
-      {
-        q: "Ben orada olmadan iş yapılabilir mi?",
-        a: "Evet, boş dairelerde anahtarı bırakmanız yeterli. Keşifte kapsamı ve renkleri netleştirdikten sonra işi siz yokken yapıyor, gün sonunda durumu bildiriyoruz. Teslim kontrolünü sizinle birlikte yerinde yapıyoruz.",
-      },
-      {
-        q: "Kiraya vermeden önce hangi rengi önerirsiniz?",
-        a: "Kiralık dairelerde beyaz, kırık beyaz ya da açık gri tonlar en güvenli seçimdir. Ferah gösterir, ilan fotoğraflarında iyi durur ve bir sonraki boyamada kolayca kapanır. Rengi Filli Boya kartelasından birlikte seçebiliriz.",
-      },
-      {
-        q: "Eski kiracıdan kalan delik ve lekeler ne olacak?",
-        a: "Dübel delikleri, çivi izleri, bant ve yapışkan kalıntıları keşifte not edilir. Bunlar macunlanır, zımparalanır, gerekirse leke kapatıcı astar atılır. Hepsi teklife baştan dahil edilir.",
-      },
-      {
-        q: "Boyadan sonra dairede koku kalır mı?",
-        a: "Su bazlı iç cephe boyalarının kokusu düşüktür ve havalandırmayla kısa sürede dağılır. Taşınma tarihiniz yakınsa son kat ile taşınma arasında en az bir gün bırakmanızı öneriyoruz.",
-      },
-      {
-        q: "Faturalı çalışıyor musunuz?",
-        a: "Evet. Mülk sahibi ya da şirket adına fatura kesebiliyoruz. Kiraya verme veya satış öncesi yapılan bakım işlerinde bu belge çoğu zaman işinize yarar.",
-      },
-      {
-        q: "Boya ile taşınma aynı güne denk gelirse?",
-        a: "Önermiyoruz. Eşyalar gelmeden işin bitmesi hem daha hızlı hem daha temiz olur. Taşınma tarihinizi keşifte söylerseniz teslimi en az bir gün önceye planlıyoruz.",
       },
     ],
     b2b: false,
@@ -1250,7 +1134,7 @@ export const services: Service[] = [
       },
       {
         title: "Zamanlama ve hijyen",
-        text: "Çalışmayı servis saatlerinin dışına yerleştiriyoruz: haftalık kapalı gün, gece kapanıştan sonrası ya da öğle servisi olmayan mekanlarda sabah saatleri. Her vardiyanın sonunda örtüler toplanır, zemin silinir, mekan havalandırılır. Mutfakta açık gıda kalmadığını ve ekipmanın kapatıldığını işe başlamadan sizinle birlikte kontrol ediyoruz. Böylece bir sonraki servis normal düzende başlar.",
+        text: "Çalışmayı servis saatlerinin dışına yerleştiriyoruz: haftalık kapalı gün, gece kapanıştan sonrası ya da öğle servisi olmayan mekanlarda sabah saatleri. Her çalışmanın sonunda örtüler toplanır, zemin silinir, mekan havalandırılır. Mutfakta açık gıda kalmadığını ve ekipmanın kapatıldığını işe başlamadan sizinle birlikte kontrol ediyoruz. Böylece bir sonraki servis normal düzende başlar.",
       },
     ],
     duration: "Orta büyüklükte bir kafe genellikle tek kapalı gün ya da 2 gece çalışmayla, servis aksamadan boyanır.",

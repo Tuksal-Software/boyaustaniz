@@ -8,11 +8,13 @@ import { CtaBand } from "@/components/ui/cta-band";
 import { TrustBadges } from "@/components/trust/trust-badges";
 import { IconArrowRight } from "@/components/icons";
 import { defaultInput, estimate, formatTL, homePresets, PRICING, type DaireInput } from "@/lib/pricing";
+import { CurrentMonth } from "@/components/ui/current-month";
+import { buildYear } from "@/lib/month";
 import { pageMetadata } from "@/lib/seo";
 import type { QA } from "@/content/services";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Boya Badana Fiyat Hesaplama 2026 | Anında Tahmini Fiyat",
+  title: `Boya Badana Fiyat Hesaplama ${buildYear()} | Anında Tahmini Fiyat`,
   description:
     "Daire, oda, dış cephe, merdiven ve iş yeri boyama fiyatını telefon numarası vermeden hesaplayın. İşçilik, boya ve hazırlık kalem kalem; keşifte yazılı sabit fiyat.",
   path: "/fiyat-hesapla",
@@ -25,7 +27,7 @@ const FAQS: QA[] = [
   },
   {
     q: "Fiyatı görmek için telefon numaramı vermem gerekiyor mu?",
-    a: "Hayır. Fiyatı hemen görürsünüz. Numaranızı yalnızca keşif randevusu ya da fiyatı sabitlemek isterseniz siz paylaşırsınız.",
+    a: "Hayır. Fiyatı hemen görürsünüz. Numaranızı yalnızca ücretsiz keşif randevusu almak isterseniz siz paylaşırsınız.",
   },
   {
     q: "Net alanı bilmiyorum, ne yapmalıyım?",
@@ -34,6 +36,10 @@ const FAQS: QA[] = [
   {
     q: "Fiyata boya dahil mi?",
     a: "\"Sadece işçilik\" seçmediğiniz sürece boya, astar, alçı, bant ve örtü gibi tüm sarf malzemesi fiyata dahildir. Kullanılacak ürünün markası ve adı teklifte yazar.",
+  },
+  {
+    q: "Filli Boya mı, Permolit mi?",
+    a: "Hesaplayıcıda boya markasını seçebilirsiniz. Filli Boya daha geniş kartelası olan, biraz daha pahalı bir markadır; Permolit daha ekonomiktir. Marka yalnızca malzeme kalemini değiştirir, işçilik aynı kalır. Keşifte duvarınıza ve bütçenize göre hangisini önerdiğimizi de söyleriz.",
   },
   {
     q: "Eşyalı evde fiyat neden daha yüksek?",
@@ -50,21 +56,27 @@ function range(e: { low: number; high: number }) {
   return `${formatTL(e.low).replace(/\s*TL$/, "")} – ${formatTL(e.high)}`;
 }
 
-function daire(area: number, furnished: boolean) {
-  const input: DaireInput = { ...(defaultInput("daire") as DaireInput), area, furnished };
+function daire(area: number, furnished: boolean, brand: DaireInput["brand"] = "filli") {
+  const input: DaireInput = { ...(defaultInput("daire") as DaireInput), area, furnished, brand };
   return estimate(input);
 }
 
 export default function Page() {
   const rows = homePresets.map((p) => ({ label: p.label, area: p.area, bos: daire(p.area, false), esyali: daire(p.area, true) }));
+  // Permolit ile 2+1 eşyalı dairede ne kadar daha ekonomik (yüzde, yuvarlanmış)
+  const permolitSaving = Math.round((1 - daire(85, true, "permolit").raw / daire(85, true).raw) * 100);
 
   return (
     <>
       <PageHero
         crumbs={[{ name: "Fiyat hesapla", href: "/fiyat-hesapla" }]}
-        eyebrow={`Birim fiyatlar: ${PRICING.version}`}
+        eyebrow={
+          <>
+            Birim fiyatlar: <CurrentMonth />
+          </>
+        }
         title="Boya badana fiyatını şimdi hesaplayın."
-        lede="Telefon numarası sormadan, anında. İşçilik, boya ve hazırlık kalem kalem görünür; beğenirseniz ücretsiz keşifte yazılı, sabit fiyata çeviririz."
+        lede="Telefon numaranızı sormadan, anında tahmini fiyat. İşçilik, boya ve hazırlık kalem kalem görünür. Kesin fiyatı ücretsiz keşifte yerinde ölçüp yazılı olarak veririz."
         size="md"
         aside={<TrustBadges compact />}
       />
@@ -85,7 +97,7 @@ export default function Page() {
               id="table-title"
               eyebrow="Fiyat tablosu"
               title="Daire boyama fiyatları"
-              lede="Duvar ve tavan, standart silinebilir boya, duvarlar iyi durumda. Aralık, duvarların durumuna göre değişen tamir payını gösterir."
+              lede={`Duvar ve tavan, standart silinebilir Filli Boya, duvarlar iyi durumda. Aralık, duvarların durumuna göre değişen tamir payını gösterir. Permolit seçerseniz toplam yaklaşık %${permolitSaving} daha ekonomik olur.`}
             />
           </div>
           <div className="min-w-0 lg:col-span-8">
@@ -111,7 +123,9 @@ export default function Page() {
             {/* sm ve üstü: tablo */}
             <div className="hidden overflow-x-auto rounded-2xl bg-white shadow-card sm:block">
               <table className="w-full text-left text-[0.9875rem]">
-                <caption className="sr-only">Oda sayısına göre tahmini daire boyama fiyatları ({PRICING.version})</caption>
+                <caption className="sr-only">
+                  Oda sayısına göre tahmini daire boyama fiyatları (<CurrentMonth />)
+                </caption>
                 <thead>
                   <tr className="border-b-2 border-ink text-[0.75rem] tracking-[0.12em] text-ink-60 uppercase">
                     <th scope="col" className="px-5 py-4 font-semibold">Daire</th>
@@ -163,8 +177,8 @@ export default function Page() {
                 d: `Boyanan m² başına 2 kat uygulama: duvarda ${PRICING.wall.iscilik} TL (sadece işçilik) ile ${PRICING.wall.premium} TL (premium) arası.`,
               },
               {
-                t: "Koşullar",
-                d: "Eşya koruma, koyu renk değişimi, yüksek tavan ve duvar tamiri gibi ek emekler ayrı satır olarak eklenir.",
+                t: "Marka ve koşullar",
+                d: "Boya markası (Filli Boya ya da daha ekonomik Permolit) malzeme kalemini değiştirir. Eşya koruma, koyu renk değişimi, yüksek tavan ve duvar tamiri gibi ek emekler ayrı satır olarak eklenir.",
               },
               {
                 t: "Aralık",
@@ -197,7 +211,7 @@ export default function Page() {
         </div>
       </Section>
 
-      <CtaBand title="Tahmini sabit fiyata çevirelim." />
+      <CtaBand title="Kesin fiyatı ücretsiz keşifte verelim." />
     </>
   );
 }

@@ -71,7 +71,7 @@ export function ServicesMenu() {
           if (open && Date.now() - hoverOpenedAt.current < 700) return; // fareyle yeni açıldı: açık kalsın
           setOpen((v) => !v);
         }}
-        className={`relative inline-flex h-11 items-center gap-1.5 rounded-lg px-3 text-[0.9875rem] font-medium transition-colors hover:bg-ink/5 ${
+        className={`relative inline-flex h-11 items-center gap-1.5 rounded-lg px-2.5 text-[0.9375rem] font-medium whitespace-nowrap transition-colors hover:bg-ink/5 xl:px-3 xl:text-[0.9875rem] ${
           active ? "text-brand" : "text-ink"
         }`}
       >

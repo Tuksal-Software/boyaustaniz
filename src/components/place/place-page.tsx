@@ -32,7 +32,7 @@ export function PlacePage({ place }: { place: Place }) {
   const rest = servicesCatalog.filter((s) => !d.focus.includes(s.slug));
   const faqs = isMahalle ? mahalleFaqs(d, place.mahalle) : districtFaqs(d);
   const waText = `Merhaba, ${isMahalle ? `${d.name} ${m} Mahallesi` : d.name} için boya badana keşfi ve fiyat almak istiyorum.`;
-  const quickService = focus.find((s) => s.job === "daire")?.slug ?? "esyali-daire-boyama";
+  const quickService = focus.find((s) => s.job === "daire")?.slug ?? "daire-boyama";
   const neighborhoodsSorted = [...d.neighborhoods].sort((a, b) => a.localeCompare(b, "tr"));
   const siblings = isMahalle ? siblingMahalle(d, place.mahalle, 12) : [];
 

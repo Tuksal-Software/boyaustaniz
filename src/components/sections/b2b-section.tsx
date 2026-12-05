@@ -2,6 +2,8 @@ import Link from "next/link";
 import { Section, SectionHeading } from "@/components/ui/section";
 import { IconArrowRight, IconCalendar, IconInvoice, IconMoon, IconOffice } from "@/components/icons";
 import { serviceHref, servicesIn } from "@/content/catalog";
+import { PhotoFrame } from "@/components/ui/photo-frame";
+import { b2bPhoto } from "@/content/photos";
 
 export const B2B_POINTS = [
   {
@@ -49,8 +51,14 @@ export function B2BSection({ compact }: { compact?: boolean }) {
               ))}
             </ul>
           ) : null}
+          <PhotoFrame
+            photo={b2bPhoto}
+            sizes="(min-width: 1280px) 30rem, (min-width: 1024px) 38vw, (min-width: 640px) 36rem, 100vw"
+            aspect="aspect-[16/10]"
+            className="mt-8 max-w-xl"
+          />
         </div>
-        <ul className="grid gap-3 sm:grid-cols-2 lg:col-span-7">
+        <ul className="grid content-start gap-3 sm:grid-cols-2 lg:col-span-7 lg:self-center">
           {B2B_POINTS.map(({ icon: Icon, title, text }) => (
             <li key={title} className="reveal rounded-2xl bg-white p-6 text-ink">
               <span className="grid size-11 place-items-center rounded-xl bg-tape">

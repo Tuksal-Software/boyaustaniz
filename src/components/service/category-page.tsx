@@ -8,6 +8,8 @@ import { CtaBand } from "@/components/ui/cta-band";
 import { ServiceCard } from "@/components/service-card";
 import { ProtectionSection } from "@/components/sections/protection-section";
 import { B2BSection } from "@/components/sections/b2b-section";
+import { PhotoFrame } from "@/components/ui/photo-frame";
+import { categoryPhotos } from "@/content/photos";
 import { QuickEstimate } from "@/components/calculator/quick-estimate";
 import { IconArrowRight } from "@/components/icons";
 import { categoryHref, getCatalogCategory, servicesIn, type CategorySlug } from "@/content/catalog";
@@ -15,7 +17,7 @@ import { getCategory, getService } from "@/content/services";
 import { protectionSteps } from "@/content/home";
 
 const QUICK: Record<CategorySlug, Parameters<typeof QuickEstimate>[0]["service"]> = {
-  "ev-boyama": "esyali-daire-boyama",
+  "ev-boyama": "daire-boyama",
   "bina-boyama": "dis-cephe-boyama",
   "is-yeri-boyama": "ofis-boyama",
 };
@@ -61,7 +63,7 @@ export function CategoryPage({ slug }: { slug: CategorySlug }) {
             title="Hangi işi yaptırmak istiyorsunuz?"
             lede="Her hizmetin kendi sayfasında kapsamı, süreyi, sık sorulanları ve fiyat hesaplayıcıyı bulabilirsiniz."
           />
-          <ul className={`mt-10 grid gap-4 sm:grid-cols-2 ${list.length > 3 ? "lg:grid-cols-3 xl:grid-cols-5" : "lg:grid-cols-3"}`}>
+          <ul className={`mt-10 grid gap-4 sm:grid-cols-2 ${list.length === 4 ? "lg:grid-cols-4" : list.length > 4 ? "lg:grid-cols-3 xl:grid-cols-5" : "lg:grid-cols-3"}`}>
             {list.map((s) => (
               <li key={s.slug}>
                 <ServiceCard service={s} description={getService(s.slug)?.menuDescription} />
@@ -75,6 +77,11 @@ export function CategoryPage({ slug }: { slug: CategorySlug }) {
         <div className="container-x grid gap-10 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <SectionHeading id="intro-title" eyebrow="Nasıl çalışıyoruz" title="Önce dertlerinizi dinliyoruz, sonra fırçayı alıyoruz." />
+            <PhotoFrame
+              photo={categoryPhotos[slug]}
+              sizes="(min-width: 1280px) 30rem, (min-width: 1024px) 38vw, (min-width: 640px) 36rem, 100vw"
+              className="mt-8 max-w-xl"
+            />
           </div>
           <div className="prose-bu lg:col-span-7">
             <p>{p1}</p>

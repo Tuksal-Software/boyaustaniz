@@ -14,7 +14,7 @@ export const metadata: Metadata = pageMetadata({
 
 export default function Page() {
   const cards = [
-    { icon: IconPhone, title: "Telefon", value: site.phone.display, href: telHref, note: "En hızlı yol", placement: "contact-phone" },
+    { icon: IconPhone, title: "Hemen arayın", value: site.phone.display, href: telHref, note: "En hızlı yol: ücretsiz keşif ve danışma", placement: "contact-phone" },
     { icon: IconWhatsApp, title: "WhatsApp", value: "Mesaj ve fotoğraf gönderin", href: whatsappHref(), note: "Fotoğrafla fiyat aralığı", placement: "contact-wa", external: true },
     { icon: IconMail, title: "E-posta", value: site.email, href: `mailto:${site.email}`, note: "Kurumsal teklif talepleri" },
   ];

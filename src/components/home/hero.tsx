@@ -53,7 +53,7 @@ export function HomeHero() {
       <div className="relative bg-ink lg:bg-transparent">
         <div className="lg:absolute lg:right-0 lg:bottom-0 lg:left-auto lg:w-[min(58rem,62vw)]">
           <div className="bg-tape text-ink lg:rounded-tl-[1.25rem]">
-            <div className="container-x flex flex-col gap-3 py-5 sm:flex-row sm:items-center sm:justify-between lg:w-auto lg:max-w-none lg:justify-start lg:gap-6 lg:px-8 lg:pr-[17rem]">
+            <div className="container-x flex flex-col gap-3 py-5 sm:flex-row sm:items-center sm:justify-between lg:w-auto lg:max-w-none lg:flex-col lg:items-start lg:justify-start lg:gap-3 lg:px-8 lg:pr-[17rem] xl:flex-row xl:items-center xl:gap-6">
               <p className="text-[1.0625rem] font-semibold">
                 Daireniz kaç oda? <span className="font-normal text-ink-80">Fiyatı hemen görün.</span>
               </p>

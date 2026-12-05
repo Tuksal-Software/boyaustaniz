@@ -8,7 +8,7 @@ import { HtmlValidate, FileSystemConfigLoader, formatterFactory } from "html-val
 const BASE = (process.argv[2] ?? "http://localhost:3200").replace(/\/$/, "");
 const PAGES = [
   "/", "/hizmetler", "/ev-boyama", "/bina-boyama", "/is-yeri-boyama",
-  "/ev-boyama/esyali-daire-boyama", "/ev-boyama/tek-oda-ve-vurgu-duvari", "/ev-boyama/mutfak-dolabi-boyama",
+  "/ev-boyama/daire-boyama", "/ev-boyama/tek-oda-ve-vurgu-duvari", "/ev-boyama/mutfak-dolabi-boyama",
   "/bina-boyama/dis-cephe-boyama", "/bina-boyama/apartman-merdiven-boyama", "/is-yeri-boyama/ofis-boyama",
   "/fiyat-hesapla", "/ucretsiz-kesif", "/renk-kartelasi", "/renk-dene", "/istanbul-boyaci", "/kadikoy-boyaci",
   "/kadikoy-caferaga-boyaci", "/adalar-boyaci", "/besiktas-levent-boyaci", "/garanti", "/nasil-calisiyoruz",

@@ -3,7 +3,15 @@
 import Link from "next/link";
 import { useActionState, useEffect, useId, useRef, useState, useTransition } from "react";
 import { submitLead } from "@/app/actions/lead";
-import { formatPhoneInput, normalizePhone, WHEN_OPTIONS, type LeadFieldErrors, type LeadState } from "@/lib/lead-schema";
+import {
+  formatPhoneInput,
+  FURNISHED_OPTIONS,
+  LEAD_MESSAGES,
+  normalizePhone,
+  WHEN_OPTIONS,
+  type LeadFieldErrors,
+  type LeadState,
+} from "@/lib/lead-schema";
 import { servicesCatalog, type ServiceSlug } from "@/content/catalog";
 import { districtNames } from "@/content/district-names";
 import { site, telHref, whatsappHref } from "@/config/site";
@@ -16,53 +24,77 @@ type Props = {
   /** Hizmet seçimi gizlensin mi (hizmet sayfalarında zaten belli) */
   lockService?: boolean;
   district?: string;
+  /** Daire / ev boyamada başlangıç seçimi (hesaplayıcıdaki "Daire eşyalı" anahtarı) */
+  furnished?: boolean;
   estimate?: string;
   submitLabel?: string;
   dark?: boolean;
 };
 
-const initial: LeadState = { status: "idle" };
+type FieldKey = keyof LeadFieldErrors;
 
-export function LeadForm({ service, lockService, district, estimate, submitLabel = "Ücretsiz keşif iste", dark }: Props) {
+const initial: LeadState = { status: "idle" };
+const furnishedValue = (f: boolean | undefined) => (f === undefined ? "" : f ? "esyali" : "bos");
+
+export function LeadForm({ service, lockService, district, furnished, estimate, submitLabel = "Ücretsiz keşif iste", dark }: Props) {
   const uid = useId();
   const id = (k: string) => `${uid}-${k}`;
   const [state, formAction] = useActionState(submitLead, initial);
   const [pending, startTransition] = useTransition();
   const startedAt = useRef(0);
-  const [clientErrors, setClientErrors] = useState<LeadFieldErrors>({});
+  const [errors, setErrors] = useState<LeadFieldErrors>({});
   const [phone, setPhone] = useState("");
   const [svc, setSvc] = useState<string>(service ?? "");
   const [dist, setDist] = useState<string>(district ?? "");
-  const [showNote, setShowNote] = useState(false);
+  const [furn, setFurn] = useState<string>(furnishedValue(furnished));
+  const [when, setWhen] = useState<string>("");
   const formRef = useRef<HTMLFormElement>(null);
   const resultRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     startedAt.current = Date.now();
   }, []);
-  // Hesaplayıcıda hizmet/ilçe değişince formu da güncelle (render sırasında senkronizasyon)
-  const [prevProps, setPrevProps] = useState({ service, district });
-  if (prevProps.service !== service || prevProps.district !== district) {
-    setPrevProps({ service, district });
+
+  // Hesaplayıcıda hizmet/ilçe/eşyalı değişince formu da güncelle (render sırasında senkronizasyon)
+  const [prevProps, setPrevProps] = useState({ service, district, furnished });
+  if (prevProps.service !== service || prevProps.district !== district || prevProps.furnished !== furnished) {
+    setPrevProps({ service, district, furnished });
     if (service && service !== prevProps.service) setSvc(service);
     if (district && district !== prevProps.district) setDist(district);
+    if (furnished !== undefined && furnished !== prevProps.furnished) setFurn(furnishedValue(furnished));
+  }
+
+  // Sunucu doğrulaması alan hatası döndürdüyse aynı alanlarda göster
+  const [prevState, setPrevState] = useState(state);
+  if (prevState !== state) {
+    setPrevState(state);
+    if (state.status === "invalid") setErrors(state.errors);
   }
 
   useEffect(() => {
     if (state.status === "ok") {
       track("lead_submit", { service: svc || undefined, district: dist || undefined });
       resultRef.current?.focus();
+    } else if (state.status === "invalid") {
+      focusFirstInvalid(formRef.current, state.errors);
     }
-  }, [state, svc, dist]);
+    // svc/dist yalnızca ölçüm etiketi; durum değişimi tetikler
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [state]);
 
-  const serverErrors = state.status === "invalid" ? state.errors : {};
-  const errors: LeadFieldErrors = { ...serverErrors, ...clientErrors };
+  /** Kullanıcı bir alanı düzeltince o alanın hatasını kaldır */
+  const clear = (k: FieldKey) => setErrors((e) => (e[k] ? { ...e, [k]: undefined } : e));
 
   function validate(fd: FormData): LeadFieldErrors {
     const e: LeadFieldErrors = {};
-    if (String(fd.get("name") ?? "").trim().length < 2) e.name = "Adınızı yazın.";
-    if (!normalizePhone(String(fd.get("phone") ?? ""))) e.phone = "Geçerli bir telefon numarası yazın (05xx xxx xx xx).";
-    if (!fd.get("consent")) e.consent = "Devam etmek için aydınlatma metnini onaylayın.";
+    const get = (k: string) => String(fd.get(k) ?? "").trim();
+    if (get("name").length < 2) e.name = LEAD_MESSAGES.name;
+    if (!normalizePhone(get("phone"))) e.phone = LEAD_MESSAGES.phone;
+    if (!get("service")) e.service = LEAD_MESSAGES.service;
+    if (!get("district")) e.district = LEAD_MESSAGES.district;
+    if (get("service") === "daire-boyama" && !get("furnished")) e.furnished = LEAD_MESSAGES.furnished;
+    if (!get("when")) e.when = LEAD_MESSAGES.when;
+    if (!fd.get("consent")) e.consent = LEAD_MESSAGES.consent;
     return e;
   }
 
@@ -71,10 +103,9 @@ export function LeadForm({ service, lockService, district, estimate, submitLabel
     const fd = new FormData(ev.currentTarget);
     fd.set("startedAt", String(startedAt.current));
     const e = validate(fd);
-    setClientErrors(e);
+    setErrors(e);
     if (Object.keys(e).length) {
-      const first = Object.keys(e)[0];
-      formRef.current?.querySelector<HTMLElement>(`[name="${first}"]`)?.focus();
+      focusFirstInvalid(formRef.current, e);
       return;
     }
     fd.set("page", window.location.pathname);
@@ -120,7 +151,9 @@ export function LeadForm({ service, lockService, district, estimate, submitLabel
     );
   }
 
-  const muted = dark ? "text-white/70" : "text-ink-60";
+  const muted = dark ? "text-white/75" : "text-ink-60";
+  const errorCount = Object.values(errors).filter(Boolean).length;
+  const describedBy = (k: FieldKey) => (errors[k] ? id(`${k}-err`) : undefined);
 
   return (
     <form ref={formRef} onSubmit={onSubmit} noValidate className="space-y-4" aria-describedby={id("privacy")}>
@@ -133,8 +166,8 @@ export function LeadForm({ service, lockService, district, estimate, submitLabel
 
       <div className="grid gap-4 sm:grid-cols-2">
         <div>
-          <FieldLabel htmlFor={id("name")}>
-            <span className={dark ? "text-white" : undefined}>Adınız</span>
+          <FieldLabel htmlFor={id("name")} dark={dark}>
+            Adınız
           </FieldLabel>
           <input
             id={id("name")}
@@ -144,16 +177,18 @@ export function LeadForm({ service, lockService, district, estimate, submitLabel
             required
             maxLength={80}
             placeholder="Ad Soyad"
+            onChange={() => clear("name")}
             aria-invalid={errors.name ? true : undefined}
-            aria-describedby={errors.name ? id("name-err") : undefined}
+            aria-describedby={describedBy("name")}
             className={inputClass}
-            defaultValue={state.status === "invalid" ? state.values.name : undefined}
           />
-          <FieldError id={id("name-err")}>{errors.name}</FieldError>
+          <FieldError id={id("name-err")} dark={dark}>
+            {errors.name}
+          </FieldError>
         </div>
         <div>
-          <FieldLabel htmlFor={id("phone")}>
-            <span className={dark ? "text-white" : undefined}>Telefon</span>
+          <FieldLabel htmlFor={id("phone")} dark={dark}>
+            Telefon
           </FieldLabel>
           <input
             id={id("phone")}
@@ -164,12 +199,17 @@ export function LeadForm({ service, lockService, district, estimate, submitLabel
             required
             placeholder="05xx xxx xx xx"
             value={phone}
-            onChange={(e) => setPhone(formatPhoneInput(e.target.value))}
+            onChange={(e) => {
+              setPhone(formatPhoneInput(e.target.value));
+              clear("phone");
+            }}
             aria-invalid={errors.phone ? true : undefined}
-            aria-describedby={errors.phone ? id("phone-err") : undefined}
+            aria-describedby={describedBy("phone")}
             className={`${inputClass} tabular`}
           />
-          <FieldError id={id("phone-err")}>{errors.phone}</FieldError>
+          <FieldError id={id("phone-err")} dark={dark}>
+            {errors.phone}
+          </FieldError>
         </div>
       </div>
 
@@ -178,10 +218,22 @@ export function LeadForm({ service, lockService, district, estimate, submitLabel
           <input type="hidden" name="service" value={svc} />
         ) : (
           <div>
-            <FieldLabel htmlFor={id("service")} optional>
-              <span className={dark ? "text-white" : undefined}>Hizmet</span>
+            <FieldLabel htmlFor={id("service")} dark={dark}>
+              Hizmet
             </FieldLabel>
-            <select id={id("service")} name="service" value={svc} onChange={(e) => setSvc(e.target.value)} className={`${inputClass} pr-10`}>
+            <select
+              id={id("service")}
+              name="service"
+              required
+              value={svc}
+              onChange={(e) => {
+                setSvc(e.target.value);
+                clear("service");
+              }}
+              aria-invalid={errors.service ? true : undefined}
+              aria-describedby={describedBy("service")}
+              className={`${inputClass} pr-10`}
+            >
               <option value="">Seçiniz</option>
               {servicesCatalog.map((s) => (
                 <option key={s.slug} value={s.slug}>
@@ -189,13 +241,28 @@ export function LeadForm({ service, lockService, district, estimate, submitLabel
                 </option>
               ))}
             </select>
+            <FieldError id={id("service-err")} dark={dark}>
+              {errors.service}
+            </FieldError>
           </div>
         )}
         <div>
-          <FieldLabel htmlFor={id("district")} optional>
-            <span className={dark ? "text-white" : undefined}>İlçe</span>
+          <FieldLabel htmlFor={id("district")} dark={dark}>
+            İlçe
           </FieldLabel>
-          <select id={id("district")} name="district" value={dist} onChange={(e) => setDist(e.target.value)} className={`${inputClass} pr-10`}>
+          <select
+            id={id("district")}
+            name="district"
+            required
+            value={dist}
+            onChange={(e) => {
+              setDist(e.target.value);
+              clear("district");
+            }}
+            aria-invalid={errors.district ? true : undefined}
+            aria-describedby={describedBy("district")}
+            className={`${inputClass} pr-10`}
+          >
             <option value="">Seçiniz</option>
             <optgroup label="Anadolu Yakası">
               {districtNames
@@ -216,51 +283,55 @@ export function LeadForm({ service, lockService, district, estimate, submitLabel
                 ))}
             </optgroup>
           </select>
+          <FieldError id={id("district-err")} dark={dark}>
+            {errors.district}
+          </FieldError>
         </div>
       </div>
 
-      <fieldset>
-        <legend className={`mb-2 text-[0.9375rem] font-medium ${dark ? "text-white" : "text-ink"}`}>Keşif için uygun zaman</legend>
-        <div className="grid grid-cols-3 gap-2">
-          {WHEN_OPTIONS.map((o, i) => (
-            <label key={o.value} className="relative">
-              <input type="radio" name="when" value={o.value} defaultChecked={i === 2} className="peer sr-only" />
-              <span
-                className={`flex min-h-12 cursor-pointer items-center justify-center rounded-xl px-2 text-center text-[0.9375rem] font-medium transition-colors peer-checked:bg-ink peer-checked:text-white peer-focus-visible:outline-3 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-brand ${
-                  dark ? "bg-white/10 text-white" : "bg-white text-ink shadow-[inset_0_0_0_1.5px_var(--color-line)]"
-                }`}
-              >
-                {o.label}
-              </span>
-            </label>
-          ))}
-        </div>
-      </fieldset>
+      {svc === "daire-boyama" ? (
+        <RadioPills
+          name="furnished"
+          legend="Daireniz eşyalı mı, boş mu?"
+          options={FURNISHED_OPTIONS}
+          value={furn}
+          onChange={(v) => {
+            setFurn(v);
+            clear("furnished");
+          }}
+          error={errors.furnished}
+          errorId={id("furnished-err")}
+          dark={dark}
+        />
+      ) : null}
 
-      {showNote ? (
-        <div>
-          <FieldLabel htmlFor={id("note")} optional>
-            <span className={dark ? "text-white" : undefined}>Notunuz</span>
-          </FieldLabel>
-          <textarea
-            id={id("note")}
-            name="note"
-            rows={3}
-            maxLength={1000}
-            placeholder="Örn. salon ve iki yatak odası, tavanlarda küçük çatlaklar var."
-            className={`${inputClass} py-3`}
-            autoFocus
-          />
-        </div>
-      ) : (
-        <button
-          type="button"
-          onClick={() => setShowNote(true)}
-          className={`text-[0.9375rem] font-medium underline underline-offset-4 ${dark ? "text-white/85" : "text-brand"}`}
-        >
-          + Not eklemek istiyorum
-        </button>
-      )}
+      <RadioPills
+        name="when"
+        legend="Keşif için uygun zaman"
+        options={WHEN_OPTIONS}
+        value={when}
+        onChange={(v) => {
+          setWhen(v);
+          clear("when");
+        }}
+        error={errors.when}
+        errorId={id("when-err")}
+        dark={dark}
+      />
+
+      <div>
+        <FieldLabel htmlFor={id("note")} optional dark={dark}>
+          Notunuz
+        </FieldLabel>
+        <textarea
+          id={id("note")}
+          name="note"
+          rows={3}
+          maxLength={1000}
+          placeholder="Örn. salon ve iki yatak odası, tavanlarda küçük çatlaklar var."
+          className={`${inputClass} py-3`}
+        />
+      </div>
 
       <div>
         <label className={`flex cursor-pointer items-start gap-3 text-[0.875rem] leading-snug ${muted}`}>
@@ -268,8 +339,9 @@ export function LeadForm({ service, lockService, district, estimate, submitLabel
             type="checkbox"
             name="consent"
             required
+            onChange={() => clear("consent")}
             aria-invalid={errors.consent ? true : undefined}
-            aria-describedby={errors.consent ? id("consent-err") : undefined}
+            aria-describedby={describedBy("consent")}
             className="mt-0.5 size-5 flex-none accent-brand"
           />
           <span id={id("privacy")}>
@@ -279,31 +351,113 @@ export function LeadForm({ service, lockService, district, estimate, submitLabel
             okudum; keşif randevusu için benimle iletişime geçilmesini kabul ediyorum.
           </span>
         </label>
-        <FieldError id={id("consent-err")}>{errors.consent}</FieldError>
+        <FieldError id={id("consent-err")} dark={dark}>
+          {errors.consent}
+        </FieldError>
       </div>
 
       {state.status === "error" ? (
-        <div role="alert" className="rounded-xl bg-danger/10 p-4 text-[0.9375rem] text-ink">
-          <p className="font-medium">{state.message}</p>
-          <a
-            href={whatsappHref(state.whatsappText)}
-            target="_blank"
-            rel="noopener"
-            data-placement="lead-fallback"
-            className="btn btn-wa btn-sm mt-3"
-          >
-            <IconWhatsApp size={18} /> WhatsApp&apos;tan gönder
-          </a>
+        <div
+          role="alert"
+          className="rounded-xl bg-danger-soft p-4 text-[0.9375rem] text-danger-ink shadow-[inset_4px_0_0_var(--color-danger)]"
+        >
+          <p className="font-semibold">{state.message}</p>
+          <p className="mt-1 text-ink-80">Bilgileriniz hazır; tek dokunuşla WhatsApp&apos;tan gönderin ya da hemen arayın.</p>
+          <div className="mt-3 flex flex-wrap gap-2">
+            <a
+              href={whatsappHref(state.whatsappText)}
+              target="_blank"
+              rel="noopener"
+              data-placement="lead-fallback"
+              className="btn btn-wa btn-sm"
+            >
+              <IconWhatsApp size={18} /> WhatsApp&apos;tan gönder
+            </a>
+            <a href={telHref} data-placement="lead-fallback" className="btn btn-primary btn-sm">
+              <IconPhone size={18} /> Hemen ara: <span className="tabular">{site.phone.display}</span>
+            </a>
+          </div>
         </div>
+      ) : null}
+
+      {errorCount > 0 ? (
+        <p className={`text-center text-sm font-medium ${dark ? "text-white" : "text-danger"}`}>
+          Göndermek için işaretli {errorCount === 1 ? "alanı" : `${errorCount} alanı`} doldurun.
+        </p>
       ) : null}
 
       <button type="submit" disabled={pending} className={`btn w-full ${dark ? "btn-tape" : "btn-primary"} disabled:opacity-70`}>
         {pending ? "Gönderiliyor…" : submitLabel}
         {!pending ? <IconArrowRight size={20} /> : null}
       </button>
-      <p className={`text-center text-[0.8125rem] ${muted}`}>
-        Keşif ücretsizdir ve sizi hiçbir şeye bağlamaz.
-      </p>
+      <p className={`text-center text-[0.8125rem] ${muted}`}>Keşif ücretsizdir ve sizi hiçbir şeye bağlamaz.</p>
     </form>
+  );
+}
+
+/** Hata olduğunda odaklanma sırası (formdaki görünüş sırası) */
+const FIELD_ORDER: FieldKey[] = ["name", "phone", "service", "district", "furnished", "when", "note", "consent"];
+
+function focusFirstInvalid(form: HTMLFormElement | null, e: LeadFieldErrors) {
+  const first = FIELD_ORDER.find((k) => e[k]);
+  if (first) form?.querySelector<HTMLElement>(`[name="${first}"]`)?.focus();
+}
+
+function RadioPills({
+  name,
+  legend,
+  options,
+  value,
+  onChange,
+  error,
+  errorId,
+  dark,
+}: {
+  name: string;
+  legend: string;
+  options: readonly { value: string; label: string }[];
+  value: string;
+  onChange: (v: string) => void;
+  error?: string;
+  errorId: string;
+  dark?: boolean;
+}) {
+  return (
+    <fieldset aria-describedby={error ? errorId : undefined}>
+      <legend className={`mb-2 text-[0.9375rem] font-medium ${dark ? "text-white" : "text-ink"}`}>{legend}</legend>
+      <div className={`grid gap-2 ${options.length === 2 ? "grid-cols-2" : "grid-cols-3"}`}>
+        {options.map((o) => (
+          <label key={o.value} className="relative">
+            <input
+              type="radio"
+              name={name}
+              value={o.value}
+              required
+              checked={value === o.value}
+              onChange={() => onChange(o.value)}
+              className="peer sr-only"
+            />
+            <span
+              className={`flex min-h-12 cursor-pointer items-center justify-center rounded-xl px-2 text-center text-[0.9375rem] font-medium transition-colors peer-checked:bg-tape peer-checked:text-ink peer-checked:shadow-none peer-focus-visible:outline-3 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-brand ${
+                dark ? "bg-white/10 text-white" : "bg-white text-ink"
+              } ${
+                error
+                  ? dark
+                    ? "shadow-[inset_0_0_0_2px_var(--color-danger-soft)]"
+                    : "shadow-[inset_0_0_0_2px_var(--color-danger)]"
+                  : dark
+                    ? ""
+                    : "shadow-[inset_0_0_0_1.5px_var(--color-line)]"
+              }`}
+            >
+              {o.label}
+            </span>
+          </label>
+        ))}
+      </div>
+      <FieldError id={errorId} dark={dark}>
+        {error}
+      </FieldError>
+    </fieldset>
   );
 }

@@ -19,15 +19,19 @@ type Props = {
   onPick: (c: PickedColor) => void;
   /** Başlangıçta açık kartela */
   initialSet?: PaletteSetId;
+  /** Renk seçili değilken başlangıçta açık ana renk (kartelada varsa) */
+  initialFamily?: string;
   idPrefix?: string;
 };
 
 /** Görselleştirici için sıkı kartela: kartela seçimi, ana renk, arama ve ton ızgarası. */
-export function ColorPicker({ summaries, value, onPick, initialSet, idPrefix = "cp" }: Props) {
+export function ColorPicker({ summaries, value, onPick, initialSet, initialFamily, idPrefix = "cp" }: Props) {
   const [setId, setSetId] = useState<PaletteSetId>(initialSet ?? value?.set ?? summaries[0].id);
   const summary = summaries.find((s) => s.id === setId) ?? summaries[0];
   const [family, setFamily] = useState<string>(() =>
-    value && value.set === setId ? value.family : summary.families[0].name,
+    value && value.set === setId
+      ? value.family
+      : (summary.families.find((f) => f.name === initialFamily) ?? summary.families[0]).name,
   );
   const [loaded, setLoaded] = useState<{ id: PaletteSetId; data?: PaletteData; error?: boolean } | null>(null);
   const data = loaded?.id === setId ? (loaded.data ?? null) : null;
@@ -35,12 +39,15 @@ export function ColorPicker({ summaries, value, onPick, initialSet, idPrefix = "
   const [query, setQuery] = useState("");
   const q = useDeferredValue(query);
 
-  // Dışarıdan farklı bir kartelanın rengi verilirse o kartelaya geç (render sırasında senkronizasyon)
+  // Dışarıdan farklı bir kartelanın rengi verilirse o kartelaya, ilk kez renk gelirse (adres çubuğu)
+  // o rengin ana rengine geç (render sırasında senkronizasyon)
   const [prevValue, setPrevValue] = useState(value);
   if (value !== prevValue) {
     setPrevValue(value);
     if (value && value.set !== setId) {
       setSetId(value.set);
+      setFamily(value.family);
+    } else if (value && !prevValue && value.family) {
       setFamily(value.family);
     }
   }

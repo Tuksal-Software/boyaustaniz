@@ -1,4 +1,6 @@
+import Image from "next/image";
 import { Section, SectionHeading } from "@/components/ui/section";
+import { protectionPhotos } from "@/content/photos";
 import { IconBroom, IconSheet, IconTape, IconWall } from "@/components/icons";
 
 const ICONS = [IconSheet, IconWall, IconTape, IconBroom];
@@ -19,8 +21,21 @@ export function ProtectionSection({
         <ol className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {steps.map((s, i) => {
             const Icon = ICONS[i % ICONS.length];
+            const photo = protectionPhotos[i];
             return (
-              <li key={s.title} className="reveal relative flex flex-col rounded-2xl bg-white/[0.06] p-6 shadow-[inset_0_0_0_1px_rgb(255_255_255/0.1)]">
+              <li key={s.title} className="reveal relative flex flex-col overflow-hidden rounded-2xl bg-white/[0.06] p-6 shadow-[inset_0_0_0_1px_rgb(255_255_255/0.1)]">
+                {photo ? (
+                  <div className="relative -mx-6 -mt-6 mb-6 aspect-[16/10] bg-white/5">
+                    <Image
+                      src={photo.src}
+                      alt={photo.alt}
+                      fill
+                      sizes="(min-width: 1024px) 18rem, (min-width: 640px) 50vw, 100vw"
+                      placeholder="blur"
+                      className="object-cover"
+                    />
+                  </div>
+                ) : null}
                 <div className="flex items-center justify-between">
                   <span className="grid size-12 place-items-center rounded-xl bg-tape text-ink">
                     <Icon size={26} />

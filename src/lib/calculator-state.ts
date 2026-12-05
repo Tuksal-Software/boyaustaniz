@@ -1,4 +1,4 @@
-import { getCatalogService, type ServiceSlug, SERVICE_SLUGS } from "@/content/catalog";
+import { getCatalogService, LEGACY_SERVICE_SLUGS, type ServiceSlug, SERVICE_SLUGS } from "@/content/catalog";
 import { districtNames } from "@/content/district-names";
 import { defaultInput, formatTL, homePresets, type Estimate, type JobInput } from "./pricing";
 
@@ -7,10 +7,8 @@ export function inputForService(slug: ServiceSlug): JobInput {
   const svc = getCatalogService(slug)!;
   const base = defaultInput(svc.job);
   switch (slug) {
-    case "esyali-daire-boyama":
+    case "daire-boyama":
       return { ...(base as Extract<JobInput, { kind: "daire" }>), furnished: true };
-    case "bos-daire-boyama":
-      return { ...(base as Extract<JobInput, { kind: "daire" }>), furnished: false };
     case "ofis-boyama":
       return { ...(base as Extract<JobInput, { kind: "isyeri" }>), venue: "ofis" };
     case "magaza-dukkan-boyama":
@@ -33,6 +31,7 @@ const SPEC: Record<JobInput["kind"], Record<string, FieldSpec>> = {
     highCeiling: "bool",
     material: ["iscilik", "ekonomik", "standart", "premium"],
     condition: ["iyi", "orta", "kotu"],
+    brand: ["filli", "permolit"],
   },
   oda: {
     mode: ["oda", "vurgu"],
@@ -44,24 +43,28 @@ const SPEC: Record<JobInput["kind"], Record<string, FieldSpec>> = {
     darkColor: "bool",
     material: ["iscilik", "ekonomik", "standart", "premium"],
     condition: ["iyi", "orta", "kotu"],
+    brand: ["filli", "permolit"],
   },
   dograma: {
     doors: "num",
     skirting: "num",
     finish: ["standart", "lake"],
     condition: ["iyi", "orta", "kotu"],
+    brand: ["filli", "permolit"],
   },
   mutfak: {
     fronts: "num",
     surface: ["ahsap", "membran"],
     finish: ["standart", "lake"],
     body: "bool",
+    brand: ["filli", "permolit"],
   },
   cephe: {
     floors: "num",
     footprint: "num",
     quality: ["akrilik", "silikonlu"],
     condition: ["iyi", "orta", "kotu"],
+    brand: ["filli", "permolit"],
   },
   merdiven: {
     floors: "num",
@@ -69,16 +72,18 @@ const SPEC: Record<JobInput["kind"], Record<string, FieldSpec>> = {
     lobby: "bool",
     quality: ["standart", "premium"],
     condition: ["iyi", "orta", "kotu"],
+    brand: ["filli", "permolit"],
   },
   isyeri: {
     venue: ["ofis", "magaza", "kafe"],
     area: "num",
     ceiling: "bool",
     highCeiling: "bool",
-    offHours: "bool",
+    schedule: ["mesai", "gece", "hafta-sonu"],
     darkColor: "bool",
     material: ["iscilik", "ekonomik", "standart", "premium"],
     condition: ["iyi", "orta", "kotu"],
+    brand: ["filli", "permolit"],
   },
 };
 
@@ -104,16 +109,25 @@ export function decodeState(params: URLSearchParams): {
   const ilce = params.get("ilce");
   if (ilce && districtNames.some((d) => d.slug === ilce)) out.district = ilce;
 
-  // Kısayol: ?oda=2+1 → eşyalı daire ön ayarı
+  // Kısayol: ?oda=2+1 → daire ön ayarı (eşyalı)
   const oda = params.get("oda");
   const preset = homePresets.find((p) => p.label === oda);
 
-  const raw = params.get("hizmet");
-  const service = (SERVICE_SLUGS as readonly string[]).includes(raw ?? "") ? (raw as ServiceSlug) : preset ? "esyali-daire-boyama" : undefined;
+  const raw = params.get("hizmet") ?? "";
+  // Eski adresler: hizmet=esyali-daire-boyama / bos-daire-boyama → daire-boyama + eşyalı/boş
+  const legacy = LEGACY_SERVICE_SLUGS[raw];
+  const service = (SERVICE_SLUGS as readonly string[]).includes(raw)
+    ? (raw as ServiceSlug)
+    : legacy
+      ? legacy.slug
+      : preset
+        ? "daire-boyama"
+        : undefined;
   if (!service) return out;
   out.service = service;
 
   const input = { ...inputForService(service) } as Record<string, unknown>;
+  if (legacy && input.kind === "daire") input.furnished = legacy.furnished;
   if (preset && input.kind === "daire") input.area = preset.area;
 
   const spec = SPEC[input.kind as JobInput["kind"]];
@@ -128,6 +142,12 @@ export function decodeState(params: URLSearchParams): {
     } else if (type.includes(v)) {
       input[key] = v;
     }
+  }
+  // Eski paylaşım bağlantıları: ?offHours=1 → gece, ?offHours=0 → iş günleri
+  if (input.kind === "isyeri" && params.get("schedule") === null) {
+    const legacy = params.get("offHours");
+    if (legacy === "1") input.schedule = "gece";
+    else if (legacy === "0") input.schedule = "mesai";
   }
   out.input = input as JobInput;
   return out;
